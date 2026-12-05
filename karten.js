@@ -43,13 +43,13 @@ const TAGS={
 
 const PAARE={
   "oral":{"label":"Oral"},
-  "finger":{"label":"Finger"},
+  "finger":{"label":"Handjob"},
   "vaginal":{"label":"Vaginal"},
   "anal":{"label":"Anal"},
   "spanking":{"label":"Spanking"},
   "bondage":{"label":"Bondage","a_lbl":"fessle","p_lbl":"werde gefesselt"},
   "dominanz":{"label":"Dominanz","a_lbl":"dominant","p_lbl":"devot"},
-  "facesitting":{"label":"Facesitting"}
+  "facesitting":{"label":"Facesitting","a":"vulva"}
 };
 
 const ALIAS={

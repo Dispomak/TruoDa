@@ -417,7 +417,7 @@ const KARTEN= {
   K("DE50","dare","E","Versuch {partner} zum Squirten zu bringen – mit allem, was erlaubt ist.",true,["squirting","orgasmus"]),
   K("DE51","dare","E","Lass dich von {partner} und {partner2} gleichzeitig so lange bearbeiten, bis du kommst.",true,["orgasmus"],"untereinander"),
   K("DE52","dare","E","Mach ein Video davon, wie du kommst (nur für die Runde), oder beschreibe es extrem detailliert.",true,["porno","orgasmus","public"]),
-];
+};
 
 const ROLLEN={
   "DC7":{"spieler":{"tags":["oral_a"]},"partner":{"tags":["oral_p"]}},

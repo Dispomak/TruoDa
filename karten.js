@@ -96,7 +96,7 @@ const VORAUSWAHL = {
 // KARTEN
 // ============================================================
 
-const KARTEN=[
+const KARTEN= {
   // ---- Wahrheit A ----
   K("TA1","truth","A","Was war dein heißester Sex?"),
   K("TA2","truth","A","Mit welchen 2 Spielern würdest du am ehesten einen Dreier haben wollen?"),

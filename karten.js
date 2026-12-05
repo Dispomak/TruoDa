@@ -44,12 +44,12 @@ const TAGS={
 const PAARE={
   "oral":{"label":"Oral"},
   "finger":{"label":"Finger"},
-  "vaginal":{"label":"Vaginal","p":"vulva"},
-  "anal":{"label":"Anal","a":"penis"},
+  "vaginal":{"label":"Vaginal"},
+  "anal":{"label":"Anal"},
   "spanking":{"label":"Spanking"},
   "bondage":{"label":"Bondage","a_lbl":"fessle","p_lbl":"werde gefesselt"},
   "dominanz":{"label":"Dominanz","a_lbl":"dominant","p_lbl":"devot"},
-  "facesitting":{"label":"Facesitting","p":"vulva"}
+  "facesitting":{"label":"Facesitting"}
 };
 
 const ALIAS={
@@ -60,13 +60,15 @@ const ALIAS={
 
 const KATEGORIEN={
   "vorspiel":{"tags":["gentle","praise","marking","teasing"]},
+  "ausziehen":{"label":"Ausziehen","tags":["ausziehen","kleidung"]},
   "oral":{"tags":["facesitting","deepthroat","rimming"]},
   "hoehepunkt":{"tags":["overstim","squirting"]},
   "kink":{"tags":["rough","hairpulling"]},
   "zuschauer":{"label":"Vor anderen","tags":["public","nudes","porno"]},
   "grenzbereich":{"label":"Grenzbereich","tags":["degradation","choking"],"premium":true},
-  "ausziehen":{"label":"Ausziehen","tags":["ausziehen","kleidung"]}
-
+  
+};
+    
 const VORAUSWAHL = {
   alle: [
     "kuessen", "massage", "kleidung", "beruehren", "intime_fragen",
@@ -101,7 +103,7 @@ const KARTEN= [
   K("TA1","truth","A","Was war dein heißester Sex?"),
   K("TA2","truth","A","Mit welchen 2 Spielern würdest du am ehesten einen Dreier haben wollen?"),
   K("TA3","truth","A","Was findest du an {partner} auf den ersten Blick anziehend?",true),
-  K("TA4","truth","A","Alle, die schon mal jemanden aus dieser Runde schlafen wollten, heben die Hand.",false,["untereinander","alle"]),
+  K("TA4","truth","A","Alle, die schon mal jemanden aus dieser Runde schlafen wollten, heben die Hand.",false,[],"untereinander","alle"),
   K("TA5","truth","A","Was findest du an {partner} am attraktivsten?",true),
   K("TA6","truth","A","Hast du dir jemanden in dieser Runde schon einmal nackt vorgestellt?"),
   K("TA7","truth","A","In welchem Outfit sähe {partner} für dich besonders heiß aus?",true),
@@ -110,7 +112,7 @@ const KARTEN= [
   K("TA10","truth","A","Welches Outfit hat dich heute am meisten beeindruckt?"),
   K("TA11","truth","A","Was war dein peinlichster Flirtversuch?"),
   K("TA12","truth","A","Glaubst du, {partner} ist eher der sanfte oder der härtere Typ?",true),
-  K("TA13","truth","A","Alle, die schon mal von jemandem hier geträumt haben, heben die Hand.",false,["untereinander","alle"]),
+  K("TA13","truth","A","Alle, die schon mal von jemandem hier geträumt haben, heben die Hand.",false,[],"untereinander","alle"),
   K("TA14","truth","A","Welchen Spitznamen würdest du {partner} geben?",true),
   K("TA15","truth","A","Wo war der ungewöhnlichste Ort, an dem du jemanden geküsst hast?",false,["intime_fragen"]),
   K("TA16","truth","A","Hast du schon mal jemanden nur wegen des Geruchs besonders anziehend gefunden?"),
@@ -278,7 +280,7 @@ const KARTEN= [
   K("DC45","dare","C","Lecke {partner} 70 Sekunden, während du gleichzeitig mit einer Hand masturbierst.",true,["oral","masturbation"]),
   K("DC46","dare","C","Nimm {partner} fest am Nacken und zwing {partner:ihn}, dich 40 Sekunden zu lecken.",true,["oral","dominanz","choking"]),
   K("DC47","dare","C","Gib {partner} 6 richtig harte Schläge und entschuldige dich danach mit dem Mund.",true,["spanking","oral"]),
-  K("DC48","dare","C","Machbes dir und {partner} gleichzeitig 60 Sekunden mit der Hand.",true,["masturbation"]),
+  K("DC48","dare","C","Mach es dir und {partner} gleichzeitig 60 Sekunden mit der Hand.",true,["masturbation"]),
   K("DC49","dare","C","Lass dir die Hände auf den Rücken binden. {partner} befriedigt dich 70 Sekunden oral.",true,["oral","bondage"]),
   K("DC50","dare","C","Zu dritt: Jeder bekommt 30 Sekunden Oral von einer anderen Person.",true,["oral"],"untereinander"),
   K("DC52","dare","C","Lass {partner} dich 60 Sekunden nur anschauen und beschreiben, was {partner:er} mit dir machen würde.",true,["teasing","dirty_talk"]),

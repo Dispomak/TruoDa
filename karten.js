@@ -65,40 +65,43 @@ const KATEGORIEN={
   "hoehepunkt":{"tags":["overstim","squirting"]},
   "kink":{"tags":["rough","hairpulling"]},
   "zuschauer":{"label":"Vor anderen","tags":["public","nudes","porno"]},
-  "grenzbereich":{"label":"Grenzbereich","tags":["degradation","choking"],"premium":true},
-  
+  "grenzbereich":{"label":"Grenzbereich","tags":["degradation","choking"],"premium":true}
 };
-    
-const VORAUSWAHL = {
-  alle: [
-    "kuessen", "massage", "kleidung", "beruehren", "intime_fragen",
-    "blickkontakt", "stimme", "naehe", "teasing", "praise", "ausziehen", "dirty_talk"
-  ],
-  vulva: ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],
-  penis: ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],
-  offen: ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk"],
 
-  "vulva>mann": ["petting", "reibung", "finger", "oral", "vaginal_p", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p", "hairpulling", "marking", "rimming"],
-  "penis>mann": ["petting", "reibung", "finger", "oral", "anal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling"],
-  "offen>mann": ["petting", "reibung", "finger", "oral", "stellungen", "anal_p", "spanking", "dirty_talk", "edging", "orgasmus"],
+// Vorauswahl: gleicher Schlüssel ersetzt den Standard der HTML
+const VORAUSWAHL={
+  "alle":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","ausziehen","petting","reibung","finger_a","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","orgasmus","toys","public"],
+  "offen":["petting","reibung","finger","oral","masturbation","spanking","dirty_talk"],
+  "penis":["oral","kuessen","massage","beruehren","intime_fragen","blickkontakt","stimme","naehe","finger_a","vaginal_a","stellungen","anal_a"],
+  "vulva":["petting","reibung","finger","oral","masturbation","spanking_p","dirty_talk","edging","orgasmus","facesitting_a","vaginal_p","stellungen","anal_p"],
+  "*>nonbinaer":["petting","oral","finger","spanking","dirty_talk"],
+  "offen>*":["petting","reibung","finger","oral","spanking","dirty_talk"],
+  "offen>frau":["petting","reibung","finger","oral","stellungen","spanking","dirty_talk","edging","orgasmus"],
+  "offen>mann":["petting","reibung","finger","oral","stellungen","anal_p","spanking","dirty_talk","edging","orgasmus"],
+  "offen>nonbinaer":["petting","reibung","finger","oral","spanking","dirty_talk"],
+  "penis>frau":["petting","reibung","finger","oral","vaginal_a","stellungen","spanking","dirty_talk","edging","orgasmus","dominanz_a","bondage_a","hairpulling","marking","creampie"],
+  "penis>mann":["petting","reibung","finger","oral","anal","stellungen","spanking","dirty_talk","edging","orgasmus","dominanz","bondage","hairpulling"],
+  "penis>nonbinaer":["petting","reibung","finger","oral","spanking","dirty_talk","edging","orgasmus","dominanz_a","bondage_a"],
+  "strapon>frau":["vaginal_a"],
+  "vulva>frau":["petting","reibung","finger","oral","stellungen","spanking","dirty_talk","edging","orgasmus","dominanz_a","dominanz_p","bondage_a","bondage_p","hairpulling","rimming"],
+  "vulva>mann":["petting","reibung","finger","oral","vaginal_p","stellungen","spanking","dirty_talk","edging","orgasmus","dominanz_p","bondage_p","hairpulling","marking","rimming"],
+  "vulva>nonbinaer":["petting","reibung","finger","oral","spanking","dirty_talk","edging","orgasmus","dominanz_p","bondage_p"]
+};
 
-  "vulva>frau": ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling", "rimming"],
-  "penis>frau": ["petting", "reibung", "finger", "oral", "vaginal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a", "hairpulling", "marking", "creampie"],
-  "offen>frau": ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus"],
-
-  "vulva>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p"],
-  "penis>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a"],
-  "offen>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"],
-
-  "*>nonbinaer": ["petting", "oral", "finger", "spanking", "dirty_talk"],
-  "offen>*": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"]
+// Presets: label, fuer (Profil-Schlüssel, leer = alle), tags
+const PRESETS={
+  "sanft":{"label":"Mann Dominant","tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger_a","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_a","stellungen","orgasmus","anal_a","edging","spanking_a","bondage_a","dominanz_a","ausziehen","public"],"fuer":["mann"]},
+  "vorspiel":{"label":"Mann Submissive","tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_a","stellungen","orgasmus","edging","anal_p","toys","spanking_p","bondage_p","dominanz_p","ausziehen","public"],"fuer":["mann"]},
+  "klassisch":{"label":"Frau Dominant","fuer":["frau"],"tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting","vaginal_p","stellungen","orgasmus","edging","anal_p","toys","spanking_a","bondage_a","dominanz_a","ausziehen","public"]},
+  "abenteuer":{"label":"Frau Submissive","fuer":["frau"],"tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger_p","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_p","stellungen","orgasmus","edging","toys","anal_p","spanking_p","bondage_p","dominanz_p","ausziehen","public"]},
+  "alles":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
 };
 
 // ============================================================
-// KARTEN
+// NACHTRÄGE
 // ============================================================
 
-const KARTEN= [
+const KARTEN=[
   // ---- Wahrheit A ----
   K("TA1","truth","A","Was war dein heißester Sex?"),
   K("TA2","truth","A","Mit welchen 2 Spielern würdest du am ehesten einen Dreier haben wollen?"),
@@ -280,7 +283,7 @@ const KARTEN= [
   K("DC45","dare","C","Lecke {partner} 70 Sekunden, während du gleichzeitig mit einer Hand masturbierst.",true,["oral","masturbation"]),
   K("DC46","dare","C","Nimm {partner} fest am Nacken und zwing {partner:ihn}, dich 40 Sekunden zu lecken.",true,["oral","dominanz","choking"]),
   K("DC47","dare","C","Gib {partner} 6 richtig harte Schläge und entschuldige dich danach mit dem Mund.",true,["spanking","oral"]),
-  K("DC48","dare","C","Mach es dir und {partner} gleichzeitig 60 Sekunden mit der Hand.",true,["masturbation"]),
+  K("DC48","dare","C","Machbes dir und {partner} gleichzeitig 60 Sekunden mit der Hand.",true,["masturbation"]),
   K("DC49","dare","C","Lass dir die Hände auf den Rücken binden. {partner} befriedigt dich 70 Sekunden oral.",true,["oral","bondage"]),
   K("DC50","dare","C","Zu dritt: Jeder bekommt 30 Sekunden Oral von einer anderen Person.",true,["oral"],"untereinander"),
   K("DC52","dare","C","Lass {partner} dich 60 Sekunden nur anschauen und beschreiben, was {partner:er} mit dir machen würde.",true,["teasing","dirty_talk"]),

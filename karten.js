@@ -101,7 +101,7 @@ const KARTEN= {
   K("TA1","truth","A","Was war dein heißester Sex?"),
   K("TA2","truth","A","Mit welchen 2 Spielern würdest du am ehesten einen Dreier haben wollen?"),
   K("TA3","truth","A","Was findest du an {partner} auf den ersten Blick anziehend?",true),
-  K("TA4","truth","A","Alle, die schon mal jemanden aus dieser Runde schlafen wollten, heben die Hand.",false,[],"untereinander","alle"),
+  K("TA4","truth","A","Alle, die schon mal jemanden aus dieser Runde schlafen wollten, heben die Hand.",false,["untereinander","alle"]),
   K("TA5","truth","A","Was findest du an {partner} am attraktivsten?",true),
   K("TA6","truth","A","Hast du dir jemanden in dieser Runde schon einmal nackt vorgestellt?"),
   K("TA7","truth","A","In welchem Outfit sähe {partner} für dich besonders heiß aus?",true),

@@ -110,7 +110,7 @@ const KARTEN= [
   K("TA10","truth","A","Welches Outfit hat dich heute am meisten beeindruckt?"),
   K("TA11","truth","A","Was war dein peinlichster Flirtversuch?"),
   K("TA12","truth","A","Glaubst du, {partner} ist eher der sanfte oder der härtere Typ?",true),
-  K("TA13","truth","A","Alle, die schon mal von jemandem hier geträumt haben, heben die Hand.",false,[],"untereinander","alle"),
+  K("TA13","truth","A","Alle, die schon mal von jemandem hier geträumt haben, heben die Hand.",false,["untereinander","alle"]),
   K("TA14","truth","A","Welchen Spitznamen würdest du {partner} geben?",true),
   K("TA15","truth","A","Wo war der ungewöhnlichste Ort, an dem du jemanden geküsst hast?",false,["intime_fragen"]),
   K("TA16","truth","A","Hast du schon mal jemanden nur wegen des Geruchs besonders anziehend gefunden?"),

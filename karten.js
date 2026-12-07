@@ -94,10 +94,10 @@ const PRESETS={
   "maleSub":{"label":"Mann Submissive","tags":["kuessen","massage","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_a","edging","anal_p","toys","spanking_p","bondage_p","dominanz_p","nacktheit","public"],"fuer":["mann"]},
   "femDom":{"label":"Frau Dominant","fuer":["frau"],"tags":["kuessen","massage","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","teasing","oral","facesitting","vaginal_p","edging","anal_p","toys","spanking_a","bondage_a","dominanz_a","nacktheit","public"]},
   "femSub":{"label":"Frau Submissive","fuer":["frau"],"tags":["kuessen","massage","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger_p","masturbation","dirty_talk","gentle","praise","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_p","edging","toys","anal_p","spanking_p","bondage_p","dominanz_p","nacktheit","public"]},
-  "nbPenis":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
-  "nbVagina":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
-  "gayTop":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
-  "gayBottom":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
+  "nbPenis":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]},
+  "nbVagina":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]},
+  "gayTop":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]},
+  "gayBottom":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]},
 };
 
 // ============================================================

@@ -20,14 +20,13 @@ const TAGS={
   "nacktheit":"Nacktheit",
   "edging":"Edging",
   "ruined":"Ruined Orgasm",
-  "toys":"Toys",
   "dildo":"Dildo",
   "vibrator":"Vibrator",
   "masturbator":"Masturbator",
   "creampie":"Creampie",
   "facesitting":"Facesitting",
   "deepthroat":"Deepthroat",
-  "facial":"Facial"
+  "facial":"Facial",
   "rough":"Hart",
   "gentle":"Sanft",
   "public":"Vor anderen",
@@ -64,6 +63,7 @@ const KATEGORIEN={
   "oral":{"tags":["facesitting","deepthroat","rimming"]},
   "hoehepunkt":{"label":"Orgasmus","tags":["facial","squirting","creampie"]},
   "kink":{"tags":["gentle","praise","teasing"]},
+  "Toys":{"tags":["dildo","vibrator","masturbator"]},
   "zuschauer":{"label":"Vor anderen","tags":["public","nudes","porno"]},
   "grenzbereich":{"label":"BDSM","tags":["degradation","choking","rough","hairpulling","overstim"],"premium":true}
 };

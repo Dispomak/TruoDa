@@ -2588,5 +2588,533 @@ function render(){
 }
 render();
 </script>
+<!-- ===== ERGÄNZUNGEN: UI, Vibration, Fernvibration, Verbindung, Spielstand ===== -->
+<style>
+/* ===== Hintergrund: eigene feste Ebene, größer als der Bildschirm ===== */
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;
+  font-size:clamp(.94rem,.55rem + 1.85vw,1.06rem)}
+body{background:none;min-height:100dvh;overflow-x:hidden;overflow-x:clip}
+body::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:-120px;height:calc(100vh + 240px);height:calc(100lvh + 240px);
+  pointer-events:none;transform:translateZ(0);
+  background:radial-gradient(1000px 600px at 90% 40px,#3b1242 0%,transparent 60%),
+             radial-gradient(800px 500px at -10% calc(100% - 40px),#25104d 0%,transparent 55%),var(--bg)}
+@media(max-width:620px){#chat.inline::before{left:0;right:0}}
+
+/* ===== Layout und Safe Areas ===== */
+main{padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+  calc(var(--dock,140px) + var(--kb,0px) + 28px) calc(16px + env(safe-area-inset-left))}
+h1{font-size:clamp(2rem,10vw,2.6rem)}
+h1,h2,.big,.gross,.karte .name{overflow-wrap:anywhere}
+.karte{min-height:min(300px,42vh);min-height:min(300px,42svh)}
+.karte .name{font-size:clamp(1.9rem,10vw,2.6rem);line-height:1.15}
+.big{font-size:clamp(1.2rem,5.6vw,1.4rem)}
+.gear{top:calc(8px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));min-width:44px;min-height:44px}
+#menuDlg{overflow:auto}
+@media(max-width:360px){
+  .box{padding:14px 12px}.karte{padding:22px 16px}
+  .paar{flex-wrap:wrap}.btns>button{padding-left:10px;padding-right:10px}
+}
+
+/* ===== Untere Leiste: weicher Übergang statt schwarzem Balken ===== */
+.dock{background:none;pointer-events:none;transform:translateY(calc(-1 * var(--kb,0px)))}
+.dock .in{pointer-events:auto}
+.dock::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:-100px;background:#0e0a13b8;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
+@media(max-height:480px){.dock{padding-top:14px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
+/* Beim Tippen im Spiel bleibt nur das Safeword sichtbar */
+body.tippt .dock button:not(.warn){display:none}
+
+/* ===== Bedienung ===== */
+button,label,.katkopf,.stk,.tagx,.tier{touch-action:manipulation}
+button{min-height:44px;-webkit-user-select:none;user-select:none}
+button.frei{min-height:38px}
+.chip{position:relative}
+input[type=range]{accent-color:var(--acc);height:44px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip input:focus-visible+span,.schalter input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+@media(pointer:coarse){
+  input,select,textarea{font-size:16px!important} /* verhindert den Auto-Zoom auf dem iPhone */
+  .chip span,.stk{padding:10px 14px}
+  .chip.klein span{padding:9px 12px}
+}
+
+/* ===== Chat ===== */
+#chat.auf{top:var(--vt,0px);bottom:auto;height:var(--vh,100dvh);padding-top:calc(14px + env(safe-area-inset-top))}
+#chat.inline{flex-basis:calc(240px + var(--dock,20px) + var(--kb,0px));
+  padding-bottom:calc(var(--dock,20px) + var(--kb,0px) + 4px)}
+#chatListe{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#chat.puls .msg.du:last-child{animation:puls .8s ease}
+@keyframes puls{0%{box-shadow:0 0 0 0 var(--c)}40%{box-shadow:0 0 26px 0 var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ===== Fernvibration: Joystick ===== */
+.vpad{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:14px auto;border-radius:50%;cursor:pointer;border:1px solid var(--c);
+  background:radial-gradient(circle,var(--c) 0 5%,transparent 6%),
+    repeating-radial-gradient(circle closest-side,transparent 0 24%,var(--line) 24.5% 25%),var(--bg2)}
+.vpad::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,var(--c),transparent);
+  opacity:calc(.12 + .6 * var(--v,0));pointer-events:none}
+.vpad i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:var(--c);
+  box-shadow:0 0 30px -4px var(--c);opacity:0;pointer-events:none}
+.vpad.an i{opacity:.9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<script>
+// =====================================================================
+// 1) UI: VIEWPORT, TASTATUR, VIBRATION BEI NACHRICHTEN
+// =====================================================================
+document.querySelector("meta[name=viewport]").content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content";
+(function(){const m=document.createElement("meta");m.name="theme-color";m.content="#0e0a13";document.head.appendChild(m);})();
+
+// ---- Maße: Höhe der unteren Leiste und der Tastatur ----
+const TOUCH=matchMedia("(pointer:coarse)");
+let KB=0,MASS_RAF=0;
+const tippFeld=()=>{
+  const a=document.activeElement;
+  return TOUCH.matches&&a&&a.matches("textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])")?a:null;
+};
+function masse(){
+  const b=document.body,feld=tippFeld(),vv=window.visualViewport,d=document.querySelector("#app .dock");
+  b.classList.toggle("tippt",!!feld&&S.view==="spiel");
+  if(vv&&vv.scale<1.02){
+    b.style.setProperty("--vh",vv.height+"px");
+    b.style.setProperty("--vt",vv.offsetTop+"px");
+    // Wie weit liegt die Leiste hinter der Tastatur?
+    const k=feld&&d?d.getBoundingClientRect().bottom+KB-(vv.offsetTop+vv.height):0;
+    KB=k>60?Math.round(k):0;
+    b.style.setProperty("--kb",KB+"px");
+  }
+  b.style.setProperty("--dock",(d?d.offsetHeight:20)+"px");
+}
+function masseBald(){cancelAnimationFrame(MASS_RAF);MASS_RAF=requestAnimationFrame(masse);}
+// Aktives Eingabefeld über die untere Leiste schieben
+function feldFrei(){
+  masse();
+  const a=tippFeld(),d=document.querySelector("#app .dock");
+  if(!a||!d||a.closest("#chat.auf"))return;
+  const r=a.getBoundingClientRect(),u=r.bottom+12-d.getBoundingClientRect().top;
+  if(u>0&&r.height<140)scrollBy(0,u);
+}
+if(window.visualViewport){
+  visualViewport.addEventListener("resize",()=>requestAnimationFrame(feldFrei));
+  visualViewport.addEventListener("scroll",masseBald);
+}
+window.addEventListener("resize",masseBald);
+document.addEventListener("focusin",()=>setTimeout(feldFrei,60));
+document.addEventListener("focusout",()=>setTimeout(masse,150));
+// Tastatur bleibt offen, wenn man im Remote-Spiel Senden oder Safeword antippt
+document.addEventListener("mousedown",e=>{
+  if(document.body.classList.contains("mitchat")&&e.target.closest("#chat button,.dock button"))e.preventDefault();
+});
+
+// ---- Vibration bei neuer Nachricht ----
+const VIB_KEY="tod_vibration_v1",VIB_DA="vibrate" in navigator;
+let VIB=true;try{VIB=localStorage.getItem(VIB_KEY)!=="aus";}catch(e){}
+function vibToggle(){
+  VIB=!VIB;try{localStorage.setItem(VIB_KEY,VIB?"an":"aus");}catch(e){}
+  if(VIB)try{navigator.vibrate(60);}catch(e){}
+  zahnrad();
+}
+const chatDazuAlt=chatDazu;
+chatDazu=function(m){
+  chatDazuAlt(m);
+  if(m.von!=="du")return;
+  if(VIB&&VIB_DA)try{navigator.vibrate([70,50,70]);}catch(e){}
+  const el=document.getElementById("chat");
+  el.classList.remove("puls");void el.offsetWidth;el.classList.add("puls");
+  setTimeout(()=>el.classList.remove("puls"),900);
+};
+const zahnradAlt=zahnrad;
+zahnrad=function(){
+  zahnradAlt();
+  if(!VIB_DA)return;
+  const b=document.createElement("button");
+  b.className="sec full";b.style.marginTop="8px";b.onclick=vibToggle;
+  b.textContent="Vibration bei Nachrichten: "+(VIB?"an":"aus");
+  const l=document.querySelector("#menuDlg .box>button:last-of-type");l.before(b);
+};
+
+// ---- Nach jedem Zeichnen neu messen ----
+const renderAlt=render;
+render=function(){renderAlt();masse();};
+S.hinweis=LADESTATUS;render();
+</script>
+
+<script>
+// =====================================================================
+// 2) FERNVIBRATION (nur Remote)
+// Aktiv bei Aufgabentyp art:"vibration" oder Tag "fernvibration".
+// Standard: Die Person am Zug spürt, der Partner steuert. Umgekehrt: Feld vibriert:"partner"
+// =====================================================================
+(function(){
+  const T="fernvibration",DA="vibrate" in navigator;
+  const hatVib=c=>c.art==="vibration"||(c.tags||[]).includes(T);
+
+  // Aufgabentyp, Tag und eigene Kategorie. Bewusst nicht vorausgewählt.
+  ART.vibration={label:"Fernvibration",min:0,hilfe:""};
+  D.tags[T]=D.tags[T]||"Vibration aus der Ferne";
+  if(!KAT_VON[T]){
+    D.kat.fern={label:"Fernsteuerung",tags:[T],nur:["remote"]};
+    KAT_VON[T]=["fern"];ALLE_EINTRAEGE.push(T);
+  }
+  // Beispielkarten, solange es keine eigenen Karten dieser Art gibt
+  if(!EXT_KARTEN.some(hatVib))[
+    KX({art:"vibration",timer:60},"RXB1","dare","B","Halte dein Handy dorthin, wo du es gut spürst: in der Hand, am Hals oder auf dem Bauch. {partner} steuert die Vibration.",true,["remote",T]),
+    KX({art:"vibration",timer:45},"RXB2","dare","B","Schließ die Augen. {partner} schickt dir einen Rhythmus, und du beschreibst, wie er sich anfühlt.",true,["remote",T])
+  ].forEach(c=>{EXT_KARTEN.push(c);EXT_IDS.add(c.id);EXT_MAP[c.id]=c;});
+
+  // Der Aufgabentyp verlangt immer die Zustimmung über den Tag
+  const kartenAlt=baueKarten;
+  baueKarten=function(){
+    kartenAlt();
+    S.cards=S.cards.map(c=>c.art==="vibration"&&!c.tags.includes(T)?{...c,tags:[...c.tags,T]}:c);
+  };
+  baueBasis();baueKarten();
+
+  const standAlt=oeffentlicherStand;
+  oeffentlicherStand=function(){
+    const s=standAlt(),a=S.aktuell;
+    if(s.karte&&a&&S.spielmodus==="remote"&&hatVib(a.c)){
+      const sp=aktiv(),q=S.players.find(p=>p!==sp);
+      s.karte.vib={ziel:(a.c.vibriert==="partner"?q:sp).id};
+    }
+    return s;
+  };
+  function karte(){
+    if(S.view!=="spiel"||S.spielmodus!=="remote")return null;
+    const s=S.remote.rolle==="gast"?S.remote.stand:S.aktuell?oeffentlicherStand():null;
+    return s&&s.karte&&s.karte.vib?s.karte:null;
+  }
+  const test=()=>S.remote.rolle==="test";
+
+  // ---- Empfangen: Impulse, die nach innen dichter werden ----
+  const E={nr:0,an:false,v:0,zeit:0,puls:0,uhr:0,wach:null};
+  const pause=v=>30+770*Math.pow(1-v,1.5);
+  const erlaubt=()=>{
+    const k=karte();if(!k)return false;
+    return test()||(E.an&&E.nr===k.nr&&k.vib.ziel===ich().id&&hat(ich(),T));
+  };
+  function stopp(){clearTimeout(E.uhr);E.uhr=0;E.v=0;if(DA)try{navigator.vibrate(0);}catch(e){}}
+  function tick(){
+    // Ohne neues Signal hört die Vibration nach 0,9 Sekunden von selbst auf
+    if(E.v<=0||Date.now()-E.zeit>900||!erlaubt())return stopp();
+    const dauer=E.v>=.93;E.puls=Date.now();
+    if(DA)try{navigator.vibrate(dauer?300:45);}catch(e){}
+    E.uhr=setTimeout(tick,dauer?220:45+pause(E.v));
+  }
+  function setze(v){
+    E.v=v;E.zeit=Date.now();
+    if(v<=0)return stopp();
+    clearTimeout(E.uhr);
+    E.uhr=setTimeout(tick,Math.max(0,E.puls+45+(v>=.93?0:pause(v))-Date.now()));
+  }
+  async function wach(an){
+    try{
+      if(an&&navigator.wakeLock)E.wach=await navigator.wakeLock.request("screen");
+      else if(E.wach){E.wach.release();E.wach=null;}
+    }catch(e){}
+  }
+  function status(){
+    const k=karte();
+    if(k&&echt()&&k.vib.ziel===ich().id)netzSenden({art:"vibstatus",nr:k.nr,an:E.an&&E.nr===k.nr,kann:DA});
+  }
+  window.vibErlauben=function(an){
+    const k=karte();if(!k)return;
+    E.nr=k.nr;E.an=an;
+    if(an&&DA)try{navigator.vibrate(60);}catch(e){}
+    if(!an)stopp();
+    wach(an);status();render();
+  };
+
+  // ---- Senden: Joystick ----
+  const H={id:null,nr:0,v:0,gesendet:0,letzt:0,offen:false},P={nr:0,an:false,kann:true};
+  function sende(v){
+    H.gesendet=v;H.letzt=Date.now();
+    if(test())setze(v);else netzSenden({art:"vib",nr:H.nr,wert:v});
+  }
+  function bewege(e){
+    const el=document.getElementById("vpad");if(!el)return;
+    const r=el.getBoundingClientRect(),R=r.width/2,x=e.clientX-r.left-R,y=e.clientY-r.top-R;
+    const d=Math.hypot(x,y),f=d>R?R/d:1;
+    H.v=d>R?0:Math.max(.04,Math.min(1,1.06-d/R));
+    el.classList.add("an");el.style.setProperty("--v",H.v);
+    el.firstElementChild.style.transform=`translate(${x*f}px,${y*f}px)`;
+    document.getElementById("vtext").textContent=H.v?"Tempo "+Math.round(H.v*100)+" %":"Pause";
+  }
+  function los(zeichnen){
+    if(H.id===null)return;
+    H.id=null;H.v=0;sende(0);
+    const el=document.getElementById("vpad"),t=document.getElementById("vtext");
+    if(el){el.classList.remove("an");el.style.setProperty("--v",0);}
+    if(t)t.textContent="Halten und bewegen";
+    if(H.offen){H.offen=false;if(zeichnen)render();}
+  }
+  window.vibDown=function(e){
+    const k=karte();if(!k||H.id!==null)return;
+    e.preventDefault();H.id=e.pointerId;H.nr=k.nr;bewege(e);sende(H.v);
+  };
+  window.addEventListener("pointermove",e=>{if(e.pointerId===H.id)bewege(e);});
+  ["pointerup","pointercancel"].forEach(n=>window.addEventListener(n,e=>{if(e.pointerId===H.id)los(true);}));
+  window.addEventListener("blur",()=>los(true));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){los(true);stopp();}});
+  setInterval(()=>{
+    if(H.id!==null&&(Math.abs(H.v-H.gesendet)>.01||Date.now()-H.letzt>350))sende(H.v);
+  },100);
+  setInterval(status,3000);
+
+  // ---- Nachrichten ----
+  const netzAlt=netzEmpfangen;
+  netzEmpfangen=function(m){
+    if(m.art==="vib"){
+      const k=karte();
+      if(k&&m.nr===k.nr&&erlaubt())setze(Math.max(0,Math.min(1,+m.wert||0)));
+    }else if(m.art==="vibstatus"){
+      const neu={nr:+m.nr||0,an:!!m.an,kann:!!m.kann};
+      if(neu.nr!==P.nr||neu.an!==P.an||neu.kann!==P.kann){Object.assign(P,neu);render();}
+    }else netzAlt(m);
+  };
+  // Safeword stoppt sofort, ohne auf das andere Gerät zu warten
+  const tueAlt=tue;
+  tue=function(name,daten,wer){
+    if(name==="safeword"){los(false);E.an=false;stopp();wach(false);}
+    tueAlt(name,daten,wer);
+  };
+
+  // ---- Ansicht ----
+  function ansicht(k,s,ichId){
+    const q=s.spieler.find(p=>p.id!==ichId),n=esc(q?q.name:"");
+    if(k.vib.ziel===ichId&&!test()){
+      if(!DA)return `<div class="prob">Dein Browser kann nicht vibrieren (zum Beispiel auf dem iPhone). Nehmt am besten eine andere Karte.</div>`;
+      const an=E.an&&E.nr===k.nr;
+      return `<div class="lbl">Fernvibration</div><div class="mut" style="margin-bottom:10px">${an?n+" hat jetzt die Kontrolle. Du kannst jederzeit stoppen."
+        :n+" kann dein Handy erst steuern, wenn du es erlaubst."}</div>
+        <button class="full${an?" sec warn":""}" onclick="vibErlauben(${!an})">${an?"Vibration stoppen":"Vibration erlauben"}</button>`;
+    }
+    const da=P.nr===k.nr;
+    if(!test()&&da&&!P.kann)return `<div class="prob">Das Gerät von ${n} kann nicht vibrieren. Nehmt am besten eine andere Karte.</div>`;
+    if(!test()&&!(da&&P.an))return `<div class="lbl">Fernvibration</div><div class="mut">Warte, bis ${n} die Vibration erlaubt …</div>`;
+    return `<div class="lbl">Du steuerst</div><div class="mut">${test()?"Im Testbetrieb vibriert dieses Handy selbst. ":""}Innen schneller, außen langsamer. Loslassen stoppt.</div>
+      <div class="vpad halten" id="vpad" style="--c:var(--${k.stufe})" onpointerdown="vibDown(event)"><i></i></div>
+      <div class="mut" id="vtext" style="text-align:center">Halten und bewegen</div>`;
+  }
+  const intAlt=viewInt;
+  viewInt=function(s,ichId){
+    const k=s.karte,h=k.art==="vibration"?"":intAlt(s,ichId);
+    return k.vib?h+ansicht(k,s,ichId):h;
+  };
+  // Während der Joystick gehalten wird, nicht neu zeichnen
+  const zeichneAlt=render;
+  render=function(){
+    if(H.id!==null){
+      const k=karte();
+      if(k&&k.nr===H.nr&&(test()||P.an)){
+        H.offen=true;
+        if(S.remote.rolle==="host")sendeStand(S.hinweis);
+        return;
+      }
+      los(false);
+    }
+    zeichneAlt();
+    const k=karte();
+    if(E.an&&(!k||k.nr!==E.nr)){E.an=false;stopp();wach(false);}
+  };
+  render();
+})();
+</script>
+
+<script>
+// =====================================================================
+// 3) STABILE VERBINDUNG: automatisches Wiederverbinden, Prüfung nach dem Aufwecken, Display bleibt an
+// =====================================================================
+(function(){
+  // Optional eigene STUN/TURN-Server, leer = Standard von PeerJS.
+  // Beispiel: [{urls:"turn:turn.example.org:3478",username:"…",credential:"…"}]
+  const EIGENE_ICE=[];
+  const STILL_MS=16000;                 // so lange darf das Gegenüber schweigen
+  let uhr=0,probe=0,n=0,nWach=0,weg=false;
+
+  const offen=()=>echt()&&S.remote.status==="offen"&&!!V.konn&&V.konn.open;
+  // Nächster Versuch: erst schnell, dann bis zu 15 Sekunden Abstand, ohne Obergrenze
+  function planen(ms){
+    clearTimeout(uhr);if(!echt())return;
+    uhr=setTimeout(()=>{if(echt()&&!offen()&&!document.hidden)verbinde();},ms??Math.min(15000,1500*Math.pow(1.6,n++)));
+  }
+  function fehler(t){setStatus("getrennt",t+" Neuer Versuch folgt automatisch.");planen();}
+
+  verbinde=async function(){
+    const r=S.remote,nr=++V.nr,host=r.rolle==="host",akt=()=>nr===V.nr&&r===S.remote;
+    clearTimeout(uhr);
+    // Gleiches Token = der Server erkennt den Gastgeber wieder und gibt den Raum sofort frei
+    if(!r.token)r.token=neueId()+neueId();
+    setStatus("verbinde");
+    try{
+      if(!window.crypto||!crypto.subtle){setStatus("getrennt","Remote braucht eine https-Seite.");return;}
+      await ladePeer();
+      const key=V.key||await crypto.subtle.importKey("raw",unb64u(r.key),"AES-GCM",false,["encrypt","decrypt"]);
+      if(!akt())return;
+      V.key=key;peerWeg();
+      const o=EIGENE_ICE.length?{config:{iceServers:EIGENE_ICE}}:{};
+      const p=V.peer=host?new Peer("tod-"+r.raum,{...o,token:r.token}):new Peer(o);
+      let gestartet=false;
+      p.on("open",()=>{
+        if(p!==V.peer||!akt())return;
+        if(host){if(!offen())setStatus("wartet");}
+        else if(!gestartet){gestartet=true;konnAnbinden(p.connect("tod-"+r.raum,{reliable:true}));}
+      });
+      p.on("connection",k=>{if(p===V.peer&&host)konnAnbinden(k);else k.close();});
+      p.on("disconnected",()=>setTimeout(()=>{
+        if(p===V.peer&&!p.destroyed&&p.disconnected)try{p.reconnect();}catch(e){}
+      },2000));
+      p.on("error",e=>{
+        if(p!==V.peer||!akt()||offen())return;
+        fehler(e.type==="peer-unavailable"?anzeige(anderer())+" ist gerade nicht erreichbar."
+          :e.type==="unavailable-id"?"Der Raum wird noch freigegeben.":"Verbindung fehlgeschlagen ("+(e.type||"unbekannt")+").");
+      });
+      setTimeout(()=>{
+        if(akt()&&!offen()&&(!host||S.remote.status==="verbinde"))fehler("Keine Verbindung möglich.");
+      },20000);
+    }catch(e){if(akt())fehler(e.message||"Verbindung fehlgeschlagen.");}
+  };
+  getrennt=function(){
+    const k=V.konn;V.konn=null;if(k)try{k.close();}catch(e){}
+    if(!echt())return;
+    const host=S.remote.rolle==="host";
+    n=0;weg=false;
+    setStatus(host?"wartet":"getrennt","Verbindung unterbrochen.");
+    planen(host?300:1200);              // der Gastgeber meldet sich zuerst neu an
+  };
+  neuVerbinden=function(){n=0;planen(0);};
+  const verbundenAlt=verbunden;
+  verbunden=function(){n=0;weg=false;clearTimeout(uhr);verbundenAlt();};
+
+  // ---- Aufwecken: Verbindung prüfen, tote sofort ersetzen ----
+  function wach(){
+    if(!echt()||document.hidden)return;
+    nWach=Date.now();n=0;displayAn();
+    if(!offen())return planen(200);
+    const t=Date.now();
+    netzSenden({art:"weg",an:false});netzSenden({art:"probe"});
+    clearTimeout(probe);
+    probe=setTimeout(()=>{if(offen()&&V.letzte<t)getrennt();},5000);
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden)wach();
+    else if(offen())netzSenden({art:"weg",an:true});
+  });
+  document.addEventListener("resume",wach);
+  window.addEventListener("pageshow",wach);
+  window.addEventListener("online",wach);
+
+  const netzAlt2=netzEmpfangen;
+  netzEmpfangen=function(m){
+    if(m.art==="probe")netzSenden({art:"ping"});
+    else if(m.art==="weg"){if(weg!==!!m.an){weg=!!m.an;render();}}
+    else netzAlt2(m);
+  };
+  const leisteAlt=netzLeiste;
+  netzLeiste=function(){
+    const h=leisteAlt(),name=echt()?esc(anzeige(anderer())):"";
+    return weg&&offen()?h.replace("Verbunden mit "+name,()=>name+" ist kurz weg …"):h;
+  };
+
+  // ---- Display während des Remote-Spiels anlassen ----
+  let sperre=null,fragt=false;
+  async function displayAn(){
+    if(!navigator.wakeLock||fragt||document.hidden||(sperre&&!sperre.released))return;
+    fragt=true;
+    try{sperre=await navigator.wakeLock.request("screen");}catch(e){}
+    fragt=false;
+  }
+  setInterval(()=>{
+    if(!echt()){
+      clearTimeout(uhr);
+      if(sperre){try{sperre.release();}catch(e){}sperre=null;}
+      return;
+    }
+    if(document.hidden)return;
+    displayAn();
+    // Beide wach, aber Funkstille: nicht 40 Sekunden warten
+    if(offen()&&!weg&&Date.now()-V.letzte>STILL_MS&&Date.now()-nWach>7000)getrennt();
+  },4000);
+})();
+</script>
+
+<script>
+// =====================================================================
+// 4) SPIELSTAND ÜBERSTEHT NEULADEN
+// Liegt im sessionStorage: nur dieser Tab, weg beim Schließen, beim Weg ins Menü oder nach 6 Stunden.
+// Der Chat wird bewusst nicht gespeichert.
+// =====================================================================
+(function(){
+  const KEY="tod_sitzung_v1",MAX=6*3600000,HASH=location.hash;
+  const ANSICHTEN=["namen","einst","profil","lobby","warten","spiel"];
+  let uhr=0;
+  const loeschen=()=>{try{sessionStorage.removeItem(KEY);}catch(e){}};
+  // Hinter Dev-Modus, Datenschutz und Merkliste die eigentliche Ansicht finden
+  function ansicht(){
+    let v=S.view;
+    for(let i=0;i<4;i++){
+      if(v==="dev"||v==="editor")v=S.vorDev;
+      else if(v==="datenschutz"||v==="merkliste")v=S.vorInfo;
+    }
+    return v;
+  }
+  function sichern(){
+    clearTimeout(uhr);
+    const view=ansicht();
+    if(!ANSICHTEN.includes(view))return loeschen();
+    const a=S.aktuell,{ok,rolle,ich:nr,raum,key,token,ichBereit,gastBereit,stand}=S.remote;
+    try{
+      sessionStorage.setItem(KEY,JSON.stringify({v:1,zeit:Date.now(),hash:HASH,view,
+        spielmodus:S.spielmodus,spielerJe:S.spielerJe,players:S.players,config:S.config,game:S.game,
+        profilIdx:S.profilIdx,frei:S.frei,extra:S.extra,ersetzen:S.ersetzen,knr:KNR,gesehen:[...MERK_GESEHEN],
+        remote:{ok,rolle,ich:nr,raum,key,token,ichBereit,gastBereit,stand},
+        aktuell:a?{id:a.c.id,pa:a.pa.map(p=>p.id),k:a.k,nr:a.nr,st:a.st,timer:a.timer}:null}));
+    }catch(e){}
+  }
+  function laden(){
+    let d=null;try{d=JSON.parse(sessionStorage.getItem(KEY));}catch(e){}
+    if(!d)return false;
+    const neueEinladung=einlParse(HASH)&&HASH!==d.hash;
+    if(d.v!==1||Date.now()-d.zeit>MAX||neueEinladung||!istModusTag(d.spielmodus)||!ANSICHTEN.includes(d.view)
+      ||!Array.isArray(d.players)||!d.game||!d.config){loeschen();return false;}
+    S.extra=d.extra||[];S.ersetzen=!!d.ersetzen;S.frei=d.frei||[];
+    S.config=d.config;S.game=d.game;S.profilIdx=d.profilIdx||0;
+    S.spielmodus=d.spielmodus;S.players=d.players;
+    S.spielerJe={...(d.spielerJe||{}),[d.spielmodus]:d.players};
+    S.remote={...remoteLeer(),...d.remote};
+    S.eigenes=echt()?ich():null;
+    KNR=d.knr||0;(d.gesehen||[]).forEach(id=>MERK_GESEHEN.add(id));
+    baueKarten();
+    // Offene Karte samt Antworten und Timer wiederherstellen
+    S.aktuell=null;
+    if(d.aktuell){
+      const c=S.cards.find(x=>x.id===d.aktuell.id),pa=d.aktuell.pa.map(id=>S.players.find(p=>p.id===id));
+      if(c&&pa.every(Boolean))S.aktuell={c,pa,k:d.aktuell.k,nr:d.aktuell.nr,st:d.aktuell.st,timer:d.aktuell.timer};
+    }
+    S.view=d.view;S.katAuf=null;S.geschAuf=false;
+    S.verdeckt=d.view==="profil"&&S.spielmodus!=="solo"&&!echt(); // Profile nie offen wieder anzeigen
+    S.hinweis="Spielstand wiederhergestellt.";
+    return true;
+  }
+
+  // Nach jedem Zeichnen und beim Verlassen der Seite sichern
+  const renderVor=render;
+  render=function(){renderVor();clearTimeout(uhr);uhr=setTimeout(sichern,300);};
+  window.addEventListener("pagehide",sichern);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)sichern();});
+
+  // Datenschutzhinweis anpassen
+  const dsAlt=dsText;
+  dsText=function(){
+    return dsAlt().replace("Beim Neuladen der Seite sind sie weg.",
+      "Damit ein Neuladen das Spiel nicht beendet, werden sie vorübergehend in diesem Browser-Tab gespeichert.")
+    +`<div class="lbl">Zwischenspeicher für laufende Spiele</div><div class="mut">Solange ein Spiel läuft, speichert dieser Tab Namen, Profile, Spielstand und bei Remote den Raumschlüssel. Beim Gastgeber gehört auch das Profil des Gegenübers dazu. Gelöscht wird das, wenn du ins Menü gehst oder den Tab schließt. Nach 6 Stunden wird der Stand nicht mehr geladen und beim nächsten Öffnen gelöscht. Der Chat wird nie gespeichert.</div>`;
+  };
+
+  if(laden()){render();if(echt())verbinde();}
+})();
+</script>
+<!-- ===== ENDE ERGÄNZUNGEN ===== -->
 </body>
 </html>

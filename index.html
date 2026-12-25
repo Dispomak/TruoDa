@@ -3115,6 +3115,454 @@ S.hinweis=LADESTATUS;render();
   if(laden()){render();if(echt())verbinde();}
 })();
 </script>
-<!-- ===== ENDE ERGÄNZUNGEN ===== -->
+<style>
+.ids{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ids span{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:.8rem;cursor:pointer}
+.ids .f{border-color:#ff7d9a;color:#ffb3c9}.ids .g{border-color:var(--B)}.ids .akt{background:var(--acc);color:#fff}
+.feld{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem;overflow-wrap:anywhere}
+.feld.anders{color:var(--B)}
+#edOut{white-space:pre;overflow:auto;min-height:320px}
+</style>
+<script>
+// =====================================================================
+// 5) EDITOR PLUS: Übersicht, Duplikate, Tag-Verwaltung, formatierter Export mit Kommentaren
+// =====================================================================
+(function(){
+  const kopie=o=>JSON.parse(JSON.stringify(o));
+  const link=(id,t)=>`<a class="idl" onclick="edSpring(${js(id)})">${esc(t||id)}</a>`;
+
+  // ---------- Ausgangszustand und lokale Entscheidungen ----------
+  const ROH=EXT_KARTEN.slice(),zahl={};
+  ROH.forEach(c=>zahl[c.id]=(zahl[c.id]||0)+1);
+  const SCHL=(()=>{const z={};return ROH.map(c=>{const k=c.id+"§"+stab(canon(c));z[k]=(z[k]||0)+1;return k+"§"+z[k];});})();
+  const D0={tags:{...D.tags},kat:kopie(D.kat),paar:Object.fromEntries(Object.entries(D.paare).map(([k,v])=>[k,v.label]))};
+  const XT=X.tags||{},XK=X.kategorien||{};
+  // Tags aus der HTML lassen sich über die karten.js nicht löschen oder verschieben
+  const inHtmlKat=t=>Object.keys(D0.kat).some(k=>k!=="sonstiges"&&D0.kat[k].tags.includes(t)&&!((XK[k]||{}).tags||[]).map(norm).includes(t));
+  const fest=t=>(t in D0.tags&&!(t in XT))||inHtmlKat(t);
+
+  const td=()=>ED.tagdef=Object.assign({neu:{},kat:{},weg:[],paar:{}},ED.tagdef);
+  const dup=()=>ED.dup=ED.dup||{};
+  // Erledigtes nach dem Hochladen der neuen karten.js aufräumen
+  for(const k in dup()){const i=SCHL.indexOf(k);if(i<0||zahl[ROH[i].id]<2)delete ED.dup[k];}
+  (function(){
+    const t=td();
+    for(const k in t.neu)if(XT[k]===t.neu[k])delete t.neu[k];
+    for(const k in t.kat)if(((XK[t.kat[k]]||{}).tags||[]).includes(k))delete t.kat[k];
+    for(const k in t.paar)if(t.paar[k]===D0.paar[k])delete t.paar[k];
+    t.weg=t.weg.filter(k=>k in XT);
+  })();
+
+  let stempel="";
+  function anwenden(){
+    const t=td(),d=dup(),st=JSON.stringify([t,d]);
+    if(st===stempel)return;stempel=st;
+    // Karten: gelöschte Duplikate weglassen, verschobene unter neuer ID führen
+    EXT_KARTEN.length=0;
+    ROH.forEach((c,i)=>{
+      const e=d[SCHL[i]];
+      if(!e)return EXT_KARTEN.push(c);
+      if(!e.id)return;
+      const n={...c,id:e.id},r=c.rollen||ALLE_ROLLEN[c.id];
+      if(r)n.rollen=kopie(r);
+      EXT_KARTEN.push(n);
+    });
+    EXT_IDS.clear();for(const k in EXT_MAP)delete EXT_MAP[k];
+    EXT_KARTEN.forEach(c=>{EXT_IDS.add(c.id);EXT_MAP[c.id]=c;});
+    // Tags und Kategorien
+    for(const k in D.tags)delete D.tags[k];
+    Object.assign(D.tags,D0.tags);t.weg.forEach(k=>{if(!fest(k))delete D.tags[k];});Object.assign(D.tags,t.neu);
+    for(const k in D.paare)D.paare[k].label=t.paar[k]||D0.paar[k];
+    for(const k in D.kat)delete D.kat[k];
+    Object.assign(D.kat,kopie(D0.kat));
+    const raus=x=>{for(const k in D.kat)D.kat[k].tags=D.kat[k].tags.filter(y=>y!==x);};
+    t.weg.forEach(x=>{if(!(x in D.tags))raus(x);});
+    for(const x in t.kat)if(x in D.tags&&D.kat[t.kat[x]]){raus(x);D.kat[t.kat[x]].tags.push(x);}
+    const drin=new Set(Object.keys(D.kat).flatMap(katTags)),rest=Object.keys(D.tags).filter(x=>!drin.has(x)&&!D.paare[x]);
+    if(rest.length){D.kat.sonstiges=D.kat.sonstiges||{label:"Sonstiges",tags:[]};D.kat.sonstiges.tags.push(...rest);}
+    if(D.kat.sonstiges&&!D.kat.sonstiges.tags.length)delete D.kat.sonstiges;
+    for(const k in KAT_VON)delete KAT_VON[k];
+    for(const k in D.kat)for(const x of katTags(k))(KAT_VON[x]=KAT_VON[x]||[]).push(k);
+    ALLE_EINTRAEGE.length=0;ALLE_EINTRAEGE.push(...uniq(Object.keys(D.kat).flatMap(katTags)));
+  }
+  const basisAlt=baueBasis;
+  baueBasis=function(){anwenden();basisAlt();};
+  baueBasis();baueKarten();
+
+  // ---------- Übersicht ----------
+  S.ed.ueb=true;
+  const doppelt=()=>{const z={};EXT_KARTEN.forEach(c=>z[c.id]=(z[c.id]||0)+1);return Object.keys(z).filter(k=>z[k]>1).sort(natSort);};
+  function fehlerListe(){
+    const g={},ids=new Set();
+    edKarten().filter(c=>!istWeg(c.id)).forEach(c=>probleme0(c,rollenVon(c.id)).forEach(p=>{
+      const k=p.replace(/[:({„–\d].*$/,"").trim()||p.split("–")[0].trim();
+      (g[k]=g[k]||new Set()).add(c.id);ids.add(c.id);
+    }));
+    return {g,ids};
+  }
+  const probleme0=probleme;
+  function edSpring(id){
+    edGehe(id);const e=document.getElementById("edVor");
+    if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-12);
+  }
+  function edFilter(m,typ,st){Object.assign(S.ed,{spielmodus:m,typ,stufe:st,id:null});render();}
+  function edNaechsterFehler(){
+    const l=[...fehlerListe().ids].sort(natSort);if(!l.length)return;
+    edSpring(l[(l.indexOf(S.ed.id)+1)%l.length]);
+  }
+  function uebersicht(){
+    const {g,ids}=fehlerListe(),dp=doppelt(),auf=S.ed.ueb,alle=edKarten().filter(c=>!istWeg(c.id));
+    const zeile=(m,typ)=>`<div class="mut">${typ==="truth"?"Wahrheit":"Pflicht"}: ${SPIELSTUFEN.map(s=>
+      `<a class="idl" onclick="edFilter(${js(m)},${js(typ)},${js(s)})">${s} ${alle.filter(c=>imModus(c,m)&&c.typ===typ&&c.stufe===s).length}</a>`).join(" · ")}</div>`;
+    const quelle=(x,start)=>x?x.length+" aus karten.js":start.length+" Startkarten der HTML";
+    return `<div class="box"><div class="kat${auf?" offen":""}"><div class="katkopf" style="padding:0" onclick="S.ed.ueb=!S.ed.ueb;render()">
+      <span class="n">Übersicht<div class="mut">${alle.length} Karten · ${ids.size} mit Hinweisen · ${dp.length} doppelte IDs</div></span><span class="auf">▾</span></div>
+      ${auf?`<div style="padding-top:10px">
+        <div class="${LADESTATUS?"prob":"ok"}">${LADESTATUS?"⚠ "+esc(LADESTATUS):"✓ karten.js geladen."}</div>
+        <div class="mut">Klassisch: ${X_KARTEN.length} aus karten.js · Solo: ${quelle(X.solo,START_SOLO)} · Remote: ${quelle(X.remote,START_REMOTE)}</div>
+        ${Object.keys(MODI).map(m=>`<div class="lbl">${esc(MODI[m].label)}</div>${zeile(m,"truth")}${zeile(m,"dare")}`).join("")}
+        <div class="lbl">Hinweise</div>
+        ${dp.length?`<div class="prob">Doppelte IDs: ${esc(dp.join(", "))} · <a class="idl" onclick="S.ed.tab='dup';render()">vergleichen</a></div>`:""}
+        ${Object.keys(g).map(k=>`<div class="mut" style="margin:6px 0"><b>${esc(k)} (${g[k].size}):</b> ${[...g[k]].sort(natSort).map(i=>link(i)).join(", ")}</div>`).join("")}
+        ${ids.size?`<button class="sec full" style="margin-top:8px" onclick="edNaechsterFehler()">Nächste Karte mit Hinweis</button>`:dp.length?"":`<div class="ok">✓ Keine Auffälligkeiten.</div>`}
+        <div class="lbl">Aktuelle Auswahl</div>
+        <div class="ids">${edListe().map(c=>`<span class="${c.id===S.ed.id?"akt":ids.has(c.id)?"f":geaendert(c.id)?"g":""}" onclick="edSpring(${js(c.id)})">${esc(c.id)}</span>`).join("")}</div>
+        <div class="hint" style="margin-top:6px">Rot = Hinweis, gelb = lokal geändert.</div></div>`:""}</div></div>`;
+  }
+  const kartenEdAlt=viewKartenEd;
+  viewKartenEd=function(){const h=kartenEdAlt();return uebersicht()+h;};
+
+  // ---------- Tags einer Karte direkt als Text ----------
+  function edTagText(v){
+    const neu=v.split(/[,;\s]+/).map(x=>x.replace(/[^\wäöüÄÖÜß|]/g,"")).filter(Boolean);
+    setKarte({tags:uniq([...aktKarte().tags.filter(istModusTag),...neu])});render();
+  }
+  const eigenAlt=secEigen;
+  secEigen=function(){
+    return eigenAlt()+`<div class="lbl">Tags als Text bearbeiten</div>
+      <input autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(aktKarte().tags.filter(t=>!istModusTag(t)).join(", "))}" onchange="edTagText(this.value)">
+      <div class="hint">Mit Komma trennen. Entweder-oder mit |</div>`;
+  };
+  const probAlt=secProbleme;
+  secProbleme=function(){
+    return (doppelt().includes(S.ed.id)?`<div class="prob">⚠ Diese ID gibt es mehrfach. Änderungen hier würden alle Fassungen überschreiben. <a class="idl" onclick="S.ed.tab='dup';render()">Erst vergleichen</a></div>`:"")+probAlt();
+  };
+
+  // ---------- Duplikate ----------
+  const alleIds=()=>new Set([...ROH.map(c=>c.id),...edKarten().map(c=>c.id),...Object.keys(ED.weg),...Object.values(dup()).map(e=>e.id).filter(Boolean)]);
+  function freieId(id){
+    const pre=String(id).replace(/\d+$/,"");let m=0;
+    alleIds().forEach(x=>{x=String(x);if(x.startsWith(pre)&&/^\d+$/.test(x.slice(pre.length)))m=Math.max(m,+x.slice(pre.length));});
+    return pre+(m+1);
+  }
+  const offeneFassungen=id=>ROH.map((c,i)=>i).filter(i=>ROH[i].id===id&&!dup()[SCHL[i]]);
+  function dupLoeschen(i){
+    if(offeneFassungen(ROH[i].id).length<2)return;
+    dup()[SCHL[i]]={weg:true};edNeu();render();
+  }
+  function dupBehalten(i){offeneFassungen(ROH[i].id).forEach(j=>{if(j!==i)dup()[SCHL[j]]={weg:true};});edNeu();render();}
+  function dupVerschieben(i){
+    const n=document.getElementById("dup"+i).value.trim().replace(/\s+/g,"");
+    if(!n)return alert("Bitte eine ID eingeben.");
+    if(alleIds().has(n))return alert("Die ID „"+n+"“ ist schon vergeben.");
+    dup()[SCHL[i]]={id:n};edNeu();S.hinweis=ROH[i].id+" → "+n;render();
+  }
+  function dupZurueck(i){
+    const e=dup()[SCHL[i]];if(!e)return;
+    if(e.id){
+      if((hatEig(ED.karten,e.id)||hatEig(ED.rollen,e.id))&&!confirm("Deine Änderungen an "+e.id+" gehen dabei verloren. Fortfahren?"))return;
+      delete ED.karten[e.id];delete ED.rollen[e.id];delete ED.weg[e.id];
+    }
+    delete ED.dup[SCHL[i]];edNeu();render();
+  }
+  function felder(c){
+    const k=canon(c),o={Text:k.text,Typ:k.typ==="truth"?"Wahrheit":"Pflicht",Stufe:k.stufe,Tags:[...k.tags].sort().join(", ")||"–",
+      Romantisch:k.romantisch?"ja":"nein",Modus:k.modus,Beteiligte:String(k.beteiligte)};
+    for(const f in k)if(!STD_FELDER.includes(f))o[f]=fmt(k[f]);
+    return o;
+  }
+  function viewDup(){
+    const ids=doppelt().filter(id=>offeneFassungen(id).length>1),fertig=ROH.map((c,i)=>i).filter(i=>dup()[SCHL[i]]);
+    const texte={};
+    edKarten().filter(c=>!istWeg(c.id)&&c.text).forEach(c=>{const k=c.text.toLowerCase().replace(/[^a-zäöüß0-9{}]+/g," ").trim();(texte[k]=texte[k]||new Set()).add(c.id);});
+    const gleich=Object.values(texte).filter(s=>s.size>1);
+    return `<div class="box"><div class="lbl">Doppelte IDs</div>
+      <div class="mut">Unterschiede sind gelb. Beim Verschieben werden die Rollen der alten ID mitkopiert, prüfe sie danach kurz.</div>
+      ${ids.length?"":`<div class="ok" style="margin-top:8px">✓ Keine offenen Duplikate.</div>`}</div>
+    ${ids.map(id=>{
+      const l=offeneFassungen(id),F=l.map(i=>felder(ROH[i])),namen=uniq(F.flatMap(f=>Object.keys(f)));
+      const anders=new Set(namen.filter(n=>new Set(F.map(f=>f[n])).size>1)),neu=freieId(id);
+      return `<h2 style="margin-top:22px">${esc(id)}</h2>
+        <div class="mut">${anders.size?"Unterschiedlich: "+esc([...anders].join(", ")):"Alle Fassungen sind identisch."}${hatEig(ED.karten,id)?" · Es gibt lokale Änderungen an dieser ID. Sie gelten für die Fassung, die bleibt.":""}</div>
+        ${l.map((i,n)=>`<div class="box"><div class="lbl">Fassung ${n+1} von ${l.length}</div>
+          ${namen.map(x=>`<div class="feld${anders.has(x)?" anders":""}"><span class="mut">${esc(x)}:</span> ${esc(F[n][x]??"–")}</div>`).join("")}
+          <div class="btns" style="margin-top:12px"><button class="sec" onclick="dupBehalten(${i})">Nur diese behalten</button><button class="sec warn" onclick="dupLoeschen(${i})">Diese löschen</button></div>
+          <div class="row" style="margin:8px 0 0"><input id="dup${i}" style="flex:1;min-width:0" value="${esc(neu)}"><button class="sec" onclick="dupVerschieben(${i})">Auf diese ID</button></div></div>`).join("")}`;
+    }).join("")}
+    ${gleich.length?`<div class="box"><div class="lbl">Gleicher Text, verschiedene IDs</div>${gleich.map(s=>`<div class="mut">${[...s].sort(natSort).map(i=>link(i)).join(" = ")}</div>`).join("")}</div>`:""}
+    ${fertig.length?`<div class="box"><div class="lbl">Entschieden</div>${fertig.map(i=>{const e=dup()[SCHL[i]];
+      return `<div class="frow"><span>${esc(ROH[i].id)} ${e.id?"→ "+link(e.id):"gelöscht"}<div class="hint">${esc(ROH[i].text.slice(0,70))}</div></span>
+        <button class="sec frei" onclick="dupZurueck(${i})">Rückgängig</button></div>`;}).join("")}</div>`:""}`;
+  }
+
+  // ---------- Tag-Verwaltung ----------
+  S.ed.tagAuf=null;
+  function nutzung(){
+    const u={};
+    edKarten().filter(c=>!istWeg(c.id)).forEach(c=>flatTags(kartenTagsAlle({...c,rollen:rollenVon(c.id)})).forEach(t=>{
+      let n=norm(t);if(istModusTag(n))return;
+      const m=n.match(/^(.+)_(a|p)$/);if(m&&D.paare[m[1]])n=m[1];
+      (u[n]=u[n]||new Set()).add(c.id);
+    }));
+    return u;
+  }
+  function ersetze(l,alt,neu){
+    const tr=x=>x===alt||norm(x)===alt?neu:x;
+    return uniq(l.map(x=>ALT(x)?uniq(altOpts(x).map(tr).filter(Boolean)).join("|"):tr(x)).filter(Boolean));
+  }
+  // Tag auf allen Karten, in Rollen, Presets und Vorauswahl ersetzen (neu=null entfernt ihn)
+  function ueberall(alt,neu){
+    const l=edKarten().filter(c=>flatTags(kartenTagsAlle({...c,rollen:rollenVon(c.id)})).some(t=>t===alt||norm(t)===alt));
+    const dp=doppelt().filter(id=>l.some(c=>c.id===id));
+    if(dp.length){alert("Kläre zuerst die doppelten IDs: "+dp.join(", "));return false;}
+    l.forEach(c=>{
+      const id=c.id,k={...c,tags:ersetze(c.tags,alt,neu)},o=canon(orig(id));
+      if(o&&stab(k)===stab(o))delete ED.karten[id];else ED.karten[id]=k;
+      const r0=rollenVon(id);if(!r0)return;
+      let r=kopie(r0);for(const s in r)if(r[s].tags)r[s].tags=ersetze(r[s].tags,alt,neu);
+      r=rollenSauber(r);
+      if(stab(r)===stab(rollenSauber(origRollen(id))))delete ED.rollen[id];else ED.rollen[id]=r;
+    });
+    const p=prKopie();for(const k in p)if(p[k].tags)p[k].tags=ersetze(p[k].tags,alt,neu);
+    if(JSON.stringify(p)!==JSON.stringify(presetsAkt()))ED.presets=p;
+    const v=vorKopie();for(const k in v)v[k]=ersetze(v[k],alt,neu);
+    if(JSON.stringify(v)!==JSON.stringify(vorAkt()))ED.vor=v;
+    return true;
+  }
+  function tagDefWeg(k){
+    if(fest(k))return;
+    const t=td();delete t.neu[k];delete t.kat[k];if(k in XT&&!t.weg.includes(k))t.weg.push(k);
+  }
+  function tagAnlegen(k,label){
+    const t=td();t.weg=t.weg.filter(x=>x!==k);
+    if(D0.tags[k]!==label)t.neu[k]=label;
+  }
+  function schluesselOk(k){
+    if(!/^[a-z0-9äöüß][a-z0-9_äöüß]*$/.test(k)||/_(a|p)$/.test(k)||istModusTag(k)){
+      alert("Erlaubt sind Kleinbuchstaben, Zahlen und _. Die Endungen _a und _p sowie Namen der Spielmodi sind reserviert.");return false;}
+    return true;
+  }
+  function tagNeu(){
+    const k=document.getElementById("tagKey").value.trim().toLowerCase(),l=document.getElementById("tagLab").value.trim();
+    if(!schluesselOk(k))return;
+    if(bekannt(k))return alert("Diesen Tag gibt es schon.");
+    tagAnlegen(k,l||k);S.ed.tagAuf=k;edNeu();render();
+  }
+  function tagUnbekannt(k){
+    if(!schluesselOk(k))return;
+    const l=prompt("Anzeigename für „"+k+"“:",k);if(l===null)return;
+    tagAnlegen(k,l.trim()||k);S.ed.tagAuf=k;edNeu();render();
+  }
+  function tagLabel(k,v){
+    v=v.trim();const t=td(),z=D.paare[k]?t.paar:t.neu,vor=D.paare[k]?D0.paar[k]:D0.tags[k];
+    if(v){if(v===vor)delete z[k];else z[k]=v;}
+    edNeu();render();
+  }
+  function tagKat(k,v){td().kat[k]=v;edNeu();render();}
+  function tagUmbenennen(alt){
+    const n=document.getElementById("tagZiel").value.trim().toLowerCase();
+    if(!n||n===alt)return;
+    if(bekannt(n)){if(!confirm("„"+n+"“ gibt es schon. „"+alt+"“ damit zusammenführen?"))return;}
+    else if(!schluesselOk(n))return;
+    const label=D.tags[alt]&&D.tags[alt]!==alt?D.tags[alt]:n,k=(KAT_VON[alt]||[])[0],neu=!bekannt(n);
+    if(!ueberall(alt,n))return;
+    if(neu){tagAnlegen(n,label);if(k&&k!=="sonstiges"&&k!=="fern")td().kat[n]=k;}
+    tagDefWeg(alt);S.ed.tagAuf=n;edNeu();render();
+  }
+  function tagLoeschen(k,n){
+    if(!confirm(`„${k}“ von ${n} Karten entfernen${fest(k)?"":" und löschen"}?`))return;
+    if(!ueberall(k,null))return;
+    tagDefWeg(k);S.ed.tagAuf=null;edNeu();render();
+  }
+  function viewTags(){
+    const u=nutzung(),ids=k=>[...(u[k]||[])].sort(natSort),unb=Object.keys(u).filter(k=>!bekannt(k)).sort(natSort);
+    const kats=Object.keys(D.kat).filter(k=>k!=="fern"&&k!=="sonstiges").map(k=>[k,D.kat[k].label||k]).concat([["sonstiges","Sonstiges"]]);
+    const karten=k=>`<div class="lbl">Karten (${ids(k).length})</div><div class="mut">${ids(k).map(i=>link(i)).join(", ")||"–"}</div>`;
+    const ziel=k=>`<div class="lbl">Umbenennen oder zusammenführen</div>
+      <div class="row"><input id="tagZiel" style="flex:1;min-width:0" autocapitalize="off" spellcheck="false" value="${esc(k)}"><button class="sec" onclick="tagUmbenennen(${js(k)})">Übernehmen</button></div>
+      <div class="hint">Ändert alle Karten, Rollen, Presets und die Vorauswahl.${fest(k)?" Der alte Tag bleibt erhalten, weil er fest in der HTML steht.":""}</div>`;
+    const zeile=(k,l,inhalt)=>{const auf=S.ed.tagAuf===k;return `<div class="kat${auf?" offen":""}">
+      <div class="katkopf" onclick="S.ed.tagAuf=${auf?"null":js(k)};render()"><span class="n">${esc(l)}<div class="hint">${esc(k)} · ${ids(k).length} Karten</div></span><span class="auf">▾</span></div>
+      ${auf?`<div class="katinhalt">${inhalt()}</div>`:""}</div>`;};
+    const tagZ=k=>zeile(k,D.tags[k],()=>`<div class="lbl">Anzeigename</div><input value="${esc(D.tags[k])}" onchange="tagLabel(${js(k)},this.value)">
+      <div class="lbl">Kategorie im Profil</div>${fest(k)?`<div class="mut">${esc((KAT_VON[k]||[]).map(x=>D.kat[x].label||x).join(", "))} (fest in der HTML)</div>`
+        :`<select onchange="tagKat(${js(k)},this.value)">${opt(kats,(KAT_VON[k]||["sonstiges"])[0])}</select>`}
+      ${ziel(k)}${karten(k)}
+      <button class="sec warn full" style="margin-top:12px" onclick="tagLoeschen(${js(k)},${ids(k).length})">${fest(k)?"Von allen Karten entfernen":"Tag löschen"}</button>`);
+    return `<div class="box"><div class="lbl">Neuer Tag</div>
+      <input id="tagKey" autocapitalize="off" spellcheck="false" placeholder="Schlüssel, z. B. public">
+      <input id="tagLab" style="margin:8px 0" placeholder="Anzeigename"><button class="sec full" onclick="tagNeu()">+ Tag anlegen</button></div>
+    ${unb.length?`<div class="box"><div class="lbl">Unbekannte Tags auf Karten</div>
+      ${unb.map(k=>zeile(k,"⚠ "+k,()=>`<button class="sec full" onclick="tagUnbekannt(${js(k)})">Als Tag anlegen</button>${ziel(k)}${karten(k)}
+        <button class="sec warn full" style="margin-top:12px" onclick="tagLoeschen(${js(k)},${ids(k).length})">Von allen Karten entfernen</button>`)).join("")}</div>`:""}
+    <div class="box"><div class="lbl">Tags</div>${Object.keys(D.tags).filter(k=>!D.paare[k]).sort((a,b)=>D.tags[a].localeCompare(D.tags[b],"de")).map(tagZ).join("")}</div>
+    <div class="box"><div class="lbl">Rollenpaare</div><div class="mut">Hier lässt sich nur der Anzeigename ändern.</div>
+      ${Object.keys(D.paare).map(k=>zeile(k,D.paare[k].label||k,()=>`<div class="lbl">Anzeigename</div><input value="${esc(D.paare[k].label||k)}" onchange="tagLabel(${js(k)},this.value)">${rollenHinweis(k)}${karten(k)}`)).join("")}</div>`;
+  }
+
+  // ---------- Kommentare der geladenen karten.js ----------
+  const KOMM={};let kommStand="";
+  async function ladeKommentare(){
+    if(kommStand)return;kommStand="Kommentare werden gelesen …";
+    try{
+      const s=document.querySelector('script[src*="karten.js"]'),a=await fetch(s.src);
+      if(!a.ok)throw 0;
+      let puffer=[];
+      for(const z of (await a.text()).split("\n")){
+        const t=z.trim();
+        if(!t)continue;
+        if(t.startsWith("//")){if(/^\/\/\s*[-=─#*]{3,}/.test(t))puffer=[];else puffer.push(t);continue;}
+        const m=t.match(/["'`]([^"'`]+)["'`]\s*,\s*["'`](?:truth|dare)["'`]/);
+        if(m){
+          const e=t.match(/\)\s*,?\s*(\/\/.*)$/);if(e)puffer.push(e[1]);
+          if(puffer.length)KOMM[m[1]]=puffer;
+          puffer=[];
+        }else if(!/^KX\(/.test(t))puffer=[];
+      }
+      kommStand=Object.keys(KOMM).length+" Karten mit eigenen Kommentaren gefunden. Sie kommen mit in den Export.";
+    }catch(e){kommStand="Eigene Kommentare der karten.js konnten nicht gelesen werden und fehlen im Export.";}
+    const el=document.getElementById("edExp");if(el)el.innerHTML=secExport();
+  }
+  const exportAlt=secExport;
+  secExport=function(){
+    const t=td(),n=Object.keys(dup()).length,
+      m=uniq([...Object.keys(t.neu),...Object.keys(t.kat),...t.weg,...Object.keys(t.paar)]).length,o=doppelt().length;
+    return `<div class="mut">${esc(kommStand)}</div>${n||m?`<div class="mut">${n} Duplikat-Entscheidungen · ${m} geänderte Tags</div>`:""}
+      ${o?`<div class="prob">⚠ ${o} doppelte IDs sind noch offen.</div>`:""}`+exportAlt();
+  };
+
+  // ---------- Formatierter Export ----------
+  const schl=k=>/^[a-z_$][\w$]*$/i.test(k)?k:JSON.stringify(k);
+  function fmt(v){
+    if(Array.isArray(v))return "["+v.map(fmt).join(", ")+"]";
+    if(v&&typeof v==="object")return "{"+Object.entries(v).filter(([,x])=>x!==undefined).map(([k,x])=>schl(k)+": "+fmt(x)).join(", ")+"}";
+    return JSON.stringify(v);
+  }
+  function objekt(o,komm){
+    const k=Object.keys(o);if(!k.length)return "{}";
+    const w=Math.max(...k.map(x=>schl(x).length))+2;
+    return "{\n"+k.map(x=>"  "+(schl(x)+":").padEnd(w)+fmt(o[x])+","+(komm&&komm(x)?"  // "+komm(x):"")).join("\n")+"\n}";
+  }
+  function karteZeilen(c,w){
+    const a=[c.id,c.typ,c.stufe,c.text,c.romantisch,c.tags,c.modus,c.beteiligte],d=[0,0,0,0,false,[],"mit_spieler",zaehle(c.text)];
+    let n=a.length;while(n>4&&stab(a[n-1])===stab(d[n-1]))n--;
+    const args=a.slice(0,n).map((x,i)=>i?fmt(x):(fmt(x)+",").padEnd(w)).join(", ").replace(/^("[^"]*",\s*), /,"$1 ");
+    const ex={};for(const f in c)if(!STD_FELDER.includes(f)&&c[f]!==undefined)ex[f]=c[f];
+    const k=(KOMM[c.id]||[]).map(x=>"  "+x);
+    return Object.keys(ex).length?[...k,"  KX("+fmt(ex)+",","     "+args+"),"]:[...k,"  K("+args+"),"];
+  }
+  kartenJs=function(){
+    const TYP=["truth","dare"],typN=c=>c.typ==="truth"?"Wahrheit":"Pflicht",t=td(),u=nutzung();
+    const liste=edKarten().filter(c=>!istWeg(c.id)&&String(c.text||"").trim())
+      .sort((a,b)=>(TYP.indexOf(a.typ)-TYP.indexOf(b.typ))||(SPIELSTUFEN.indexOf(a.stufe)-SPIELSTUFEN.indexOf(b.stufe))||natSort(a.id,b.id));
+    const heimat=c=>Object.keys(MODI).find(m=>imModus(c,m)),z=[];
+    const strich="// "+"=".repeat(70),kopf=(titel,...info)=>z.push(strich,"// "+titel,...info.map(x=>"// "+x),strich);
+
+    kopf("KARTEN.JS für Wahrheit oder Pflicht","Erzeugt vom Karten-Editor am "+new Date().toLocaleString("de-DE"),
+      ...Object.keys(MODI).map(m=>`${MODI[m].label}: ${liste.filter(c=>heimat(c)===m).length} Karten`),"",
+      "Aufbau einer Karte (hinten Fehlendes = Standardwert):",
+      "K(id, typ, stufe, text, romantisch=false, tags=[], modus=\"mit_spieler\", beteiligte=automatisch)",
+      "KX({Zusatzfelder}, id, typ, ...) für Aufgabentypen, Timer usw.",
+      "K, KX und zaehle stehen in der HTML und dürfen hier nicht definiert werden.",
+      "Nach dem Hochladen in der HTML ?v= hochzählen.");
+    z.push("");
+
+    const T={...XT};t.weg.forEach(k=>delete T[k]);Object.assign(T,t.neu);
+    if(Object.keys(T).length){kopf("TAGS: Schlüssel und Anzeigename","Gemeinsame Vorlieben, alle Beteiligten müssen zustimmen.");
+      z.push("const TAGS = "+objekt(T,k=>(u[k]?u[k].size:0)+" Karten")+";","");}
+    const P=kopie(X.paare||{});for(const k in t.paar)P[k]={...P[k],label:t.paar[k]};
+    if(Object.keys(P).length){kopf("ROLLENPAARE: _a = gibt, _p = empfängt","a / p = nötiger Körper für die jeweilige Rolle.");
+      z.push("const PAARE = "+objekt(P,k=>(u[k]?u[k].size:0)+" Karten")+";","");}
+    if(X.alias){kopf("ALIAS: alter Name → heutiger Tag");z.push("const ALIAS = "+objekt(X.alias)+";","");}
+
+    const G=kopie(XK),raus=x=>{for(const k in G)if(G[k].tags)G[k].tags=G[k].tags.filter(y=>norm(y)!==x);};
+    t.weg.filter(k=>!(k in D.tags)).forEach(raus);
+    for(const x in t.kat)if(x in D.tags){raus(x);const k=t.kat[x];if(k!=="sonstiges"){G[k]=G[k]||{tags:[]};G[k].tags=[...(G[k].tags||[]),x];}}
+    if(Object.keys(G).length){kopf("KATEGORIEN im Profil","premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.");
+      z.push("const KATEGORIEN = "+objekt(G)+";","");}
+
+    const vor=ED.vor||(X.vorauswahl?D.vor:null);
+    if(vor){
+      const o={};Object.keys(vor).sort(keySort).forEach(k=>o[k]=vor[k]);
+      for(const k in VOR_STD)if(!(k in o))o[k]=[];
+      kopf("VORAUSWAHL je Profil","Ein gleicher Schlüssel ersetzt den Standard der HTML, [] leert ihn.");
+      z.push("const VORAUSWAHL = "+objekt(o,keyLabel)+";","");
+    }
+    const pr=ED.presets||(X.presets?D.presets:null);
+    if(pr){kopf("PRESETS: Schnellauswahl im Profil","fuer = Profil-Schlüssel, ohne fuer für alle sichtbar.");z.push("const PRESETS = "+objekt(pr)+";","");}
+
+    for(const m in MODI){
+      const l=liste.filter(c=>heimat(c)===m);
+      kopf(`${MODI[m].liste}: ${MODI[m].label} (${l.length})`,...(m==="normal"?[]:[`Der Tag "${m}" wird beim Laden automatisch ergänzt.`]));
+      z.push(`const ${MODI[m].liste} = [`);
+      for(const typ of TYP)for(const st of SPIELSTUFEN){
+        const g=l.filter(c=>c.typ===typ&&c.stufe===st);if(!g.length)continue;
+        const w=Math.max(...g.map(c=>fmt(c.id).length))+1;
+        z.push("",`  // ---------- ${typN(g[0])} ${st} · ${STUFEN_NAME[st]} (${g.length}) ----------`);
+        g.forEach(c=>z.push(...karteZeilen({...c,tags:m!=="normal"||kartenModi(c).length===1?c.tags.filter(x=>x!==m):c.tags},w)));
+      }
+      z.push("];","");
+    }
+
+    const R={};EXT_KARTEN.forEach(c=>{if(c.rollen)R[c.id]=c.rollen;});Object.assign(R,X.rollen||{});
+    for(const id in ED.rollen){if(ED.rollen[id])R[id]=ED.rollen[id];else delete R[id];}
+    for(const id in ED.weg)delete R[id];
+    kopf("ROLLEN: wer gibt, wer empfängt","\"ID\": {spieler: {tags: [...], koerper: \"...\"}, partner: {...}, alle: {...}}");
+    const rz=[],w=Math.max(0,...Object.keys(R).map(k=>schl(k).length))+2,da=new Set(liste.map(c=>c.id));
+    const gr=(titel,ids)=>{if(ids.length)rz.push("",`  // ---------- ${titel} ----------`,...ids.map(id=>"  "+(schl(id)+":").padEnd(w)+fmt(R[id])+","));};
+    for(const typ of TYP)for(const st of SPIELSTUFEN){
+      const ids=uniq(liste.filter(c=>c.typ===typ&&c.stufe===st&&R[c.id]).map(c=>c.id));
+      gr(`${typ==="truth"?"Wahrheit":"Pflicht"} ${st}`,ids);
+    }
+    gr("Ohne passende Karte",Object.keys(R).filter(id=>!da.has(id)).sort(natSort));
+    z.push("const ROLLEN = {",...rz,"};","");
+
+    kopf("HELFER für Nachträge per ID","Bisherige Nachträge sind oben bereits eingearbeitet.",
+      "rollenPlus([\"ID\"], {spieler: [\"tag_a\"], partner: [\"tag_p\"]});","kartePlus([\"ID\"], {tags: [\"tag\"], beteiligte: 3});");
+    z.push(`function rollenPlus(ids, r) {
+  for (const id of [].concat(ids)) {
+    const ziel = ROLLEN[id] = ROLLEN[id] || {};
+    for (const [rolle, tags] of Object.entries(r)) {
+      const o = ziel[rolle] = ziel[rolle] || {};
+      o.tags = [...new Set([...(o.tags || []), ...tags])];
+    }
+  }
+}
+function kartePlus(ids, o) {
+  for (const id of [].concat(ids)) {
+    const k = [...KARTEN, ...KARTEN_SOLO, ...KARTEN_REMOTE].find(c => c && c.id === id);
+    if (!k) continue;
+    if (o.tags) k.tags = [...new Set([...(k.tags || []), ...o.tags])];
+    if (o.beteiligte !== undefined) k.beteiligte = o.beteiligte;
+  }
+}`,"");
+    return z.join("\n").replace(/^\/\/ $/gm,"//");
+  };
+
+  // ---------- Editor mit neuen Reitern ----------
+  viewEditor=function(){
+    ladeKommentare();
+    const n=doppelt().length,V={karten:viewKartenEd,dup:viewDup,tags:viewTags,presets:viewPresets,vor:viewVor};
+    return `<h2>Karten-<span class="grad">Editor</span></h2>
+    ${radio("edtab",[["karten","Karten"],["dup","Duplikate"+(n?` (${n})`:"")],["tags","Tags"],["presets","Presets"],["vor","Vorauswahl"]],S.ed.tab,"S.ed.tab=this.value;render()")}
+    ${(V[S.ed.tab]||viewKartenEd)()}
+    <div class="box"><div class="lbl">Lokale Kopie &amp; Export</div><div id="edExp">${secExport()}</div></div>
+    <div class="dock"><div class="in"><button class="sec full" onclick="S.view='dev';render()">Zurück zum Dev-Modus</button></div></div>`;
+  };
+  VIEWS.editor=()=>viewEditor();
+  Object.assign(window,{edSpring,edFilter,edNaechsterFehler,edTagText,dupLoeschen,dupBehalten,dupVerschieben,dupZurueck,
+    tagNeu,tagUnbekannt,tagLabel,tagKat,tagUmbenennen,tagLoeschen});
+})();
+</script>
 </body>
 </html>

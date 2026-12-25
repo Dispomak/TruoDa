@@ -2482,5 +2482,111 @@ S.game=neuesSpiel();baueKarten();S.hinweis=LADESTATUS;S.players=[spielerObj(),sp
 })();
 render();
 </script>
+<style>
+/* Chat im Spiel: kein Kasten, nur ein Schimmer in der Stufenfarbe, nach oben ausgeblendet */
+.top>button[onclick="zumMenue()"],body.mitchat .netz button[onclick="chatAuf()"]{display:none}
+body.mitchat{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body.mitchat main{width:100%;margin:0 auto;flex:none;padding-bottom:0}
+#chat.inline{display:flex;flex-direction:column;position:relative;flex:1 1 260px;min-height:0;
+  width:100%;max-width:560px;margin:0 auto;padding:18px 16px calc(var(--dock,20px) + 4px)}
+#chat.inline::before{content:"";position:absolute;left:-30px;right:-30px;top:0;bottom:calc(var(--dock,20px) - 50px);
+  background:radial-gradient(ellipse 60% 75% at 50% 100%,var(--c),transparent);opacity:.2;pointer-events:none;transition:opacity .4s}
+#chat.inline:focus-within::before{opacity:.32}
+#chat.inline>*{position:relative}
+#chat.inline #chatListe{flex:1 1 0;min-height:0;padding:40px 2px 8px;display:flex;flex-direction:column;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+#chat.inline #chatListe::-webkit-scrollbar{display:none}
+#chat.inline #chatListe::before{content:"";margin-top:auto}
+#chat.inline #chatListe>.mut{text-align:center;opacity:.6}
+#chat.inline .msg{flex:none;background:#ffffff0f;border:1px solid transparent}
+#chat.inline .msg.ich{background:#ffffff08;border-color:var(--c);box-shadow:0 0 20px -8px var(--c)}
+#chat.inline input#chatIn{background:#17111fb0;border-radius:999px;padding:11px 18px}
+#chat input#chatIn:focus{outline:0;border-color:var(--c)}
+#chat .rund{width:44px;height:44px;padding:0;border-radius:50%;flex:none;font-size:1.2rem}
+#chat .rund:not(.sec){background:var(--c);color:#140d1b;box-shadow:0 0 22px -6px var(--c)}
+#chat .stk.an,#chat .chip input:checked+span,#chat .schalter input:checked+span{background:var(--c);color:#140d1b}
+.chatmehr{padding:6px 2px 10px}
+</style>
+<script>
+// ---- Dialoge: Zahnrad-Auswahl und Menü-Bestätigung ----
+function dialogZu(){const d=document.getElementById("menuDlg");if(d)d.remove();}
+function dialog(h){
+  dialogZu();
+  const d=document.createElement("div");d.id="menuDlg";
+  d.style.cssText="position:fixed;inset:0;z-index:30;background:#000a;display:flex;padding:20px";
+  d.innerHTML=`<div class="box" style="margin:auto;width:100%;max-width:420px">${h}</div>`;
+  d.onclick=e=>{if(e.target===d)dialogZu();};
+  document.body.appendChild(d);
+}
+function zahnrad(){
+  dialog(`<h2>Optionen</h2>
+    ${S.view==="modus"?"":`<button class="full" onclick="zumMenue()">Zurück zum Menü</button>`}
+    <button class="sec full" style="margin-top:8px" onclick="devAuf()">Dev-Modus</button>
+    <button class="sec full" style="margin-top:8px" onclick="dialogZu()">Zurück</button>`);
+}
+function devAuf(){dialogZu();S.vorDev=S.view;S.view="dev";render();scrollTo(0,0);}
+function zumMenue(){
+  dialog(`<h2>Zurück zum Menü?</h2>
+    <p class="mut">${echt()?"Die Verbindung wird getrennt und der Chat gelöscht."
+      :S.view==="spiel"?"Das laufende Spiel endet. Eure Profile bleiben erhalten.":"Deine Angaben bleiben erhalten."}</p>
+    <button class="full" onclick="menueOk()">Zum Menü</button>
+    <button class="sec full" style="margin-top:8px" onclick="dialogZu()">Abbrechen</button>`);
+}
+function menueOk(){
+  dialogZu();verbindungEnde();S.aktuell=null;S.view="modus";render();scrollTo(0,0);
+}
+
+// ---- Chat: im Spiel eingebettet, in den anderen Remote-Ansichten weiter als Fenster ----
+let CH_INL=false;
+function chatRender(){
+  const el=document.getElementById("chat"),da=CH.offen&&echt(),inl=da&&S.view==="spiel";
+  const fok=document.activeElement&&document.activeElement.id==="chatIn";
+  el.className=inl?"inline":da?"auf":"";
+  document.body.classList.toggle("mitchat",inl);
+  if(!inl)el.style.setProperty("--c","var(--acc)");
+  if(!da){el.innerHTML="";return;}
+  const q=anderer(),med=ich().medien,n=esc(anzeige(q));
+  const sch=(k,l)=>`<label class="mini"><span class="schalter"><input type="checkbox"${med[k]?" checked":""} onchange="setMedien('${k}',this.checked)"><span></span></span>${l}</label>`;
+  const senden=q.medien.bild||q.medien.audio?`<div class="chips" style="align-items:center">
+      ${q.medien.bild?`<label class="stk">Foto<input type="file" accept="image/*" style="display:none" onchange="chatBild(this)"></label>
+        <label class="chip klein"><input type="checkbox"${CH.einmal?" checked":""} onchange="CH.einmal=this.checked"><span>einmal ansehen</span></label>`:""}
+      ${q.medien.audio?`<span class="stk${CH.rek?" an":""}" onclick="chatTon()">${CH.rek?"Aufnahme senden":"Sprachnachricht"}</span>`:""}</div>`
+    :`<div class="mut">${n} empfängt gerade nur Textnachrichten.</div>`;
+  el.innerHTML=`${inl?"":`<div class="top"><h2 style="margin:0">${n}</h2><button class="sec frei" onclick="chatZu()">Schließen</button></div>`}
+    <div id="chatListe"></div>
+    ${CH.mehr||CH.rek?`<div class="chatmehr">${senden}
+      <div class="mut" style="margin:12px 0 6px">Ich möchte empfangen:</div><div class="chips">${sch("bild","Fotos")}${sch("audio","Sprachnachrichten")}</div></div>`:""}
+    <div class="row" style="margin:0"><button class="sec rund" aria-label="Mehr" onclick="CH.mehr=!CH.mehr;chatRender()">${CH.mehr?"×":"+"}</button>
+      <input id="chatIn" maxlength="2000" autocomplete="off" placeholder="Nachricht an ${n}" value="${esc(CH.text)}" oninput="CH.text=this.value"
+        onkeydown="if(event.key==='Enter')chatText()"><button class="rund" aria-label="Senden" onclick="chatText()">↑</button></div>`;
+  chatListe();
+  if(fok){const i=document.getElementById("chatIn");i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length);}
+}
+function chatSync(){
+  const inl=echt()&&S.view==="spiel";
+  if(inl!==CH_INL){
+    CH_INL=inl;CH.offen=inl;if(inl)CH.neu=0;
+    chatRender();
+  }
+  if(!inl)return;
+  const s=S.remote.rolle==="gast"?S.remote.stand:S.game,d=document.querySelector("#app .dock");
+  document.getElementById("chat").style.setProperty("--c",`var(--${s?s.stufe:"A"})`);
+  document.body.style.setProperty("--dock",(d?d.offsetHeight:20)+"px");
+}
+
+// ---- Zeichnen: Zahnrad öffnet die Auswahl, Chat wird mitgeführt ----
+function render(){
+  const h=S.hinweis;S.hinweis=null;
+  const a=document.activeElement,app=document.getElementById("app");
+  const fok=a&&a.id&&app.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)?{id:a.id,s:a.selectionStart,e:a.selectionEnd}:null;
+  const dev=["dev","editor"].includes(S.view);
+  app.innerHTML=(!dev?`<button class="gear" aria-label="Optionen" onclick="zahnrad()">⚙</button>`+netzLeiste():"")+
+    (h?`<div class="toast">${esc(h)}</div>`:"")+VIEWS[S.view]();
+  if(fok){const el=document.getElementById(fok.id);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(fok.s,fok.e);}catch(e){}}}
+  chatSync();
+  if(S.remote.rolle==="host"&&S.view==="spiel")sendeStand(h);
+}
+render();
+</script>
 </body>
 </html>

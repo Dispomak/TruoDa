@@ -1,11 +1,2486 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <title>My Website</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Wahrheit oder Pflicht</title>
+<style>
+:root{
+  --bg:#0e0a13;--bg2:#17111f;--card:#1c1525;--card2:#271d33;--line:#3a2c49;
+  --txt:#f7f1fb;--mut:#a797b8;--acc:#ff4d8d;--acc2:#a94dff;
+  --A:#4fd8b6;--B:#ffbe55;--C:#ff7d5a;--D:#ff4d8d;--E:#a94dff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(1000px 600px at 90% -10%,#3b1242 0%,transparent 60%),
+             radial-gradient(800px 500px at -10% 110%,#25104d 0%,transparent 55%),var(--bg);background-attachment:fixed}
+main{max-width:560px;margin:auto;padding:22px 16px 170px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.4rem;line-height:1.1;margin:.3em 0 .2em}
+h1 em,.grad{font-style:italic;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.7rem;margin:.2em 0 .4em}
+.box{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+.lbl{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;margin:16px 0 8px}
+.lbl:first-child{margin-top:0}
+.mut{color:var(--mut);font-size:.85rem;line-height:1.4}
+.hint{color:var(--mut);font-size:.75rem;line-height:1.35;margin-top:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 24px -10px var(--acc);transition:transform .1s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sec{background:var(--card2);border:1px solid var(--line);box-shadow:none;color:var(--txt);font-weight:500}
+button.warn{color:#ffb3c9}
+button.full{width:100%}
+button.modus{display:block;width:100%;text-align:left;padding:18px;margin:12px 0;border-radius:20px;border-left:4px solid var(--c)}
+button.modus b{display:block;font-family:Georgia,serif;font-weight:400;font-size:1.5rem;margin-bottom:4px}
+.btns{display:flex;gap:8px;margin-top:8px}.btns>button{flex:1}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);margin:0}
+select{width:auto;min-width:140px}
+textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:.78rem}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:.88rem;cursor:pointer;user-select:none}
+.chip input:checked+span{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.chip input:disabled+span{opacity:.25;cursor:not-allowed}
+.chip.klein span{padding:6px 10px;font-size:.8rem}
+.paar,.frow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.paar:last-child,.frow:last-child{border-bottom:0}
+.paar>span:first-child{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:.75rem;font-weight:700;color:#140d1b;background:var(--c)}
+.prog{display:flex;gap:5px;margin:10px 0 18px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--c)}
+.karte{border-radius:26px;padding:26px 22px;min-height:300px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line);border-top:4px solid var(--c);
+  box-shadow:0 24px 60px -24px var(--c)}
+.karte.neu{animation:pop .35s ease}
+.karte.leer{justify-content:center;align-items:center;text-align:center}
+.karte.kurz{min-height:150px}
+.karte .name{font-family:Georgia,serif;font-size:2.6rem;margin:8px 0}
+.karte .typ{font-family:Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--c)}
+.big{font-size:1.4rem;line-height:1.5;margin:14px 0 0}
+.big b{color:var(--c)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:24px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,var(--bg) 40%);z-index:4}
+.dock .in{max-width:560px;margin:auto}
+.toast{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--acc);padding:11px 14px;border-radius:14px;margin-bottom:12px;animation:pop .3s}
+.gear{position:fixed;top:12px;right:12px;background:var(--card2);border:1px solid var(--line);box-shadow:none;padding:7px 11px;border-radius:12px;color:var(--mut);font-weight:400;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.legend span{font-size:.78rem;color:var(--mut)}.legend b{color:var(--c)}
+.gedimmt{opacity:.45}
+.kat{border-bottom:1px solid var(--line)}
+.kat:last-child{border-bottom:0}
+.katkopf{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;user-select:none}
+.katkopf .n{flex:1}
+.katkopf .z{font-size:.75rem;color:var(--mut);margin-left:8px}
+.auf{color:var(--mut);transition:transform .2s;padding:4px 2px 4px 6px}
+.kat.offen .auf{transform:rotate(180deg)}
+.katinhalt{padding:0 0 14px}
+.schalter{position:relative;width:46px;height:28px;flex:none;display:inline-block}
+.schalter input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer;z-index:1}
+.schalter span{position:absolute;inset:0;border-radius:999px;background:var(--bg2);border:1px solid var(--line);transition:.2s}
+.schalter span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}
+.schalter input:checked+span{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.schalter input:checked+span::after{left:21px;background:#fff}
+.mini{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--mut);cursor:pointer}
+button.frei{padding:6px 12px;font-size:.8rem;flex:none}
+button.frei.an{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+/* Timer */
+.timer{text-align:center}
+.zeit{font-family:Georgia,serif;font-size:2.8rem;font-variant-numeric:tabular-nums}
+.timer.um .zeit{color:var(--acc)}
+.balken{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.balken i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+/* Aufgabentypen */
+.tier{display:flex;gap:8px;align-items:stretch;margin-bottom:6px;min-height:46px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tier.ziel{border-color:var(--acc);cursor:pointer}
+.tier>b{width:42px;flex:none;display:flex;align-items:center;justify-content:center;color:#140d1b;background:var(--c)}
+.tier>div{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:7px 7px 7px 0;align-items:center}
+.stk{display:inline-block;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:.85rem;cursor:pointer;user-select:none}
+.stk.an{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.gross{font-family:Georgia,serif;font-size:2rem;text-align:center;margin:8px 0}
+.satz{margin:0 0 8px;line-height:1.45}
+/* Verbindung und Chat */
+.netz{display:flex;align-items:center;gap:8px;margin:0 48px 14px 0;font-size:.82rem;color:var(--mut)}
+.netz .t{flex:1;min-width:0}
+.punkt{width:9px;height:9px;border-radius:50%;background:var(--B);flex:none}
+.punkt.offen{background:var(--A)}.punkt.getrennt{background:#ff5a6e}
+#chat{display:none}
+#chat.auf{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:10;padding:14px 14px calc(12px + env(safe-area-inset-bottom))}
+#chatListe{flex:1;overflow-y:auto;padding:10px 0}
+.msg{max-width:80%;width:fit-content;padding:9px 13px;border-radius:16px;margin:6px 0;background:var(--card2);overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.ich{margin-left:auto;background:linear-gradient(135deg,#8f2c58,#5e2b92)}
+.msg audio{max-width:220px;display:block}
+.halten{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bildschau{display:none;position:fixed;inset:0;z-index:20;background:#000 center/contain no-repeat;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bildschau div{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:70px 50px;overflow:hidden;opacity:.28;color:#fff;font-size:1.1rem;transform:rotate(-20deg) scale(1.3)}
+/* Karten-Editor */
+.tagx{display:inline-block;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:.85rem;cursor:pointer;user-select:none}
+.tagx.unbek{background:none;border:1px dashed #ff7d9a;color:#ffb3c9}
+.tagsel{min-width:0;padding:7px 10px;font-size:.85rem;border-radius:999px}
+.prob{color:#ffb3c9;font-size:.85rem;margin:4px 0;line-height:1.4}
+.ok{color:var(--A);font-size:.85rem}
+.mark{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);margin-right:6px}
+a.idl{color:var(--acc);cursor:pointer;text-decoration:underline}
+@keyframes pop{from{transform:translateY(8px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+</style>
 </head>
-<body>
-  <h1>Hello, world!</h1>
-  <p>Welcome to my site.</p>
+<body><main id="app"></main><div id="chat"></div><div id="bildschau"><div></div></div>
+
+<script>
+// Muss VOR karten.js stehen, damit K(...) dort benutzt werden kann.
+// Zählt {partner}, {partner2}, {partner|…}, {partner:er} usw.
+const zaehle=t=>1+new Set([...t.matchAll(/\{[Pp]artner(\d*)[|}:]/g)].map(m=>m[1])).size;
+const K=(id,typ,stufe,text,romantisch=false,tags=[],modus="mit_spieler",beteiligte=zaehle(text))=>
+  ({id,typ,stufe,text,beteiligte,romantisch,tags,modus});
+// Karte mit Zusatzfeldern: KX({art:"tier",items:["…"]},"TA99","truth","A","Text")
+const KX=(extra,...a)=>Object.assign(K(...a),extra);
+</script>
+<!-- Externe Kartendatei. Bei Updates ?v=… hochzählen gegen Cache -->
+<script src="https://Dispomak.github.io/TruoDa/karten.js?v=2" onerror="window.KARTEN_LADEFEHLER=true"></script>
+
+<script>
+// =====================================================================
+// BITTE AUSFÜLLEN: erscheint im Datenschutzhinweis
+// =====================================================================
+const VERANTWORTLICH="[Name, Anschrift, E-Mail]";
+
+// =====================================================================
+// KONSTANTEN
+// karten.js darf folgende Namen definieren (alle optional):
+// TAGS, PAARE, ALIAS, KATEGORIEN, VORAUSWAHL, PRESETS, ROLLEN,
+// KARTEN (Klassisch), KARTEN_SOLO, KARTEN_REMOTE
+// =====================================================================
+const STUFEN=["platonisch","A","B","C","D","E"];
+const SPIELSTUFEN=["A","B","C","D","E"];
+const STUFEN_NAME={A:"Warm-up",B:"Spicy",C:"Intim",D:"Intim+",E:"Maximal"};
+const GESCHLECHTER={frau:"Frau",mann:"Mann",nonbinaer:"Nicht-binär"};
+const KOERPER={vulva:"Vulva",penis:"Penis",offen:"Keine Angabe"};
+const KOERPER_VOR={frau:"vulva",mann:"penis",nonbinaer:"offen"};
+
+// SPIELMODI. Die Schlüssel sind zugleich Modus-Tags auf Karten:
+//   kein Modus-Tag     → nur Klassisch
+//   "solo" / "remote"  → nur dort (Karten aus KARTEN_SOLO / KARTEN_REMOTE bekommen den Tag automatisch)
+//   mehrere, z. B. ["normal","solo"] → in allen genannten Modi
+// Modus-Tags sind keine Vorlieben und erscheinen nie im Profil.
+// Umbenennen: nur "label" ändern, der Schlüssel bleibt.
+const MODI={
+  normal:{label:"Klassisch",text:"2–8 Personen am selben Ort, ein Handy wandert herum.",min:2,max:8,pre:"",liste:"KARTEN",farbe:"var(--D)"},
+  solo:{label:"Solo",text:"Nur du, mit eigenen Karten und in deinem Tempo.",min:1,max:1,pre:"S",liste:"KARTEN_SOLO",farbe:"var(--A)"},
+  remote:{label:"Remote",text:"Zu zweit an unterschiedlichen Orten, jeder am eigenen Handy. Testversion mit Direktverbindung.",min:2,max:2,pre:"R",liste:"KARTEN_REMOTE",farbe:"var(--E)"}
+};
+const istModusTag=t=>Object.prototype.hasOwnProperty.call(MODI,t);
+const kartenModi=c=>{const m=(c.tags||[]).filter(istModusTag);return m.length?[...new Set(m)]:["normal"];};
+const imModus=(c,m)=>kartenModi(c).includes(m);
+
+// AUFGABENTYPEN. Feld "art" auf der Karte, Inhalte in "items" (Liste von Texten).
+// Weitere Felder: timer (Sekunden, 0 = kein Timer, fehlt = aus dem Text lesen), saetze (story), stunden (lang)
+const ART={
+  tier:{label:"Tierlist",min:2,hilfe:"Eine Zeile pro Begriff."},
+  match:{label:"Blind Match",min:2,hilfe:"Eine Zeile pro Vorschlag. Alle wählen verdeckt, gezeigt werden nur gemeinsame Treffer."},
+  schaetz:{label:"Schätz mich",min:2,hilfe:"Eine Zeile pro Antwort. Der Spieler antwortet, die anderen tippen."},
+  schnell:{label:"Entweder/Oder",min:1,hilfe:"Eine Zeile pro Frage: Option 1|Option 2"},
+  regler:{label:"Regler 0–10",min:0,hilfe:"Optional zwei Zeilen: Beschriftung für 0 und für 10."},
+  wuerfel:{label:"Würfel",min:1,hilfe:"Eine Zeile pro Würfel, Seiten mit | trennen: Hals|Hand|Nacken"},
+  story:{label:"Fortsetzungsgeschichte",min:0,hilfe:""},
+  lang:{label:"Langzeitaufgabe",min:0,hilfe:""},
+  gutschein:{label:"Gutschein",min:0,hilfe:""}
+};
+const RAENGE=["S","A","B","C","D"];
+const RANG_FARBE=["#ff7d9a","#ffbe55","#f3e36b","#4fd8b6","#8fb4ff"];
+
+// Startkarten: gelten nur, solange karten.js die jeweilige Liste nicht selbst definiert.
+const START_SOLO=[
+  K("STA1","truth","A","Was gefällt dir heute an dir selbst am besten?"),
+  K("STA2","truth","A","Wann hast du dich zuletzt richtig begehrenswert gefühlt?"),
+  K("STA3","truth","A","Welches Kleidungsstück gibt dir sofort Selbstbewusstsein?"),
+  K("STA4","truth","A","Welcher Song bringt dich zuverlässig in Stimmung?"),
+  KX({art:"tier",items:["Langes Bad","Guter Film","Tanzen","Ausschlafen","Neues Outfit","Kerzenlicht"]},"STA5","truth","A","Was bringt dich am besten in Stimmung? Sortiere."),
+  KX({art:"schnell",items:["Morgens|Nachts","Licht an|Licht aus","Musik|Stille","Spontan|Geplant"]},"STA6","truth","A","Schnellrunde: Entscheide, ohne nachzudenken."),
+  K("STB1","truth","B","Welche Fantasie geht dir in letzter Zeit öfter durch den Kopf?",false,["intime_fragen"]),
+  K("STB2","truth","B","An welche Berührung denkst du besonders gern zurück?",false,["intime_fragen"]),
+  K("STB3","truth","B","Was würdest du gern einmal ausprobieren, hast es aber noch niemandem erzählt?",false,["intime_fragen"]),
+  K("STB4","truth","B","Welche Stelle an deinem Körper bekommt viel zu selten Aufmerksamkeit?",false,["intime_fragen"]),
+  KX({art:"regler",items:["gar nicht","kaum auszuhalten"]},"STB5","truth","B","Wie sehr kribbelt es gerade?",false,["intime_fragen"]),
+  K("SDA1","dare","A","Stell dich vor den Spiegel und sag dir laut drei ehrliche Komplimente.",false,["stimme"]),
+  K("SDA2","dare","A","Dimm das Licht und mach einen Song an, der dich in Stimmung bringt."),
+  K("SDA3","dare","A","Schließ die Augen und atme eine Minute lang langsam und tief."),
+  K("SDA4","dare","A","Massiere dir eine Minute lang Nacken und Schultern.",false,["massage"]),
+  KX({art:"lang",stunden:24},"SDA5","dare","A","Trag morgen etwas, in dem du dich unwiderstehlich fühlst."),
+  KX({art:"gutschein"},"SDA6","dare","A","Schenk dir selbst einen freien Abend ohne Handy."),
+  K("SDB1","dare","B","Streich mit den Fingerspitzen eine Minute lang langsam über Arme, Hals und Schlüsselbein.",false,["beruehren"]),
+  K("SDB2","dare","B","Zieh ein Kleidungsstück aus – so langsam, als würde dir jemand zusehen.",false,["kleidung"]),
+  K("SDB3","dare","B","Tanz einen ganzen Song lang nur für dich."),
+  K("SDB4","dare","B","Schreib die Nachricht, die du jetzt gern bekommen würdest. Abschicken musst du sie nicht.",false,["intime_fragen"]),
+  KX({art:"wuerfel",items:["Streichle|Massiere","Nacken|Hals|Unterarm|Schultern","20 Sekunden|30 Sekunden|60 Sekunden"]},"SDB5","dare","B","Würfle, was du dir jetzt gönnst.",false,["beruehren"])
+];
+const START_REMOTE=[
+  K("RTA1","truth","A","Was vermisst du an {partner} gerade am meisten?",true),
+  K("RTA2","truth","A","Was war dein allererster Eindruck von {partner}?"),
+  K("RTA3","truth","A","Wie sähe der perfekte Abend aus, wenn {partner} jetzt bei dir wäre?",true),
+  K("RTA4","truth","A","Was hast du gerade an – und hast du es für {partner} ausgesucht?",true),
+  KX({art:"tier",items:["Zusammen kochen","Nachtspaziergang","Hotelwochenende","Konzert","Sofa und Film","Picknick"]},"RTA5","truth","A","Sortiere, was du mit {partner} beim nächsten Treffen machen willst."),
+  KX({art:"schaetz",items:["Eine lange Umarmung","Eine süße Nachricht","Ein tiefer Blick","Gemeinsames Lachen"]},"RTA6","truth","A","Was bringt {spieler} am ehesten zum Schmelzen? {partner} schätzt mit."),
+  KX({art:"schnell",items:["Anrufen|Schreiben","Flirten|Erobert werden","Früh aufstehen|Lange wach bleiben","Spontan|Geplant"]},"RTA7","truth","A","Schnellrunde für {partner}: Entscheide, ohne nachzudenken."),
+  K("RTB1","truth","B","Was würdest du als Erstes tun, wenn {partner} jetzt neben dir säße?",true,["intime_fragen"]),
+  K("RTB2","truth","B","Welche Nachricht von {partner} hat dich am meisten aus dem Konzept gebracht?",true,["intime_fragen"]),
+  K("RTB3","truth","B","Wo würdest du {partner} beim nächsten Treffen zuerst küssen?",true,["intime_fragen"]),
+  K("RTB4","truth","B","Was findest du an der Stimme von {partner} besonders anziehend?",true,["stimme"]),
+  KX({art:"match",items:["Langer Kuss","Gegenseitige Massage","Zusammen duschen","Rollenspiel","Augenbinde","Einfach kuscheln"]},"RTB5","truth","B","Worauf hättet ihr beim nächsten Treffen Lust? {spieler} und {partner} wählen verdeckt.",true,["intime_fragen"]),
+  KX({art:"regler",items:["ganz ruhig","kaum auszuhalten"]},"RTB6","truth","B","Wie sehr kribbelt es gerade, wenn du an {partner} denkst?",true,["intime_fragen"]),
+  K("RDA1","dare","A","Schau {partner} 30 Sekunden lang durch die Kamera in die Augen, ohne zu lachen.",true,["blickkontakt"]),
+  K("RDA2","dare","A","Zeig {partner} einen Gegenstand in deiner Nähe und erfinde dazu eine verführerische Geschichte."),
+  K("RDA3","dare","A","Schick {partner} eine Sprachnachricht mit einem ehrlichen Kompliment.",false,["stimme"]),
+  K("RDA4","dare","A","Schenk {partner} dein schönstes Lächeln und halte es 20 Sekunden lang."),
+  KX({art:"story",saetze:6},"RDA5","dare","A","Erzählt abwechselnd, wie {spieler} und {partner} sich zufällig im Nachtzug begegnen."),
+  KX({art:"lang",stunden:24},"RDA6","dare","A","Schick {partner} bis morgen eine Nachricht, die {partner:ihn} zum Lächeln bringt."),
+  K("RDB1","dare","B","Flüstere {partner} etwas ins Mikrofon, das du sonst nur ganz nah sagen würdest.",true,["stimme"]),
+  K("RDB2","dare","B","Lass {partner} ein Kleidungsstück aussuchen, das du langsam ausziehst.",true,["kleidung"]),
+  K("RDB3","dare","B","Beschreibe {partner} 60 Sekunden lang, wie du {partner:ihn} gern küssen würdest.",true,["stimme","intime_fragen"]),
+  K("RDB4","dare","B","Fahr mit den Fingern langsam über deinen Hals. {partner} gibt dir 30 Sekunden lang das Tempo vor.",true,["beruehren"]),
+  KX({art:"wuerfel",items:["Flüsternd|Lachend|Ganz langsam","ein Kompliment|ein Geheimnis|ein Wunsch"]},"RDB5","dare","B","Würfle, was {partner} jetzt von dir zu hören bekommt.",true,["stimme"]),
+  KX({art:"gutschein"},"RDB6","dare","B","Schenk {partner} einen Gutschein für eine ausgiebige Massage beim nächsten Treffen.",true,["massage"])
+];
+// Beispiele der neuen Aufgabentypen für Klassisch: gelten nur, solange KARTEN selbst keine Karte mit "art" enthält.
+const START_TYPEN=[
+  KX({art:"tier",items:["Candle-Light-Dinner","Karaoke","Wellnesstag","Zusammen kochen","Nachtspaziergang","Tanzbar"]},"XTA1","truth","A","Sortiere diese Dates vom Traum bis zum Flop."),
+  KX({art:"schaetz",items:["Ein tiefer Blick","Humor","Eine schöne Stimme","Eine lange Umarmung"]},"XTA2","truth","A","Was bringt {spieler} am ehesten zum Schmelzen? {partner} schätzt mit."),
+  KX({art:"schnell",items:["Licht an|Licht aus","Flirten|Erobert werden","Spontan|Geplant","Flüstern|Schweigen"]},"XTA3","truth","A","Schnellrunde: Entscheide, ohne nachzudenken."),
+  KX({art:"match",items:["Kuscheln","Langer Kuss","Gegenseitige Massage","Zusammen duschen","Rollenspiel","Augenbinde"]},"XTB1","truth","B","Worauf hättet ihr Lust? {spieler} und {partner} wählen verdeckt.",true,["intime_fragen"]),
+  KX({art:"regler",items:["gar nicht","kaum auszuhalten"]},"XTB2","truth","B","Wie sehr kribbelt es gerade?",false,["intime_fragen"]),
+  KX({art:"story",saetze:6},"XDA1","dare","A","Erzählt abwechselnd, wie {spieler} und {partner} sich an einer Bar kennenlernen."),
+  KX({art:"lang",stunden:24},"XDA2","dare","A","Schick {partner} bis morgen eine Nachricht, die {partner:ihn} zum Lächeln bringt."),
+  KX({art:"wuerfel",items:["Küsse|Streichle|Massiere","Hals|Hand|Nacken|Schulter","10 Sekunden|20 Sekunden|30 Sekunden"]},"XDB1","dare","B","Würfle und setze das Ergebnis bei {partner} um.",true,["kuessen","beruehren","massage"]),
+  KX({art:"gutschein"},"XDB2","dare","B","Schenk {partner} einen Gutschein für eine ausgiebige Massage.",true,["massage"])
+];
+
+// Pronomen. Platzhalter: {partner:er} {partner:ihn} {partner:ihm} {partner:sein+em}
+// Großes P ({Partner:er}) = großer Anfangsbuchstabe. fest = Possessiv ohne Endung.
+const PRONOMEN={sie:"sie/ihr",er:"er/ihm",dey:"dey/denen",name:"Keine – nur Name"};
+const PRON={
+  sie:{er:"sie",ihn:"sie",ihm:"ihr",sein:"ihr",der:"die"},
+  er:{er:"er",ihn:"ihn",ihm:"ihm",sein:"sein",der:"der"},
+  dey:{er:"dey",ihn:"dey",ihm:"denen",sein:"deren",der:"dey",fest:true}
+};
+const PRON_VOR={frau:"sie",mann:"er",nonbinaer:"name"};
+
+// Rollen: _a = GIBT, _p = EMPFÄNGT.
+// Erklärung pro Paar (überschreibbar in PAARE mit "a_hint" / "p_hint"):
+const PAAR_HINWEIS={
+  oral:{a:"mit dem Mund verwöhnen",p:"mit dem Mund verwöhnt werden"},
+  finger:{a:"mit den Fingern verwöhnen",p:"mit den Fingern verwöhnt werden"},
+  vaginal:{a:"penetrieren",p:"penetriert werden"},
+  anal:{a:"penetrieren",p:"penetriert werden"},
+  facesitting:{a:"sich aufs Gesicht setzen",p:"unten liegen"},
+  spanking:{a:"schlagen",p:"geschlagen werden"},
+  bondage:{a:"fesseln",p:"gefesselt werden"},
+  dominanz:{a:"dominant sein",p:"devot sein"}
+};
+
+// Profil-Schlüssel für VORAUSWAHL und Preset-Sichtbarkeit:
+//   alle | <spielmodus> | <wer> | <wer>><interesse>
+//   spielmodus = normal/solo/remote
+//   wer      = Körper (vulva/penis/offen), Geschlecht (frau/mann/nonbinaer), strapon oder *
+//   interesse= frau/mann/nonbinaer oder * (irgendwer)
+// Standard-Vorauswahl der HTML; ein gleicher Schlüssel in karten.js ERSETZT diesen Eintrag.
+const VOR_STD={
+  alle:["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe"],
+  solo:["kleidung","stimme","massage","beruehren","intime_fragen","masturbation"],
+  remote:["kleidung","stimme","blickkontakt","beruehren","intime_fragen","massage"],
+  "vulva>mann":["petting","stellungen","oral","finger","vaginal_p"],
+  "penis>frau":["petting","stellungen","oral","finger","vaginal_a"],
+  "vulva>frau":["petting","oral","finger"],
+  "penis>mann":["petting","stellungen","oral","finger","anal"],
+  "*>nonbinaer":["petting","oral","finger"],
+  "offen>*":["petting","oral","finger"],
+  "strapon>frau":["vaginal_a"]
+};
+
+// Basisdaten (werden durch karten.js ergänzt)
+const D={
+  tags:{
+    kuessen:"Küssen",massage:"Massage",kleidung:"Kleidung",beruehren:"Berührungen",
+    intime_fragen:"Intime Fragen",blickkontakt:"Blickkontakt",stimme:"Stimme",naehe:"Nähe",
+    petting:"Petting",reibung:"Reibung",masturbation:"Masturbation",stellungen:"Stellungen",
+    orgasmus:"Orgasmus",edging:"Edging",ruined:"Ruined Orgasm",dirty_talk:"Dirty Talk",
+    toys:"Toys",creampie:"Creampie"
+  },
+  // Rollenpaare. a/p = nötiger Körper für Geben/Empfangen (gilt nicht bei „Keine Angabe";
+  // „penis" ist auch mit Strap-on erfüllt). karten.js ergänzt pro Eintrag; "p":null entfernt eine Vorgabe.
+  paare:{
+    oral:{label:"Oral"},finger:{label:"Finger"},vaginal:{label:"Vaginal",a:"penis",p:"vulva"},
+    anal:{label:"Anal"},spanking:{label:"Spanking"},bondage:{label:"Bondage"},dominanz:{label:"Dominanz"}
+  },
+  alias:{fingerspiele:"finger",domination:"dominanz_a",submission:"dominanz_p"},
+  // Überkategorien: tags = Tag-Keys, Paar-Keys (beide Rollen) oder einzelne Rollen (x_a / x_p)
+  // premium:true = gesperrt bis zur Freischaltung · nur:["solo"] = nur in diesen Spielmodi sichtbar
+  kat:{
+    basics:{label:"Basics",tags:["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe"]},
+    vorspiel:{label:"Vorspiel",tags:["petting","reibung","finger","masturbation","dirty_talk"]},
+    oral:{label:"Oral",tags:["oral"]},
+    sex:{label:"Sex",tags:["vaginal","stellungen","creampie"]},
+    hoehepunkt:{label:"Höhepunkt-Spiele",tags:["orgasmus","edging","ruined"]},
+    anal:{label:"Anal",tags:["anal"]},
+    toys:{label:"Toys",tags:["toys"]},
+    kink:{label:"Kink",tags:["spanking","bondage","dominanz"]}
+  },
+  vor:{...VOR_STD}
+};
+
+const MIX={strikt:"Nur aktuelle Stufe",fokus:"Fokussiert",ausgewogen:"Ausgewogen",gemischt:"Gemischt"};
+const MIX_W={strikt:[100,0,0],fokus:[85,10,5],ausgewogen:[70,20,10],gemischt:[50,30,20]};
+const FAIR={aus:1,normal:0.3,stark:0.1};
+
+// =====================================================================
+// EXTERNE DATEN EINLESEN & ZUSAMMENFÜHREN
+// =====================================================================
+const X={};
+try{X.tags=TAGS}catch(e){}
+try{X.paare=PAARE}catch(e){}
+try{X.alias=ALIAS}catch(e){}
+try{X.kategorien=KATEGORIEN}catch(e){}
+try{X.vorauswahl=VORAUSWAHL}catch(e){}
+try{X.presets=PRESETS}catch(e){}
+try{X.karten=KARTEN}catch(e){}
+try{X.solo=KARTEN_SOLO}catch(e){}
+try{X.remote=KARTEN_REMOTE}catch(e){}
+try{X.rollen=ROLLEN}catch(e){}
+
+const uniq=a=>[...new Set(a)];
+Object.assign(D.tags,X.tags);Object.assign(D.alias,X.alias);
+for(const m in MODI)delete D.tags[m]; // Modus-Tags sind keine Vorlieben
+for(const [k,v] of Object.entries(X.paare||{}))D.paare[k]={...(D.paare[k]||{}),...v}; // pro Eintrag ergänzen
+for(const [k,v] of Object.entries(X.vorauswahl||{}))D.vor[k]=uniq(v||[]); // gleicher Schlüssel ersetzt
+for(const [k,v] of Object.entries(X.kategorien||{})){
+  const a=D.kat[k]||{label:k,tags:[]};
+  D.kat[k]={...a,...v,tags:uniq([...a.tags,...(v.tags||[])])};
+}
+// Presets: gibt es nur aus karten.js. kats/alle werden aus älteren Daten noch gelesen.
+D.presets=(()=>{const o={...(X.presets||{})};for(const k in o)if(!o[k])delete o[k];return o;})();
+const norm=t=>D.alias[t]||t;
+for(const k in D.kat)D.kat[k].tags=uniq((D.kat[k].tags||[]).map(norm)).filter(t=>!istModusTag(t));
+
+const einzel=e=>D.paare[e]?[e+"_a",e+"_p"]:[e];
+const katTags=k=>D.kat[k].tags.flatMap(einzel);
+const istRolleE=e=>!!(D.paare[e]||(/_(a|p)$/.test(e)&&D.paare[e.slice(0,-2)]));
+const hinweis=(e,s)=>{const d=D.paare[e]||{};return d[s+"_hint"]||d[s+"_lbl"]||PAAR_HINWEIS[e]?.[s]||"";};
+function rollenHinweis(e,nur){
+  const a=nur!=="p"?hinweis(e,"a"):"",p=nur!=="a"?hinweis(e,"p"):"";
+  return a||p?`<div class="hint">${a?"Geben: "+esc(a):""}${a&&p?" · ":""}${p?"Empfangen: "+esc(p):""}</div>`:"";
+}
+(function(){ // Nicht zugeordnete Tags landen automatisch in „Sonstiges"
+  const drin=new Set(Object.keys(D.kat).flatMap(katTags));
+  const rest=[...Object.keys(D.tags).filter(t=>!drin.has(t)&&!D.paare[t]),
+    ...Object.keys(D.paare).flatMap(e=>{const a=drin.has(e+"_a"),p=drin.has(e+"_p");return a&&p?[]:a?[e+"_p"]:p?[e+"_a"]:[e];})];
+  if(rest.length)D.kat.sonstiges={label:"Sonstiges",...D.kat.sonstiges,tags:[...(D.kat.sonstiges?.tags||[]),...rest]};
+})();
+const KAT_VON={};
+for(const k in D.kat)for(const t of katTags(k))(KAT_VON[t]=KAT_VON[t]||[]).push(k);
+const ALLE_EINTRAEGE=uniq(Object.keys(D.kat).flatMap(katTags));
+
+const norm1=k=>({beteiligte:zaehle(k.text),romantisch:false,tags:[],modus:"mit_spieler",...k});
+// Karten aus KARTEN_SOLO / KARTEN_REMOTE bekommen ihren Modus-Tag automatisch
+const mitModus=(liste,m)=>(liste||[]).filter(Boolean).map(c=>({...c,tags:uniq([m,...(c.tags||[])])}));
+const X_KARTEN=(X.karten||[]).filter(Boolean);
+const EXT_KARTEN=[...X_KARTEN,...(X_KARTEN.some(c=>c.art)?[]:START_TYPEN),
+  ...mitModus(X.solo||START_SOLO,"solo"),...mitModus(X.remote||START_REMOTE,"remote")];
+const EXT_IDS=new Set(EXT_KARTEN.map(k=>k.id));
+const ALLE_ROLLEN={...(X.rollen||{})};
+const LADESTATUS=window.KARTEN_LADEFEHLER?"karten.js konnte nicht geladen werden – im klassischen Modus gibt es nur wenige Beispielkarten."
+  :!X.karten?"karten.js geladen, aber keine KARTEN gefunden (Syntaxfehler?).":null;
+
+// =====================================================================
+// ENTWEDER-ODER-TAGS
+// "vaginal|anal" = eine der Praktiken. Alle Entweder-oder-Tags einer Karte werden
+// über die Position gekoppelt: "vaginal|anal" + Rolle "vaginal_p|anal_p" → Variante 0 = vaginal, 1 = anal.
+// Text: {oder|vaginal:…|anal:…|sonst:…} zeigt die gewählte Variante.
+// =====================================================================
+const ALT=t=>String(t).includes("|");
+const altOpts=t=>String(t).split("|").map(x=>x.trim()).filter(Boolean);
+const flatTags=a=>a.flatMap(t=>ALT(t)?altOpts(t):[t]);
+const waehle=(t,k)=>{if(!ALT(t))return t;const o=altOpts(t);return o[Math.min(k??0,o.length-1)];};
+const kartenTagsAlle=c=>[...c.tags,...Object.values(c.rollen||{}).flatMap(r=>r.tags||[])];
+function varianten(c){
+  const n=Math.max(0,...kartenTagsAlle(c).filter(ALT).map(t=>altOpts(t).length));
+  return n?[...Array(n).keys()]:[null];
+}
+function variantKey(c,k){
+  if(k==null)return null;
+  const t=kartenTagsAlle(c).find(ALT);
+  return t?norm(waehle(t,k)).replace(/_(a|p)$/,""):null;
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// =====================================================================
+// EDITOR – LOKALE KOPIE
+// Gespeichert werden nur Änderungen im localStorage (Karten pro ID, Presets und Vorauswahl komplett).
+// =====================================================================
+const ED_KEY="tod_karteneditor_v1";
+const STD_FELDER=["id","typ","stufe","text","romantisch","tags","modus","beteiligte"];
+const stab=o=>Array.isArray(o)?"["+(o.every(x=>typeof x==="string")?[...o].sort():o).map(stab).join(",")+"]"
+  :o&&typeof o==="object"?"{"+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stab(o[k])).join(",")+"}"
+  :JSON.stringify(o);
+const natSort=(a,b)=>String(a).localeCompare(String(b),"de",{numeric:true});
+const hatEig=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function canon(c){
+  if(!c)return null;
+  const o={id:c.id,typ:c.typ,stufe:c.stufe,text:c.text,romantisch:!!c.romantisch,tags:[...(c.tags||[])],
+    modus:c.modus||"mit_spieler",beteiligte:c.beteiligte??zaehle(c.text)};
+  for(const k in c)if(!STD_FELDER.includes(k)&&k!=="rollen")o[k]=c[k];
+  return o;
+}
+const EXT_MAP={};EXT_KARTEN.forEach(c=>EXT_MAP[c.id]=c);
+const orig=id=>EXT_MAP[id]||null;
+const origRollen=id=>ALLE_ROLLEN[id]||orig(id)?.rollen||null;
+function rollenSauber(r){
+  if(!r)return null;const o={};
+  for(const [s,v] of Object.entries(r)){
+    if(!v)continue;const x={};
+    if(v.koerper)x.koerper=v.koerper;
+    if(v.tags&&v.tags.length)x.tags=uniq(v.tags);
+    for(const k in v)if(k!=="koerper"&&k!=="tags")x[k]=v[k];
+    if(Object.keys(x).length)o[s]=x;
+  }
+  return Object.keys(o).length?o:null;
+}
+let ED={karten:{},rollen:{},weg:{},presets:null,vor:null};
+try{const d=JSON.parse(localStorage.getItem(ED_KEY));if(d&&d.karten&&d.rollen)ED={...ED,...d};}catch(e){}
+ED.weg=ED.weg||{};ED.presets=ED.presets||null;ED.vor=ED.vor||null;
+for(const id in ED.karten)if(orig(id)&&stab(ED.karten[id])===stab(canon(orig(id))))delete ED.karten[id];
+for(const id in ED.rollen)if(stab(rollenSauber(ED.rollen[id]))===stab(rollenSauber(origRollen(id))))delete ED.rollen[id];
+if(ED.presets&&JSON.stringify(ED.presets)===JSON.stringify(D.presets))ED.presets=null;
+if(ED.vor&&JSON.stringify(ED.vor)===JSON.stringify(D.vor))ED.vor=null;
+function edSpeichern(){try{localStorage.setItem(ED_KEY,JSON.stringify(ED));}catch(e){}}
+const rollenVon=id=>hatEig(ED.rollen,id)?ED.rollen[id]:origRollen(id);
+const istWeg=id=>!!ED.weg[id];
+const presetsAkt=()=>ED.presets||D.presets;
+const vorAkt=()=>ED.vor||D.vor;
+function edKarten(){
+  const ext=EXT_KARTEN.map(c=>ED.karten[c.id]||canon(c));
+  return [...ext,...Object.values(ED.karten).filter(c=>!EXT_IDS.has(c.id))];
+}
+let BASIS=[];
+function baueBasis(){
+  BASIS=edKarten().filter(c=>!istWeg(c.id)&&String(c.text||"").trim())
+    .map(c=>{const r=rollenVon(c.id);return norm1(r?{...c,rollen:r}:c);});
+}
+baueBasis();
+
+// =====================================================================
+// ZUSTAND
+// spielmodus = normal | solo | remote. Jeder Modus behält seine eigene Spielerliste (spielerJe).
+// remote.rolle: null | "test" (ein Gerät) | "host" (hat eingeladen, zieht Karten) | "gast"
+// remote.ich  : Index des Spielers, dem dieses Gerät gehört
+// remote.stand: beim Gast der zuletzt empfangene öffentliche Spielstand
+// =====================================================================
+const remoteLeer=()=>({ok:false,rolle:null,ich:0,raum:"",key:"",status:"aus",fehler:"",einladung:null,
+  ichBereit:false,gastBereit:false,stand:null,timer:null});
+let S={spielmodus:"normal",spielerJe:{},remote:remoteLeer(),eigenes:null,
+  players:[],cards:[],extra:[],ersetzen:false,frei:[],
+  config:{startStufe:"A",maxStufe:"E",kartenProStufe:null,mix:"strikt",gewichte:[100,0,0],
+          wahl:"waehlen",gruppen:"an",fair:"normal",erweitert:"an"},
+  game:null,view:"modus",vorInfo:"modus",profilIdx:0,verdeckt:true,aktuell:null,hinweis:null,vorDev:"modus",katAuf:null,geschAuf:false,
+  ed:{tab:"karten",spielmodus:"normal",typ:"truth",stufe:"A",id:null,rot:0,auf:null,var:0,oderNeu:[],preset:null,vorKey:null,
+      katAuf:null,kb:{wer:"mann",int:"frau"},export:""}};
+const neuesSpiel=()=>({zug:0,stufe:S.config.startStufe,stufeSeit:0,verlauf:[],benutzt:[],merk:[]});
+const echt=()=>S.remote.rolle==="host"||S.remote.rolle==="gast"; // echte Verbindung zweier Geräte
+const ich=()=>S.players[S.remote.ich];
+const anderer=()=>S.players[1-S.remote.ich];
+let MODUS_CACHE={};
+function baueKarten(){
+  const ids=new Set(S.extra.map(k=>k.id));
+  S.cards=(S.ersetzen?[]:BASIS.filter(k=>!ids.has(k.id))).concat(S.extra);
+  MODUS_CACHE={};
+}
+
+// =====================================================================
+// HELFER
+// =====================================================================
+const idx=s=>STUFEN.indexOf(s);
+const minS=(...a)=>a.reduce((m,s)=>idx(s)<idx(m)?s:m);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const js=v=>esc(JSON.stringify(v)); // Wert sicher in onclick="…" einsetzen
+const neueId=()=>Math.random().toString(36).slice(2,10);
+const rollenName=i=>i===0?"spieler":i===1?"partner":"partner"+i;
+const aktiv=()=>S.players[S.game.zug%S.players.length];
+const anzeige=p=>p.name||"Dein Gegenüber";
+const gewichte=()=>S.config.mix==="eigen"?S.config.gewichte:MIX_W[S.config.mix];
+function tog(i,f,k,on){const a=S.players[i][f],j=a.indexOf(k);if(on&&j<0)a.push(k);if(!on&&j>=0)a.splice(j,1);}
+function wahl(arr){
+  const t=arr.reduce((s,x)=>s+x.w,0);
+  if(t<=0)return arr[Math.floor(Math.random()*arr.length)];
+  let r=Math.random()*t;for(const x of arr){if((r-=x.w)<0)return x;}return arr[arr.length-1];
+}
+function kombis(arr,k){
+  if(k===0)return [[]];
+  if(arr.length<k)return [];
+  const [h,...r]=arr;
+  return kombis(r,k-1).map(c=>[h,...c]).concat(kombis(r,k));
+}
+const radio=(name,pairs,val,onch)=>`<div class="chips">${pairs.map(([v,l])=>
+  `<label class="chip"><input type="radio" name="${name}" value="${v}"${v===val?" checked":""} onchange="${onch}"><span>${l}</span></label>`).join("")}</div>`;
+const opt=(pairs,val)=>pairs.map(([v,l])=>`<option value="${v}"${v===val?" selected":""}>${l}</option>`).join("");
+// Orientierung passt → Freigabe bis E, sonst platonisch. Gilt, solange der Spieler nichts anderes wählt.
+const vorschlag=(p,q)=>p.interesse_an.includes(q.geschlecht)?"E":"platonisch";
+const koerperText=p=>KOERPER[p.koerper]+(p.strapon?" + Strap-on":"");
+
+// Profil-Schlüssel (siehe VOR_STD)
+function profilKeys(p){
+  const wer=[p.koerper,p.geschlecht,...(p.strapon?["strapon"]:[])].filter(Boolean);
+  const ks=new Set(["alle",S.spielmodus,...wer]);
+  for(const s of [...wer,"*"]){
+    for(const g of p.interesse_an)ks.add(s+">"+g);
+    if(p.interesse_an.length)ks.add(s+">*");
+  }
+  return ks;
+}
+const WER=[["alle","Alle"],...Object.keys(MODI).map(m=>[m,"Modus: "+MODI[m].label]),
+  ["vulva","Körper: Vulva"],["penis","Körper: Penis"],["offen","Körper: keine Angabe"],
+  ["frau","Geschlecht: Frau"],["mann","Geschlecht: Mann"],["nonbinaer","Geschlecht: Nicht-binär"],["strapon","Mit Strap-on"],["*","Jede Person"]];
+const INTERESSE=[["","Interesse egal"],["frau","→ an Frauen"],["mann","→ an Männern"],["nonbinaer","→ an Nicht-binären"],["*","→ an irgendwem"]];
+function keyLabel(k){
+  if(k==="alle")return "Alle";
+  if(istModusTag(k))return "Modus "+MODI[k].label;
+  const [w,i]=k.split(">");
+  const W={vulva:"Vulva",penis:"Penis",offen:"Körper k. A.",frau:"Frau",mann:"Mann",nonbinaer:"Nicht-binär",strapon:"Strap-on","*":"Jede Person"}[w]||w;
+  if(i===undefined)return W;
+  return W+" → "+({frau:"Frauen",mann:"Männer",nonbinaer:"Nicht-binäre","*":"irgendwen"}[i]||i);
+}
+const keyRang=k=>k==="alle"?0:istModusTag(k)?1:k.includes(">")?3:2;
+const keySort=(a,b)=>keyRang(a)-keyRang(b)||a.localeCompare(b);
+
+// =====================================================================
+// TAGS, KATEGORIEN, ROLLEN, MATCHING
+// =====================================================================
+function bekannt(t){
+  t=norm(t);if(istModusTag(t))return true;
+  const m=t.match(/^(.+)_(a|p)$/);
+  return t in D.tags||!!D.paare[t]||!!(m&&D.paare[m[1]]);
+}
+// Solo und Remote zeigen im Profil nur Einträge, die in ihren Karten wirklich vorkommen.
+// Klassisch zeigt alles (null = keine Einschränkung).
+function modusEintraege(){
+  const m=S.spielmodus;
+  if(m==="normal")return null;
+  if(!MODUS_CACHE[m])MODUS_CACHE[m]=new Set(S.cards.filter(c=>imModus(c,m))
+    .flatMap(c=>flatTags(kartenTagsAlle(c))).flatMap(t=>einzel(norm(t))));
+  return MODUS_CACHE[m];
+}
+const relevant=t=>{const m=modusEintraege();return !m||m.has(t);};
+// Körpersperre nur bei klar angegebenem Körper; „Keine Angabe" entscheidet selbst; Strap-on erfüllt „penis"
+const passtKoerper=(p,req)=>!req||p.koerper==="offen"||p.koerper===req||(req==="penis"&&!!p.strapon);
+function koerperGesperrt(p,t){
+  const m=t.match(/^(.+)_(a|p)$/),req=m&&D.paare[m[1]]&&D.paare[m[1]][m[2]];
+  return !passtKoerper(p,req);
+}
+const gesperrt=k=>!!(D.kat[k]&&D.kat[k].premium&&!S.frei.includes(k));
+const katSubs=(p,k)=>katTags(k).filter(t=>relevant(t)&&!koerperGesperrt(p,t));
+const katAn=(p,k)=>!gesperrt(k)&&!p.kat_aus.includes(k)&&katSubs(p,k).some(t=>p.tags_ja.includes(t));
+function katZeigen(p,k){
+  const nur=D.kat[k].nur;
+  if(nur&&!nur.includes(S.spielmodus))return false;
+  return S.spielmodus==="normal"||katSubs(p,k).length>0;
+}
+function hat(p,t){
+  t=norm(t);
+  if(istModusTag(t))return true;                    // Modus-Tags sind keine Vorliebe
+  if(!bekannt(t))return true;                       // unbekannte Tags blockieren nicht
+  if(D.paare[t])return hat(p,t+"_a")||hat(p,t+"_p"); // Basis-Tag: irgendeine Rolle reicht
+  if(koerperGesperrt(p,t))return false;
+  if((KAT_VON[t]||[]).some(k=>p.kat_aus.includes(k)||gesperrt(k)))return false; // Globalschalter
+  return p.tags_ja.includes(t);
+}
+const tagsOk=(c,ps,k)=>c.tags.every(t=>ps.every(p=>hat(p,waehle(t,k))));
+function rollenOk(c,ps,k){
+  const r=c.rollen;if(!r)return true;
+  return ps.every((p,i)=>{
+    const ro=r[rollenName(i)]||r.alle;
+    if(!ro)return true;
+    if(ro.koerper&&!passtKoerper(p,ro.koerper))return false;
+    return (ro.tags||[]).every(t=>hat(p,waehle(t,k)));
+  });
+}
+function paarLimit(a,b,romantisch){
+  const lim=minS(a.max_stufe,b.max_stufe);
+  if(!romantisch)return lim;
+  return minS(lim,a.freigaben[b.id]||vorschlag(a,b),b.freigaben[a.id]||vorschlag(b,a));
+}
+function gruppenLimit(sp,gruppe,c){
+  let paare=gruppe.map(q=>[sp,q]);
+  if(c.modus==="untereinander"){
+    const alle=[sp,...gruppe];paare=[];
+    for(let i=0;i<alle.length;i++)for(let j=i+1;j<alle.length;j++)paare.push([alle[i],alle[j]]);
+  }
+  return minS(...paare.map(([a,b])=>paarLimit(a,b,c.romantisch)));
+}
+
+// Vorauswahl: alle passenden Profil-Schlüssel zusammen. Was der Spieler selbst angefasst hat (beruehrt), bleibt.
+const autoTags=()=>uniq([...Object.values(D.vor),...Object.values(vorAkt())].flat().flatMap(t=>einzel(norm(t))));
+function vorauswahlFuer(p){
+  const v=vorAkt();
+  return new Set([...profilKeys(p)].flatMap(k=>v[k]||[]).flatMap(x=>einzel(norm(x))).filter(x=>!koerperGesperrt(p,x)));
+}
+function autoVorauswahl(p){
+  const soll=vorauswahlFuer(p);
+  for(const t of autoTags()){
+    if(p.beruehrt.includes(t))continue;
+    const j=p.tags_ja.indexOf(t);
+    if(soll.has(t)&&j<0)p.tags_ja.push(t);
+    if(!soll.has(t)&&j>=0)p.tags_ja.splice(j,1);
+  }
+}
+
+// Presets: {label, fuer:[Profil-Schlüssel], tags:[…]} – ohne fuer für alle sichtbar
+function presetTags(p,pr){
+  const kats=pr.alle?Object.keys(D.kat).filter(k=>!D.kat[k].premium):(pr.kats||[]).filter(k=>D.kat[k]);
+  return uniq([...kats.flatMap(katTags),...(pr.tags||[]).flatMap(t=>einzel(norm(t)))]).filter(t=>!koerperGesperrt(p,t));
+}
+function presetSichtbar(p,pr){
+  if(!pr.fuer||!pr.fuer.length)return true;
+  const ks=profilKeys(p);return pr.fuer.some(f=>ks.has(f));
+}
+function presetAktiv(p,k){
+  if(k==="__auto")return !p.beruehrt.length&&!p.kat_aus.length;
+  const pr=presetsAkt()[k];if(!pr||p.kat_aus.length)return false;
+  const a=new Set(presetTags(p,pr)),b=new Set(p.tags_ja.filter(t=>!koerperGesperrt(p,t)));
+  return a.size===b.size&&[...a].every(t=>b.has(t));
+}
+function presetAnwenden(i,k){
+  const p=S.players[i];
+  if(k==="__auto"){p.beruehrt=[];p.tags_ja=[];p.kat_aus=[];autoVorauswahl(p);}
+  else{p.tags_ja=presetTags(p,presetsAkt()[k]);p.kat_aus=[];p.beruehrt=[...ALLE_EINTRAEGE];}
+  render();
+}
+
+function sammle(typ,mitBenutzt){
+  const sp=aktiv(),fair=FAIR[S.config.fair],n=S.players.length,st=S.game.stufe;
+  const recent=S.game.verlauf.slice(-2).flatMap(v=>[v.sp,...v.pa]);
+  const kand=[];
+  for(const c of S.cards){
+    if(!imModus(c,S.spielmodus))continue;     // nur Karten des gewählten Spielmodus
+    if(c.typ!==typ||(!mitBenutzt&&S.game.benutzt.includes(c.id)))continue;
+    if(c.beteiligte==="alle"&&n<3)continue;   // Gruppenkarten erst ab 3 Spielern
+    if(S.config.gruppen==="aus"&&(c.beteiligte==="alle"||c.beteiligte>2))continue;
+    const d=idx(st)-idx(c.stufe);
+    if(d<0)continue;
+    const vs=varianten(c);
+    if(c.beteiligte===1){
+      if(idx(c.stufe)>idx(sp.max_stufe))continue;
+      const ks=vs.filter(v=>tagsOk(c,[sp],v)&&rollenOk(c,[sp],v));
+      if(ks.length)kand.push({c,pa:[],w:1,d,k:pick(ks)});
+    }else{
+      const andere=S.players.filter(q=>q!==sp),anz=c.beteiligte==="alle"?andere.length:c.beteiligte-1;
+      for(const gruppe of kombis(andere,anz)){
+        const alle=[sp,...gruppe];
+        if(idx(c.stufe)>idx(gruppenLimit(sp,gruppe,c)))continue;
+        const ks=vs.filter(v=>tagsOk(c,alle,v)&&rollenOk(c,alle,v));
+        if(ks.length)kand.push({c,pa:gruppe,w:gruppe.some(q=>recent.includes(q.id))?fair:1,d,k:pick(ks)});
+      }
+    }
+  }
+  return kand;
+}
+// Stufe hat Vorrang: Ebenen mit Gewicht 0 nur, wenn sonst gar nichts passt –
+// dann die nächstniedrigere Stufe. Vorher werden benutzte Karten passender Stufe recycelt.
+function ziehen(typ){
+  const W=gewichte(),eb=x=>Math.min(x.d,2),gut=x=>W[eb(x)]>0;
+  const zuletzt=S.game.benutzt[S.game.benutzt.length-1];
+  let kand=sammle(typ,false);
+  if(!kand.some(gut)){
+    const alt=sammle(typ,true).filter(x=>gut(x)&&x.c.id!==zuletzt);
+    if(alt.length){const ids=new Set(alt.map(x=>x.c.id));S.game.benutzt=S.game.benutzt.filter(id=>!ids.has(id));kand=alt;}
+  }
+  if(!kand.length){kand=sammle(typ,true);if(kand.length)S.game.benutzt=[];}
+  if(!kand.length)return null;
+  if(kand.some(gut)){
+    const ebenen=uniq(kand.filter(gut).map(eb)).map(i=>({i,w:W[i]}));
+    const i=wahl(ebenen).i;
+    return wahl(kand.filter(x=>eb(x)===i));
+  }
+  const dmin=Math.min(...kand.map(x=>x.d));
+  return wahl(kand.filter(x=>x.d===dmin));
+}
+
+// =====================================================================
+// TEXT
+// {spieler} {partner} {partner2} …                                → Name
+// {partner:er|ihn|ihm|sein} / {partner:sein+em}                  → Pronomen
+// {Partner:er} …                                                 → mit großem Anfangsbuchstaben
+// {partner|frau:…|mann:…|vulva:…|penis:…|strapon:…|sonst:…}      → freie Varianten (strapon zuerst, wenn aktiv)
+// {oder|vaginal:…|anal:…|sonst:…}                                → gewählte Entweder-oder-Variante
+// =====================================================================
+const genitiv=n=>/[sßxz]$/i.test(n)?n+"’":n+"s";
+const gross=s=>s.replace(/^(<b>)?(.)/,(x,b,c)=>(b||"")+c.toUpperCase());
+const varianteObj=v=>{const o={};v.split("|").forEach(x=>{const j=x.indexOf(":");if(j>0)o[x.slice(0,j).trim()]=x.slice(j+1);});return o;};
+function pronomen(p,form,endung){
+  const P=PRON[p.pronomen];
+  if(!P)return form==="sein"?`<b>${esc(genitiv(p.name))}</b>`:`<b>${esc(p.name)}</b>`;
+  return P[form]+(form==="sein"&&!P.fest?(endung||""):"");
+}
+function fuelle(text,ps,wahlKey){
+  const pers={};ps.forEach((p,i)=>pers[rollenName(i)]=p);
+  let t=esc(text);
+  t=t.replace(/\{oder\|([^}]*)\}/g,(m,v)=>{const o=varianteObj(v);return (wahlKey&&o[wahlKey])??o.sonst??Object.values(o)[0]??"";});
+  t=t.replace(/\{([Ss]pieler|[Pp]artner\d*):(er|ihn|ihm|sein)(?:\+([a-zäöü]+))?\}/g,(m,r,f,e)=>{
+    const p=pers[r.toLowerCase()];if(!p)return m;
+    const w=pronomen(p,f,e);return /^[SP]/.test(r)?gross(w):w;
+  });
+  t=t.replace(/\{(spieler|partner\d*)\|([^}]*)\}/g,(m,r,v)=>{
+    const p=pers[r];if(!p)return m;
+    const o=varianteObj(v);
+    return (p.strapon?o.strapon:undefined)??o[p.koerper]??o[p.geschlecht]??o.sonst??Object.values(o).join("/");
+  });
+  return t.replace(/\{(spieler|partner\d*)\}/g,(m,r)=>pers[r]?`<b>${esc(pers[r].name)}</b>`:m);
+}
+// Lässt nur <b> und </b> durch, damit Text vom anderen Gerät kein HTML einschleusen kann
+const nurFett=h=>String(h).replace(/<(?!\/?b>)/g,"&lt;");
+
+// =====================================================================
+// TIMER
+// Dauer: Feld timer der Karte, sonst bei Pflicht-Karten die erste Zeitangabe im Text.
+// =====================================================================
+const ZAHLWORT={eine:1,einer:1,zwei:2,drei:3,"fünf":5,zehn:10,zwanzig:20,"dreißig":30};
+function textSek(t){
+  const m=String(t).match(/(?:^|[^a-zäöüß\d])(\d+|einer?|zwei|drei|fünf|zehn|zwanzig|dreißig)[\s-]*(sekunde|minute)/i);
+  if(!m)return 0;
+  const n=/^\d/.test(m[1])?+m[1]:ZAHLWORT[m[1].toLowerCase()]||0;
+  return Math.min(3600,n*(/^m/i.test(m[2])?60:1));
+}
+function timerSek(c){
+  if(c.timer!=null&&c.timer!=="")return Math.max(0,Math.min(3600,+c.timer||0));
+  return c.typ==="dare"&&c.art!=="lang"&&c.art!=="gutschein"?textSek(c.text):0;
+}
+const neuerTimer=sek=>sek?{sek,rest:sek*1000,ende:null,nr:0}:null;
+const restMs=t=>t.ende?Math.max(0,t.ende-Date.now()):t.rest;
+const timerAkt=()=>S.remote.rolle==="gast"?S.remote.timer:S.aktuell&&S.aktuell.timer;
+const zeitText=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function timerBox(){
+  const t=timerAkt();if(!t)return "";
+  const r=restMs(t),um=r<=0;
+  return `<div class="timer${um?" um":""}"><div class="zeit" id="timZeit">${um?"Zeit um!":zeitText(r)}</div>
+    <div class="balken"><i id="timBalken" style="width:${r/t.sek/10}%"></i></div>
+    <div class="btns" style="margin-top:0">${t.ende?`<button class="sec" onclick="tue('timer',{op:'pause'})">Pause</button>`
+      :`<button onclick="tue('timer',{op:'start'})">${um?"Nochmal":r<t.sek*1000?"Weiter":"Timer starten"}</button>`}
+      <button class="sec" onclick="tue('timer',{op:'reset'})">Zurücksetzen</button></div></div>`;
+}
+let AC=null;
+function tonBereit(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}}
+document.addEventListener("pointerdown",tonBereit,{once:true});
+function alarm(){
+  try{navigator.vibrate&&navigator.vibrate([250,120,250]);}catch(e){}
+  if(!AC)return;
+  try{[0,.3,.6].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;
+    g.gain.setValueAtTime(.2,AC.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.25);
+    o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.26);});}catch(e){}
+}
+setInterval(()=>{
+  const t=timerAkt();if(!t||!t.ende)return;
+  const r=restMs(t);
+  if(r<=0){t.ende=null;t.rest=0;alarm();const b=document.getElementById("timBox");if(b)b.innerHTML=timerBox();return;}
+  const z=document.getElementById("timZeit"),b=document.getElementById("timBalken");
+  if(z)z.textContent=zeitText(r);if(b)b.style.width=r/t.sek/10+"%";
+},200);
+
+// =====================================================================
+// MERKLISTE (Langzeitaufgaben und Gutscheine) – nur auf diesem Gerät gespeichert
+// =====================================================================
+const MERK_KEY="tod_merkliste_v1";
+let MERK=[];try{const d=JSON.parse(localStorage.getItem(MERK_KEY));if(Array.isArray(d))MERK=d;}catch(e){}
+const MERK_GESEHEN=new Set(MERK.map(m=>m.id));
+function merkSichern(){try{localStorage.setItem(MERK_KEY,JSON.stringify(MERK));}catch(e){}}
+function merkAufnehmen(m){
+  if(!m||MERK_GESEHEN.has(m.id))return;
+  MERK_GESEHEN.add(m.id);
+  MERK.push({id:String(m.id),art:m.art==="lang"?"lang":"gutschein",text:String(m.text).slice(0,1000),
+    von:String(m.von||"").slice(0,40),an:String(m.an||"").slice(0,40),zeit:+m.zeit||Date.now(),faellig:+m.faellig||null});
+  merkSichern();
+}
+function merkWeg(id){MERK=MERK.filter(m=>m.id!==id);merkSichern();render();}
+
+// =====================================================================
+// AUFGABENTYPEN – LOGIK
+// Antworten sind immer Nummern (Index in items). Sichtbar werden sie erst, wenn alle geantwortet haben.
+// =====================================================================
+function antworter(a){
+  const art=a.c.art,sp=aktiv().id;
+  if(["tier","schnell","regler"].includes(art))return [sp];
+  if(["match","schaetz"].includes(art))return [sp,...a.pa.map(p=>p.id)];
+  return [];
+}
+function antwortOk(c,w){
+  const n=(c.items||[]).length,g=(x,bis)=>Number.isInteger(x)&&x>=0&&x<bis;
+  if(c.art==="tier")return Array.isArray(w)&&w.length===n&&w.every(x=>g(x,RAENGE.length));
+  if(c.art==="match")return Array.isArray(w)&&w.every(x=>g(x,n));
+  if(c.art==="schaetz")return g(w,n);
+  if(c.art==="schnell")return Array.isArray(w)&&w.length===n&&w.every(x=>g(x,2));
+  if(c.art==="regler")return g(w,11);
+  return false;
+}
+function ergebnis(a){
+  const r=antworter(a),A=a.st.antw,it=a.c.items||[];
+  if(!r.length||!r.every(id=>hatEig(A,id)))return null;
+  const w=A[r[0]],name=id=>(S.players.find(p=>p.id===id)||{}).name||"";
+  switch(a.c.art){
+    case "tier":return {raenge:RAENGE.map((_,t)=>it.filter((_,i)=>w[i]===t))};
+    case "match":return {treffer:it.filter((_,i)=>r.every(id=>A[id].includes(i)))};
+    case "schaetz":return {wahl:it[w],tipps:r.slice(1).map(id=>({name:name(id),tipp:it[A[id]],ok:A[id]===w}))};
+    case "schnell":return {wahl:it.map((x,i)=>altOpts(x)[w[i]]||"")};
+    case "regler":return {wert:w};
+  }
+  return null;
+}
+function storyDran(a){
+  if(a.c.art!=="story"||a.st.story.length>=(a.c.saetze||6))return null;
+  const ps=[aktiv(),...a.pa];return ps[a.st.story.length%ps.length].id;
+}
+
+// =====================================================================
+// ABLAUF
+// =====================================================================
+const spielerObj=id=>({id:id||"p"+neueId(),name:"",geschlecht:"frau",koerper:null,pronomen:"sie",strapon:false,
+  interesse_an:[],max_stufe:"E",tags_ja:[],beruehrt:[],kat_aus:[],freigaben:{},medien:{bild:false,audio:false},init:false});
+function neuerSpieler(){
+  if(S.players.length>=MODI[S.spielmodus].max)return;
+  S.players.push(spielerObj());
+  render();
+}
+// Jeder Modus behält seine eigene Spielerliste samt Profilen
+function setSpielmodus(m){
+  verbindungEnde();
+  S.spielerJe[S.spielmodus]=S.players;
+  if(m!==S.spielmodus)S.config.kartenProStufe=null;
+  S.spielmodus=m;
+  S.players=S.spielerJe[m]||[];
+  while(S.players.length<MODI[m].min)S.players.push(spielerObj());
+  S.aktuell=null;S.katAuf=null;S.geschAuf=false;S.profilIdx=0;
+  S.game=neuesSpiel();
+  S.view=m!=="remote"?"namen":S.remote.ok?"remstart":"zustimmung";
+  render();scrollTo(0,0);
+}
+function zumMenue(){
+  if(document.getElementById("menuDlg"))return;
+  const d=document.createElement("div");d.id="menuDlg";
+  d.style.cssText="position:fixed;inset:0;z-index:30;background:#000a;display:flex;padding:20px";
+  d.innerHTML=`<div class="box" style="margin:auto;width:100%;max-width:420px"><h2>Zurück zum Menü?</h2>
+    <p class="mut">${echt()?"Die Verbindung wird getrennt und der Chat gelöscht.":"Das laufende Spiel endet. Eure Profile bleiben erhalten."}</p>
+    <button class="full" onclick="menueOk()">Zum Menü</button>
+    <button class="sec full" style="margin-top:8px" onclick="document.getElementById('menuDlg').remove()">Weiterspielen</button></div>`;
+  document.body.appendChild(d);
+}
+
+function menueOk(){
+  document.getElementById("menuDlg").remove();
+  verbindungEnde();S.aktuell=null;S.view="modus";render();scrollTo(0,0);
+}
+
+function info(v){S.vorInfo=S.view;S.view=v;render();scrollTo(0,0);}
+function namenWeiter(){
+  if(echt()){
+    const p=ich();p.name=p.name.trim();
+    if(!p.name)return alert("Bitte gib deinen Namen ein.");
+    halloSenden();
+    if(S.remote.rolle==="gast")return startProfile();
+    if(!S.config.kartenProStufe)S.config.kartenProStufe=4;
+    S.view="einst";return render();
+  }
+  const M=MODI[S.spielmodus];
+  if(S.spielmodus==="solo"&&!S.players[0].name.trim())S.players[0].name="Du";
+  const n=S.players.map(p=>p.name.trim());
+  if(S.players.length<M.min)return alert(`Mindestens ${M.min} Spieler.`);
+  if(n.some(x=>!x)||new Set(n).size!==n.length)return alert("Bitte eindeutige Namen vergeben.");
+  S.players.forEach(p=>p.name=p.name.trim());
+  if(!S.config.kartenProStufe)S.config.kartenProStufe=S.spielmodus==="solo"?5:2*S.players.length;
+  S.view="einst";render();
+}
+function setCfg(k,v){
+  const c=S.config;c[k]=v;
+  if(k==="startStufe"&&idx(v)>idx(c.maxStufe))c.maxStufe=v;
+  if(k==="maxStufe"&&idx(v)<idx(c.startStufe))c.startStufe=v;
+  if(k==="erweitert"&&v==="aus")S.players.forEach(p=>{ // ausgeblendet → Standardwerte zum Geschlecht
+    if(!p.init)return;
+    p.koerper=KOERPER_VOR[p.geschlecht];p.pronomen=PRON_VOR[p.geschlecht];p.strapon=false;autoVorauswahl(p);
+  });
+  render();
+}
+function startProfile(){
+  (echt()?[ich()]:S.players).forEach(p=>{
+    if(p.init)return;
+    p.koerper=KOERPER_VOR[p.geschlecht];p.pronomen=PRON_VOR[p.geschlecht];p.strapon=false;
+    p.tags_ja=[];p.beruehrt=[];p.kat_aus=[];
+    autoVorauswahl(p);p.init=true;
+  });
+  S.view="profil";S.profilIdx=echt()?S.remote.ich:0;S.verdeckt=S.spielmodus!=="solo"&&!echt();
+  S.katAuf=null;S.geschAuf=false;render();scrollTo(0,0);
+}
+function setGeschlecht(i,g){
+  const p=S.players[i];p.geschlecht=g;
+  p.koerper=KOERPER_VOR[g];p.pronomen=PRON_VOR[g];if(g==="mann")p.strapon=false;
+  autoVorauswahl(p);render();
+}
+function setKoerper(i,k){const p=S.players[i];p.koerper=k;autoVorauswahl(p);render();}
+function setStrapon(i,on){const p=S.players[i];p.strapon=on;autoVorauswahl(p);render();}
+function setInteresse(i,g,on){const p=S.players[i];tog(i,"interesse_an",g,on);autoVorauswahl(p);render();}
+function subTog(i,t,on){
+  const p=S.players[i];tog(i,"tags_ja",t,on);
+  if(!p.beruehrt.includes(t))p.beruehrt.push(t);
+  render();
+}
+// Globalschalter: aus = Kategorie sperren, Einzelauswahl bleibt gespeichert.
+// an = alte Auswahl gilt wieder; war nichts gewählt, wird alles gewählt.
+function katToggle(i,k){
+  const p=S.players[i];
+  if(gesperrt(k))return;
+  if(katAn(p,k))p.kat_aus.push(k);
+  else{
+    p.kat_aus=p.kat_aus.filter(x=>x!==k);
+    const s=katSubs(p,k);
+    if(!s.some(t=>p.tags_ja.includes(t))){p.tags_ja.push(...s);p.beruehrt=uniq([...p.beruehrt,...s]);}
+  }
+  render();
+}
+// Platzhalter für den späteren Kauf-Ablauf
+function freischalten(k){S.katAuf=k;render();}
+function startSpiel(){
+  S.view="spiel";S.game=neuesSpiel();S.aktuell=null;
+  S.hinweis=S.spielmodus==="solo"?"Los geht's!":"Alle Profile angelegt. Los geht's!";
+  render();scrollTo(0,0);
+}
+function profilFertig(){
+  S.katAuf=null;S.geschAuf=false;
+  if(echt()){
+    S.remote.ichBereit=true;S.eigenes=ich();S.view="warten";
+    halloSenden();
+    if(S.remote.rolle==="gast")profilSenden();
+    if(!versucheStart()){render();scrollTo(0,0);}
+    return;
+  }
+  S.profilIdx++;
+  if(S.profilIdx>=S.players.length)return startSpiel();
+  S.verdeckt=true;render();scrollTo(0,0);
+}
+let KNR=0;
+function zieh(typ){
+  const k=ziehen(typ)||ziehen(typ==="truth"?"dare":"truth");
+  if(!k){S.hinweis="Keine passende Karte gefunden.";return render();}
+  S.aktuell={...k,nr:++KNR,st:{antw:{},story:[],wurf:null},timer:neuerTimer(timerSek(k.c))};
+  render();scrollTo(0,0);
+}
+function naechster(){
+  S.aktuell=null;S.game.zug++;
+  if(S.game.zug-S.game.stufeSeit>=S.config.kartenProStufe){
+    const i=SPIELSTUFEN.indexOf(S.game.stufe),m=SPIELSTUFEN.indexOf(S.config.maxStufe);
+    if(i<m){S.game.stufe=SPIELSTUFEN[i+1];S.hinweis=`Neue Stufe: ${S.game.stufe} · ${STUFEN_NAME[S.game.stufe]}`;}
+    S.game.stufeSeit=S.game.zug;
+  }
+  render();
+}
+function erledigt(){
+  const k=S.aktuell;if(!k)return;
+  S.game.benutzt.push(k.c.id);
+  S.game.verlauf.push({sp:aktiv().id,pa:k.pa.map(q=>q.id),c:k.c.id});
+  naechster();
+}
+function ueberspringen(){
+  if(!S.aktuell)return;
+  const typ=S.aktuell.c.typ;S.game.benutzt.push(S.aktuell.c.id);S.aktuell=null;zieh(typ);
+}
+function safeword(){
+  if(!S.aktuell)return;
+  const i=SPIELSTUFEN.indexOf(S.game.stufe);
+  if(i>0)S.game.stufe=SPIELSTUFEN[i-1];
+  S.game.benutzt.push(S.aktuell.c.id);
+  S.game.stufeSeit=S.game.zug+1;
+  S.hinweis="Wir gehen eine Stufe zurück – alles gut.";
+  naechster();
+}
+function merken(){
+  const a=S.aktuell;if(!a||!["lang","gutschein"].includes(a.c.art))return;
+  const sp=aktiv(),m={id:neueId(),art:a.c.art,text:fuelle(a.c.text,[sp,...a.pa],variantKey(a.c,a.k)),von:sp.name,
+    an:a.pa.map(p=>p.name).join(", "),zeit:Date.now(),faellig:a.c.art==="lang"?Date.now()+(a.c.stunden||24)*3600000:null};
+  S.game.merk.push(m);merkAufnehmen(m);
+  S.hinweis=a.c.art==="lang"?"Langzeitaufgabe gemerkt.":"Gutschein gespeichert.";
+  erledigt();
+}
+
+// =====================================================================
+// AKTIONEN
+// Alle Spielzüge laufen über tue(name,daten). Klassisch, Solo, Test und Host führen sie selbst aus,
+// der Gast schickt sie an den Host. Nur der Host zieht Karten und prüft Züge.
+// =====================================================================
+const AKTIONEN={
+  ziehen:d=>{if(!S.aktuell)zieh(d.typ==="dare"?"dare":"truth");},
+  erledigt:()=>erledigt(),
+  ueberspringen:()=>ueberspringen(),
+  safeword:()=>safeword(),
+  merken:()=>merken(),
+  antwort:(d,von)=>{
+    const a=S.aktuell;
+    if(hatEig(a.st.antw,von)||!antwortOk(a.c,d.wert))return;
+    a.st.antw[von]=d.wert;render();
+  },
+  wuerfeln:()=>{
+    const a=S.aktuell;if(!a||a.c.art!=="wuerfel"||a.st.wurf)return;
+    a.st.wurf=(a.c.items||[]).map(x=>pick(altOpts(x))||"");
+    if(a.c.timer==null)a.timer=neuerTimer(textSek(a.st.wurf.join(" ")))||a.timer;
+    render();
+  },
+  satz:(d,von)=>{
+    const t=String(d.text||"").trim().slice(0,300);
+    if(t){S.aktuell.st.story.push({von,text:t});render();}
+  },
+  timer:d=>{
+    const t=S.aktuell&&S.aktuell.timer;if(!t)return;
+    const r=restMs(t);
+    if(d.op==="start"){t.rest=r>0?r:t.sek*1000;t.ende=Date.now()+t.rest;}
+    else if(d.op==="pause"){t.rest=r;t.ende=null;}
+    else{t.rest=t.sek*1000;t.ende=null;}
+    t.nr++;render();
+  }
+};
+// Safeword und Timer dürfen immer alle, Antworten nur Beteiligte, alles andere nur die Person am Zug
+function darfAktion(name,von){
+  if(!S.players.some(p=>p.id===von))return false;
+  if(name==="safeword"||name==="timer")return true;
+  if(name==="antwort")return !!S.aktuell&&antworter(S.aktuell).includes(von);
+  if(name==="satz")return !!S.aktuell&&storyDran(S.aktuell)===von;
+  return aktiv().id===von;
+}
+function ausfuehren(name,daten,von,zug,nr){
+  if(!hatEig(AKTIONEN,name)||zug!==S.game.zug)return;          // unbekannt, verspätet oder doppelt
+  if((nr||0)!==(S.aktuell?S.aktuell.nr:0))return;              // gehört zu einer anderen Karte
+  if(darfAktion(name,von))AKTIONEN[name](daten||{},von);
+}
+function tue(name,daten={},wer){
+  if(S.remote.rolle==="gast"){
+    const s=S.remote.stand;
+    if(!s||!netzSenden({art:"aktion",name,daten,zug:s.zug,nr:s.karte?s.karte.nr:0})){S.hinweis="Keine Verbindung.";render();}
+    return;
+  }
+  const von=S.spielmodus==="remote"?ich().id:wer||aktiv().id;
+  ausfuehren(name,JSON.parse(JSON.stringify(daten)),von,S.game.zug,S.aktuell?S.aktuell.nr:0);
+}
+// Alles, was beide Geräte sehen dürfen – ohne Profile, Vorlieben und verdeckte Antworten.
+// Die Spielansicht aller Modi nutzt ausschließlich diese Daten.
+function oeffentlicherStand(){
+  const a=S.aktuell,sp=aktiv(),vk=a&&variantKey(a.c,a.k);
+  return {zug:S.game.zug,stufe:S.game.stufe,wahl:S.config.wahl,merk:S.game.merk||[],
+    spieler:S.players.map(p=>({id:p.id,name:p.name})),amZug:sp.id,
+    karte:a?{nr:a.nr,id:a.c.id,typ:a.c.typ,stufe:a.c.stufe,gruppe:a.c.beteiligte==="alle",
+      variante:vk?(D.paare[vk]?.label||vk):"",text:fuelle(a.c.text,[sp,...a.pa],vk),
+      art:ART[a.c.art]?a.c.art:"",items:a.c.items||[],saetze:a.c.saetze||6,
+      resp:antworter(a),fertig:Object.keys(a.st.antw),erg:ergebnis(a),
+      wurf:a.st.wurf,story:a.st.story,storyDran:storyDran(a),
+      timer:a.timer?{sek:a.timer.sek,rest:restMs(a.timer),laeuft:!!a.timer.ende,nr:a.timer.nr}:null}:null};
+}
+
+// =====================================================================
+// VERBINDUNG (Testversion): WebRTC über PeerJS
+// PeerJS bringt die Geräte zusammen. Zusätzlich ist jede Nachricht mit AES-GCM verschlüsselt;
+// der Schlüssel steht nur im Einladungslink hinter dem # und wird nicht an Server übertragen.
+// Für einen späteren Server (Cloudflare) werden nur verbinde(), netzSenden() und konnAnbinden() ersetzt.
+// =====================================================================
+const PROTOKOLL=2;
+const PEER_URL="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+const V={peer:null,konn:null,key:null,nr:0,letzte:0,versuche:0,standKey:"",raus:Promise.resolve(),rein:Promise.resolve()};
+
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64u=u=>b64(u).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=s=>unb64(s.replace(/-/g,"+").replace(/_/g,"/"));
+async function verschluesseln(o){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},V.key,new TextEncoder().encode(JSON.stringify(o))));
+  const z=new Uint8Array(12+ct.length);z.set(iv);z.set(ct,12);return b64(z);
+}
+async function entschluesseln(s){
+  const u=unb64(s);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},V.key,u.slice(12))));
+}
+function ladePeer(){
+  if(window.Peer)return Promise.resolve();
+  return new Promise((ok,nein)=>{
+    const s=document.createElement("script");s.src=PEER_URL;s.onload=ok;
+    s.onerror=()=>{s.remove();nein(new Error("Verbindungsmodul konnte nicht geladen werden. Bist du online?"));};
+    document.head.appendChild(s);
+  });
+}
+const einlParse=t=>{const m=String(t).match(/r=([a-z0-9]{16})&k=([\w-]{43})/);return m?{raum:m[1],key:m[2]}:null;};
+const einlLink=()=>location.href.split("#")[0]+`#r=${S.remote.raum}&k=${S.remote.key}`;
+
+function setStatus(s,fehler=""){S.remote.status=s;S.remote.fehler=fehler;render();}
+function peerWeg(){const p=V.peer;V.peer=null;V.konn=null;if(p)try{p.destroy();}catch(e){}}
+
+function remoteSpieler(){
+  const [a,b]=S.remote.rolle==="host"?["h","g"]:["g","h"];
+  const eigen=S.eigenes?{...S.eigenes,id:a,freigaben:{}}:spielerObj(a),fremd=spielerObj(b);
+  S.players=S.remote.rolle==="host"?[eigen,fremd]:[fremd,eigen];
+}
+function remoteTest(){
+  S.remote={...remoteLeer(),ok:true,rolle:"test"};
+  S.players=[spielerObj(),spielerObj()];S.view="namen";render();
+}
+function remoteHost(){
+  const z=crypto.getRandomValues(new Uint8Array(16));
+  S.remote={...remoteLeer(),ok:true,rolle:"host",ich:0,
+    raum:[...z].map(b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join(""),
+    key:b64u(crypto.getRandomValues(new Uint8Array(32)))};
+  V.key=null;V.versuche=0;V.standKey="";remoteSpieler();S.view="lobby";verbinde();
+}
+function remoteGast(e){
+  if(!e)return alert("Das ist kein gültiger Einladungslink.");
+  S.remote={...remoteLeer(),ok:true,rolle:"gast",ich:1,raum:e.raum,key:e.key};
+  V.key=null;V.versuche=0;remoteSpieler();S.view="namen";verbinde();
+}
+function zustimmen(){
+  const e=S.remote.einladung;S.remote.ok=true;
+  if(e)return remoteGast(e);
+  S.view="remstart";render();scrollTo(0,0);
+}
+async function verbinde(){
+  const r=S.remote,nr=++V.nr;
+  setStatus("verbinde");
+  try{
+    if(!window.crypto||!crypto.subtle)throw new Error("Remote braucht eine https-Seite.");
+    await ladePeer();
+    if(!V.key)V.key=await crypto.subtle.importKey("raw",unb64u(r.key),"AES-GCM",false,["encrypt","decrypt"]);
+    if(nr!==V.nr)return;
+    peerWeg();
+    const host=r.rolle==="host",p=V.peer=host?new Peer("tod-"+r.raum):new Peer();
+    p.on("open",()=>{
+      if(p!==V.peer)return;
+      if(!host){if(!V.konn)konnAnbinden(p.connect("tod-"+r.raum,{reliable:true}));}
+      else if(r.status==="verbinde")setStatus("wartet");
+    });
+    p.on("connection",k=>{if(p===V.peer&&host)konnAnbinden(k);else k.close();});
+    p.on("disconnected",()=>setTimeout(()=>{if(p===V.peer&&!p.destroyed&&p.disconnected)p.reconnect();},3000));
+    p.on("error",e=>{
+      if(p!==V.peer||(r.status==="offen"&&V.konn&&V.konn.open))return;
+      if(e.type==="unavailable-id"&&host&&V.versuche++<5)return setTimeout(()=>{if(p===V.peer)verbinde();},5000);
+      setStatus("getrennt",e.type==="peer-unavailable"?"Einladung gerade nicht erreichbar. Hat dein Gegenüber die Seite offen?"
+        :"Verbindung fehlgeschlagen ("+esc(e.type||"unbekannt")+").");
+    });
+    if(!host)setTimeout(()=>{if(nr===V.nr&&r.status==="verbinde")setStatus("getrennt","Keine direkte Verbindung möglich. Versucht es im WLAN.");},25000);
+  }catch(e){if(nr===V.nr)setStatus("getrennt",e.message);}
+}
+function konnAnbinden(k){
+  let geprueft=false; // erst gültig, wenn die erste Nachricht mit unserem Schlüssel lesbar ist
+  const bereit=()=>{if(S.remote.rolle==="gast"){V.konn=k;halloSenden();}};
+  if(k.open)bereit();else k.on("open",bereit);
+  k.on("data",t=>{
+    V.rein=V.rein.then(async()=>{
+      let m;
+      try{m=await entschluesseln(String(t));}catch(e){if(!geprueft)k.close();return;}
+      if(!echt()||m.v!==PROTOKOLL||m.von===S.remote.rolle)return;
+      V.letzte=Date.now();
+      if(!geprueft){
+        geprueft=true;const alt=V.konn;V.konn=k;
+        if(alt&&alt!==k)try{alt.close();}catch(e){}
+        verbunden();
+      }
+      if(V.konn===k)netzEmpfangen(m);
+    }).catch(e=>console.error(e));
+  });
+  k.on("close",()=>{if(V.konn===k)getrennt();});
+  k.on("error",()=>{if(V.konn===k)getrennt();});
+}
+function verbunden(){
+  V.versuche=0;S.remote.status="offen";S.remote.fehler="";
+  if(S.remote.rolle==="host"){halloSenden();if(S.view==="spiel")sendeStand(null,true);}
+  else if(S.remote.ichBereit&&!S.remote.stand)profilSenden();
+  render();
+}
+function getrennt(){
+  const k=V.konn;V.konn=null;if(k)try{k.close();}catch(e){}
+  if(!echt())return;
+  if(S.remote.rolle==="host")return setStatus("wartet","Verbindung unterbrochen.");
+  setStatus("getrennt","Verbindung unterbrochen.");
+  if(V.versuche++<4)setTimeout(()=>{if(echt()&&S.remote.status==="getrennt")verbinde();},2500);
+}
+function neuVerbinden(){
+  if(S.remote.rolle==="host"&&V.peer&&!V.peer.destroyed&&!V.peer.disconnected)return setStatus("wartet");
+  verbinde();
+}
+function verbindungEnde(){
+  if(echt()){
+    netzSenden({art:"ende"});
+    const p=V.peer;V.nr++;V.peer=null;V.konn=null;
+    if(p)setTimeout(()=>{try{p.destroy();}catch(e){}},800);
+    chatLeeren();
+  }
+  S.remote={...remoteLeer(),ok:S.remote.ok};
+}
+function netzSenden(o){
+  const k=V.konn;if(!k||!k.open||!V.key)return false;
+  const m={v:PROTOKOLL,von:S.remote.rolle,...o};
+  V.raus=V.raus.then(()=>verschluesseln(m)).then(t=>{if(k.open)k.send(t);}).catch(e=>console.error(e));
+  return true;
+}
+function halloSenden(){if(echt()){const p=ich();netzSenden({art:"hallo",name:p.name,geschlecht:p.geschlecht,medien:p.medien});}}
+function profilSenden(){
+  const {geschlecht,koerper,pronomen,strapon,interesse_an,max_stufe,tags_ja,kat_aus,freigaben}=ich();
+  netzSenden({art:"profil",profil:{geschlecht,koerper,pronomen,strapon,interesse_an,max_stufe,tags_ja,kat_aus,freigaben}});
+}
+function profilSauber(d){
+  const aus=(v,o,std)=>hatEig(o,v)?v:std,txt=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"):[];
+  const f=d.freigaben&&d.freigaben.h;
+  return {geschlecht:aus(d.geschlecht,GESCHLECHTER,"nonbinaer"),koerper:aus(d.koerper,KOERPER,"offen"),pronomen:aus(d.pronomen,PRONOMEN,"name"),
+    strapon:!!d.strapon,interesse_an:txt(d.interesse_an).filter(x=>hatEig(GESCHLECHTER,x)),
+    max_stufe:SPIELSTUFEN.includes(d.max_stufe)?d.max_stufe:"A",tags_ja:txt(d.tags_ja),kat_aus:txt(d.kat_aus),
+    freigaben:STUFEN.includes(f)?{h:f}:{},init:true};
+}
+function versucheStart(){
+  if(S.remote.rolle!=="host"||!S.remote.ichBereit||!S.remote.gastBereit||S.view!=="warten")return false;
+  startSpiel();return true;
+}
+function sendeStand(h,immer){
+  const s={...oeffentlicherStand(),hinweis:h||null};
+  const key=JSON.stringify(s,(k,v)=>k==="rest"?0:v); // Restzeit allein ist keine Änderung
+  if(!immer&&key===V.standKey)return;
+  if(netzSenden({art:"stand",stand:s}))V.standKey=key;
+}
+function standAnwenden(s){
+  if(!s||!Array.isArray(s.spieler)||s.spieler.length!==2||!SPIELSTUFEN.includes(s.stufe))return;
+  const k=s.karte;
+  if(k&&(!SPIELSTUFEN.includes(k.stufe)||!Array.isArray(k.items)||!Array.isArray(k.resp)||!Array.isArray(k.fertig)||!Array.isArray(k.story)))return;
+  const altNr=S.remote.stand&&S.remote.stand.karte?S.remote.stand.karte.nr:0,t=k&&k.timer;
+  S.remote.stand=s;
+  S.remote.timer=t?{sek:+t.sek||1,rest:+t.rest||0,ende:t.laeuft?Date.now()+(+t.rest||0):null,nr:t.nr}:null;
+  (Array.isArray(s.merk)?s.merk:[]).forEach(merkAufnehmen);
+  if(["dev","editor"].includes(S.view))S.vorDev="spiel";
+  else if(["datenschutz","merkliste"].includes(S.view))S.vorInfo="spiel";
+  else S.view="spiel";
+  if(s.hinweis)S.hinweis=String(s.hinweis);
+  render();
+  if(k&&k.nr!==altNr)scrollTo(0,0);
+}
+function netzEmpfangen(m){
+  const host=S.remote.rolle==="host";
+  if(m.art==="hallo"){
+    const q=anderer(),n=String(m.name||"").trim().slice(0,40);
+    if(n)q.name=n;
+    if(hatEig(GESCHLECHTER,m.geschlecht)&&!S.remote.gastBereit)q.geschlecht=m.geschlecht;
+    q.medien={bild:!!(m.medien&&m.medien.bild),audio:!!(m.medien&&m.medien.audio)};
+    if(CH.offen)chatRender();
+    render();
+  }else if(m.art==="profil"&&host&&m.profil){
+    Object.assign(anderer(),profilSauber(m.profil));S.remote.gastBereit=true;
+    if(!versucheStart())render();
+  }else if(m.art==="aktion"&&host&&S.game&&S.remote.gastBereit)ausfuehren(m.name,m.daten,"g",m.zug,m.nr);
+  else if(m.art==="stand"&&!host)standAnwenden(m.stand);
+  else if(m.art==="chat")chatEmpfang(m);
+  else if(m.art==="ende"){
+    const n=anzeige(anderer());
+    V.nr++;peerWeg();chatLeeren();S.remote={...remoteLeer(),ok:true};
+    S.aktuell=null;S.view="modus";S.hinweis=n+" hat das Spiel beendet.";render();
+  }
+}
+setInterval(()=>{
+  if(!echt()||S.remote.status!=="offen")return;
+  netzSenden({art:"ping"});
+  if(Date.now()-V.letzte>40000)getrennt();
+},5000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)return bildWeg();
+  if(echt()&&S.remote.status==="getrennt"){V.versuche=0;neuVerbinden();}
+});
+window.addEventListener("beforeunload",e=>{if(echt()&&S.remote.status==="offen"){e.preventDefault();e.returnValue="";}});
+window.addEventListener("hashchange",()=>{if(einlParse(location.hash))location.reload();});
+async function linkTeilen(){
+  const url=einlLink();
+  if(navigator.share)try{await navigator.share({title:"Wahrheit oder Pflicht",url});return;}catch(e){if(e.name==="AbortError")return;}
+  linkKopieren();
+}
+function linkKopieren(){
+  const url=einlLink();
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert("Link kopiert."),()=>prompt("Link kopieren:",url));
+  else prompt("Link kopieren:",url);
+}
+function netzLeiste(){
+  if(!echt())return "";
+  const r=S.remote,n=esc(anzeige(anderer()));
+  const t=r.status==="offen"?"Verbunden mit "+n:r.status==="verbinde"?"Verbinde …":r.status==="wartet"?(r.fehler?esc(r.fehler)+" ":"")+"Warte auf "+n+" …":esc(r.fehler||"Getrennt");
+  const b=r.status==="getrennt"?`<button class="sec frei" onclick="V.versuche=0;neuVerbinden()">Neu verbinden</button>`
+    :r.status==="wartet"&&S.view!=="lobby"?`<button class="sec frei" onclick="linkTeilen()">Link</button>`:"";
+  return `<div class="netz"><span class="punkt ${r.status}"></span><span class="t">${t}</span>${b}
+    <button class="sec frei" onclick="chatAuf()">Chat<span id="chatZ">${CH.neu?" ("+CH.neu+")":""}</span></button></div>`;
+}
+
+// =====================================================================
+// CHAT (nur mit echter Verbindung). Nichts davon wird gespeichert.
+// Fotos und Sprachnachrichten kommen nur an, wenn die empfangende Person sie erlaubt hat.
+// =====================================================================
+let CH={offen:false,text:"",liste:[],neu:0,einmal:true,rek:null};
+const MAX_MEDIEN=3000000;
+const BILD_RE=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/,TON_RE=/^data:audio\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/;
+function chatLeeren(){
+  if(CH.rek)try{CH.rek.abbruch=true;CH.rek.stop();}catch(e){}
+  bildWeg();CH={offen:false,text:"",liste:[],neu:0,einmal:true,rek:null};chatRender();
+}
+function chatAuf(){CH.offen=true;CH.neu=0;chatRender();render();}
+function chatZu(){CH.offen=false;chatRender();}
+function chatDazu(m){
+  CH.liste.push({id:neueId(),...m});
+  if(!CH.offen&&m.von==="du")CH.neu++;
+  const z=document.getElementById("chatZ");if(z)z.textContent=CH.neu?" ("+CH.neu+")":"";
+  chatListe();
+}
+function chatEmpfang(m){
+  const med=ich().medien,d=typeof m.daten==="string"&&m.daten.length<MAX_MEDIEN?m.daten:"";
+  if(m.typ==="text"&&m.text)chatDazu({von:"du",typ:"text",text:String(m.text).slice(0,2000)});
+  else if(m.typ==="bild"&&med.bild&&BILD_RE.test(d))chatDazu({von:"du",typ:"bild",daten:d,einmal:!!m.einmal});
+  else if(m.typ==="ton"&&med.audio&&TON_RE.test(d))chatDazu({von:"du",typ:"ton",daten:d});
+}
+function chatText(){
+  const t=CH.text.trim();if(!t)return;
+  if(!netzSenden({art:"chat",typ:"text",text:t.slice(0,2000)}))return alert("Keine Verbindung.");
+  CH.text="";const i=document.getElementById("chatIn");if(i){i.value="";i.focus();}
+  chatDazu({von:"ich",typ:"text",text:t});
+}
+const alsDatenUrl=b=>new Promise((ok,nein)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=nein;f.readAsDataURL(b);});
+// Neu gezeichnet als JPEG: verkleinert das Foto und entfernt Metadaten wie den Standort
+async function chatBild(input){
+  const f=input.files[0];input.value="";if(!f)return;
+  const url=URL.createObjectURL(f);
+  try{
+    const img=new Image();await new Promise((ok,nein)=>{img.onload=ok;img.onerror=nein;img.src=url;});
+    const s=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const daten=c.toDataURL("image/jpeg",.75);
+    if(daten.length>=MAX_MEDIEN)return alert("Das Foto ist zu groß.");
+    if(!netzSenden({art:"chat",typ:"bild",daten,einmal:CH.einmal}))return alert("Keine Verbindung.");
+    chatDazu({von:"ich",typ:"bild",einmal:CH.einmal});
+  }catch(e){alert("Das Foto konnte nicht gelesen werden.");}
+  finally{URL.revokeObjectURL(url);}
+}
+async function chatTon(){
+  if(CH.rek)return CH.rek.stop();
+  if(!window.MediaRecorder||!navigator.mediaDevices)return alert("Dein Browser unterstützt keine Aufnahme.");
+  try{
+    const strom=await navigator.mediaDevices.getUserMedia({audio:true});
+    const typ=["audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+    const r=new MediaRecorder(strom,typ?{mimeType:typ,audioBitsPerSecond:48000}:{}),teile=[];
+    r.ondataavailable=e=>{if(e.data.size)teile.push(e.data);};
+    r.onstop=async()=>{
+      clearTimeout(r.uhr);strom.getTracks().forEach(t=>t.stop());CH.rek=null;chatRender();
+      if(r.abbruch||!teile.length)return;
+      const daten=await alsDatenUrl(new Blob(teile,{type:(r.mimeType||"audio/webm").split(";")[0]}));
+      if(daten.length>=MAX_MEDIEN)return alert("Die Aufnahme ist zu lang.");
+      if(!netzSenden({art:"chat",typ:"ton",daten}))return alert("Keine Verbindung.");
+      chatDazu({von:"ich",typ:"ton"});
+    };
+    CH.rek=r;r.start();r.uhr=setTimeout(()=>{if(r.state!=="inactive")r.stop();},60000);chatRender();
+  }catch(e){alert("Kein Zugriff auf das Mikrofon.");}
+}
+function setMedien(k,on){ich().medien[k]=on;halloSenden();if(CH.offen)chatRender();}
+let BILD_ID=null;
+function bildZeigen(id){
+  const m=CH.liste.find(x=>x.id===id);if(!m||!m.daten)return;
+  const el=document.getElementById("bildschau");BILD_ID=id;
+  el.style.backgroundImage=`url("${m.daten}")`;el.style.display="block";
+  el.firstElementChild.innerHTML=Array(60).fill(`<span>${esc(anzeige(ich()))}</span>`).join("");
+}
+function bildWeg(){
+  if(!BILD_ID)return;
+  const el=document.getElementById("bildschau"),m=CH.liste.find(x=>x.id===BILD_ID);
+  el.style.display="none";el.style.backgroundImage="";BILD_ID=null;
+  if(m&&m.einmal){m.daten=null;chatListe();}
+}
+["pointerup","pointercancel","blur"].forEach(e=>window.addEventListener(e,bildWeg));
+document.addEventListener("contextmenu",e=>{if(BILD_ID||e.target.closest(".halten"))e.preventDefault();});
+function chatNachricht(m){
+  let h;
+  if(m.typ==="text")h=esc(m.text);
+  else if(m.typ==="bild")h=m.von==="ich"?"Foto gesendet"+(m.einmal?" · einmal ansehen":"")
+    :m.daten?`<button class="sec halten" onpointerdown="event.preventDefault();bildZeigen(${js(m.id)})">Foto${m.einmal?" (einmal)":""} – gedrückt halten</button>`:"Foto angesehen";
+  else h=m.von==="ich"?"Sprachnachricht gesendet":`<audio controls src="${m.daten}"></audio>`;
+  return `<div class="msg ${m.von}">${h}</div>`;
+}
+function chatListe(){
+  const el=document.getElementById("chatListe");if(!el)return;
+  el.innerHTML=CH.liste.map(chatNachricht).join("")||`<div class="mut">Noch keine Nachrichten. Der Chat wird nicht gespeichert.</div>`;
+  el.scrollTop=el.scrollHeight;
+}
+function chatRender(){
+  const el=document.getElementById("chat");
+  el.className=CH.offen?"auf":"";
+  if(!CH.offen||!echt()){el.innerHTML="";return;}
+  const q=anderer(),med=ich().medien;
+  const sch=(k,l)=>`<label class="mini"><span class="schalter"><input type="checkbox"${med[k]?" checked":""} onchange="setMedien('${k}',this.checked)"><span></span></span>${l}</label>`;
+  el.innerHTML=`<div class="top"><h2 style="margin:0">${esc(anzeige(q))}</h2><button class="sec frei" onclick="chatZu()">Schließen</button></div>
+    <div class="mut" style="margin:8px 0 4px">Ich möchte empfangen:</div><div class="chips">${sch("bild","Fotos")}${sch("audio","Sprachnachrichten")}</div>
+    <div id="chatListe"></div>
+    ${q.medien.bild||q.medien.audio?`<div class="chips" style="margin-bottom:8px;align-items:center">
+      ${q.medien.bild?`<label class="stk">Foto senden<input type="file" accept="image/*" style="display:none" onchange="chatBild(this)"></label>
+        <label class="chip klein"><input type="checkbox"${CH.einmal?" checked":""} onchange="CH.einmal=this.checked"><span>einmal ansehen</span></label>`:""}
+      ${q.medien.audio?`<span class="stk${CH.rek?" an":""}" onclick="chatTon()">${CH.rek?"Aufnahme senden":"Sprachnachricht"}</span>`:""}</div>`:""}
+    <div class="row" style="margin:0"><input id="chatIn" maxlength="2000" placeholder="Nachricht" value="${esc(CH.text)}" oninput="CH.text=this.value"
+      onkeydown="if(event.key==='Enter')chatText()"><button onclick="chatText()">Senden</button></div>`;
+  chatListe();
+}
+
+// =====================================================================
+// DEV
+// =====================================================================
+function pruefeKarten(arr){
+  if(!Array.isArray(arr))throw new Error("Erwartet wird eine Liste [ ... ].");
+  return arr.map((k,i)=>{
+    if(!k.id||!k.text||!["truth","dare"].includes(k.typ)||!SPIELSTUFEN.includes(k.stufe))
+      throw new Error(`Karte ${i+1}: id, typ (truth/dare), stufe (A–E) und text sind Pflicht.`);
+    return norm1(k);
+  });
+}
+function kartenImport(ersetzen){
+  try{
+    const neu=pruefeKarten(JSON.parse(document.getElementById("kartenIn").value));
+    if(ersetzen){S.ersetzen=true;S.extra=neu;}
+    else{const ids=new Set(neu.map(k=>k.id));S.extra=S.extra.filter(k=>!ids.has(k.id)).concat(neu);}
+    baueKarten();S.hinweis=neu.length+" Karten importiert.";render();
+  }catch(e){alert("Fehler: "+e.message);}
+}
+function kartenReset(){S.extra=[];S.ersetzen=false;baueKarten();S.hinweis="Importierte Karten entfernt.";render();}
+function datei(input,ziel){const f=input.files[0];if(f)f.text().then(t=>document.getElementById(ziel).value=t);}
+function standExport(){
+  if(echt())return alert("Während einer Remote-Verbindung nicht möglich, weil der Stand das Profil deines Gegenübers enthält.");
+  const {spielmodus,spielerJe,players,config,game,profilIdx,extra,ersetzen,frei}=S;
+  document.getElementById("stand").value=JSON.stringify({v:7,spielmodus,spielerJe:{...spielerJe,[spielmodus]:players},
+    players,config,game,profilIdx,extra,ersetzen,frei,view:S.vorDev});
+}
+function standImport(){
+  try{
+    const d=JSON.parse(document.getElementById("stand").value);
+    if(![3,4,5,6,7].includes(d.v))throw new Error("Spielstand stammt aus einer unbekannten Version.");
+    verbindungEnde();
+    const ok=S.remote.ok;delete d.remote;
+    Object.assign(S,d);S.frei=d.frei||[];
+    S.spielmodus=istModusTag(d.spielmodus)?d.spielmodus:"normal"; // ältere Stände = Klassisch
+    S.spielerJe=d.spielerJe||{};
+    S.remote={...remoteLeer(),ok,rolle:S.spielmodus==="remote"?"test":null};
+    S.config.erweitert=S.config.erweitert||"an";S.game.merk=S.game.merk||[];
+    S.players.forEach(p=>{
+      p.kat_aus=p.kat_aus||[];p.beruehrt=p.beruehrt||[...p.tags_ja];
+      p.pronomen=p.pronomen||PRON_VOR[p.geschlecht]||"name";p.strapon=!!p.strapon;p.medien=p.medien||{bild:false,audio:false};
+    });
+    baueKarten();
+    S.aktuell=null;S.verdeckt=S.spielmodus!=="solo";S.katAuf=null;S.geschAuf=false;S.hinweis="Spielstand geladen.";render();
+  }catch(e){alert("Fehler: "+e.message);}
+}
+// Passt die Personenzahl zum Spielmodus?
+function modusProblem(c){
+  const m=kartenModi(c);
+  if(m.includes("solo")&&c.beteiligte!==1)return "Solo-Karten dürfen nur 1 Person beteiligen.";
+  if(m.includes("remote")&&(c.beteiligte==="alle"||c.beteiligte>2))return "Remote-Karten dürfen höchstens 2 Personen beteiligen.";
+  return "";
+}
+function artProblem(c){
+  if(!c.art)return "";
+  const A=ART[c.art],it=c.items||[];
+  if(!A)return "Unbekannter Aufgabentyp „"+c.art+"“ – die Karte erscheint als normale Karte.";
+  if(it.length<A.min)return `${A.label}: mindestens ${A.min} Einträge nötig.`;
+  if(c.art==="schnell"&&it.some(x=>altOpts(x).length!==2))return "Entweder/Oder: Jede Zeile braucht genau zwei Optionen, getrennt mit |.";
+  if(["match","schaetz","story"].includes(c.art)&&c.beteiligte===1)return A.label+": Die Karte braucht mindestens 2 Beteiligte ({partner} im Text).";
+  return "";
+}
+function kartenCheck(){
+  const unbekannt=[],ohneRollen=[],soloRolle=[],katFehler=[],altPron=[],modusF=[],artF=[];
+  S.cards.forEach(c=>{
+    flatTags(kartenTagsAlle(c)).filter(t=>!bekannt(t)).forEach(t=>unbekannt.push(`${c.id} (${t})`));
+    const ft=flatTags(c.tags);
+    const rollenTag=ft.some(t=>{const n=norm(t);return D.paare[n]||/_(a|p)$/.test(n);});
+    if(c.beteiligte!==1&&rollenTag&&!c.rollen)ohneRollen.push(c.id);
+    if(c.beteiligte===1&&ft.some(t=>/_(a|p)$/.test(norm(t))))soloRolle.push(c.id);
+    if(/\b(er\/sie|ihn\/sie|ihm\/ihr|sein\w*\/ihr\w*)\b/i.test(c.text))altPron.push(c.id);
+    if(modusProblem(c))modusF.push(c.id);
+    if(artProblem(c))artF.push(c.id);
+  });
+  for(const k in D.kat)D.kat[k].tags.filter(e=>!bekannt(e)).forEach(e=>katFehler.push(`${k} (${e})`));
+  const ids=EXT_KARTEN.map(c=>c.id),doppelt=uniq(ids.filter((id,i)=>ids.indexOf(id)!==i));
+  return {unbekannt,ohneRollen,soloRolle,katFehler,altPron,modusF,artF,doppelt};
+}
+
+// =====================================================================
+// KARTEN-EDITOR – LOGIK
+// =====================================================================
+const BEISPIEL=[["Kim","sie","vulva","frau",false],["Jonas","er","penis","mann",false],["Sam","dey","offen","nonbinaer",false],
+  ["Alex","sie","vulva","frau",true],["Tom","er","penis","mann",false],["Robin","name","offen","nonbinaer",false],
+  ["Lea","sie","vulva","frau",false],["Ben","er","penis","mann",false]]
+  .map(([name,pronomen,koerper,geschlecht,strapon])=>({name,pronomen,koerper,geschlecht,strapon}));
+const EINFUEGEN=["{spieler}","{partner}","{partner2}","{partner:er}","{Partner:er}","{partner:ihn}","{partner:ihm}","{partner:sein+e}","{partner|vulva:|penis:|sonst:}"];
+
+const edListe=()=>edKarten().filter(c=>imModus(c,S.ed.spielmodus)&&c.typ===S.ed.typ&&c.stufe===S.ed.stufe).sort((a,b)=>natSort(a.id,b.id));
+const aktKarte=()=>ED.karten[S.ed.id]||canon(orig(S.ed.id));
+const geaendert=id=>hatEig(ED.karten,id)||hatEig(ED.rollen,id)||istWeg(id);
+const alleGeaendert=()=>uniq([...Object.keys(ED.karten),...Object.keys(ED.rollen),...Object.keys(ED.weg)]).sort(natSort);
+function edPersonen(c){
+  const n=c.beteiligte==="alle"?8:c.beteiligte;
+  return Array.from({length:n},(_,i)=>BEISPIEL[(i+S.ed.rot)%BEISPIEL.length]);
+}
+function edWechsel(id){S.ed.id=id;S.ed.var=0;S.ed.oderNeu=[];}
+function edNeu(){S.ed.export="";edSpeichern();baueBasis();baueKarten();}
+function setKarte(patch){
+  const id=S.ed.id,c={...aktKarte(),...patch},o=canon(orig(id));
+  for(const f in c)if(c[f]===undefined)delete c[f];
+  if(o&&stab(c)===stab(o))delete ED.karten[id];else ED.karten[id]=c;
+  edNeu();
+}
+function setRollen(r){
+  const id=S.ed.id;r=rollenSauber(r);
+  if(stab(r)===stab(rollenSauber(origRollen(id))))delete ED.rollen[id];else ED.rollen[id]=r;
+  edNeu();
+}
+function edSet(k,v){setKarte({[k]:v});if(k==="typ"||k==="stufe")S.ed[k]=v;render();}
+// Zusatzfelder (art, items, timer, saetze, stunden); leer = Feld entfernen
+function edArt(v){setKarte(v?{art:v}:{art:undefined,items:undefined,saetze:undefined,stunden:undefined});render();}
+function edItems(v){const l=v.split("\n").map(x=>x.trim()).filter(Boolean);setKarte({items:l.length?l:undefined});render();}
+function edZahl(k,v){v=String(v).trim();setKarte({[k]:v===""?undefined:Math.max(0,+v||0)});render();}
+// Spielmodi einer Karte (mehrere möglich); nur Klassisch = kein Modus-Tag nötig
+function edSpielmodus(m,on){
+  const c=aktKarte(),alt=kartenModi(c);
+  const neu=Object.keys(MODI).filter(x=>x===m?on:alt.includes(x));
+  if(!neu.length)alert("Mindestens ein Spielmodus muss gewählt sein.");
+  else{
+    const rest=c.tags.filter(t=>!istModusTag(t));
+    setKarte({tags:neu.length===1&&neu[0]==="normal"?rest:[...neu,...rest]});
+    if(!neu.includes(S.ed.spielmodus))S.ed.spielmodus=neu[0];
+  }
+  render();
+}
+function edBeteiligte(v){
+  const c=aktKarte();
+  setKarte({beteiligte:v==="auto"?zaehle(c.text):v==="alle"?"alle":+v});render();
+}
+// Beim Tippen nur Teilbereiche neu zeichnen, damit das Textfeld den Fokus behält
+function edText(v){
+  const c=aktKarte(),auto=c.beteiligte===zaehle(c.text);
+  setKarte(auto?{text:v,beteiligte:zaehle(v)}:{text:v});
+  [["edVor",secVorschau],["edEigen",secEigen],["edRollen",secRollen],["edProb",secProbleme],["edExp",secExport]]
+    .forEach(([id,f])=>{const el=document.getElementById(id);if(el)el.innerHTML=f();});
+}
+function edEinfuegen(s){
+  const ta=document.getElementById("edText");if(!ta)return;
+  const a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;
+  ta.value=ta.value.slice(0,a)+s+ta.value.slice(b);
+  ta.focus();ta.selectionStart=ta.selectionEnd=a+s.length;
+  edText(ta.value);
+}
+function eigenerTag(){
+  return (prompt("Tag-Name (Kleinbuchstaben, z. B. public – Entweder-oder mit |, z. B. vaginal|anal):")||"")
+    .trim().toLowerCase().replace(/[^a-z0-9_äöüß|]/g,"");
+}
+function edTagAdd(v){
+  if(v==="__eigen")v=eigenerTag();
+  const c=aktKarte();
+  if(v&&!c.tags.includes(v))setKarte({tags:[...c.tags,v]});
+  render();
+}
+function edTagWeg(t){setKarte({tags:aktKarte().tags.filter(x=>x!==t)});render();}
+function edId(neu){
+  const alt=S.ed.id;neu=String(neu||"").trim().replace(/\s+/g,"");
+  if(!neu||neu===alt||orig(alt))return render();
+  if(edKarten().some(c=>c.id===neu)){alert("Die ID „"+neu+"“ gibt es schon.");return render();}
+  ED.karten[neu]={...ED.karten[alt],id:neu};delete ED.karten[alt];
+  if(hatEig(ED.rollen,alt)){ED.rollen[neu]=ED.rollen[alt];delete ED.rollen[alt];}
+  if(ED.weg[alt]){ED.weg[neu]=true;delete ED.weg[alt];}
+  S.ed.id=neu;edNeu();render();
+}
+function edNeueKarte(){
+  const m=S.ed.spielmodus,pre=MODI[m].pre+(S.ed.typ==="truth"?"T":"D")+S.ed.stufe,re=new RegExp("^"+pre+"(\\d+)$");
+  const max=Math.max(0,...edKarten().map(c=>(String(c.id).match(re)||[])[1]).filter(Boolean).map(Number));
+  const id=pre+(max+1);
+  ED.karten[id]={id,typ:S.ed.typ,stufe:S.ed.stufe,text:"",romantisch:false,tags:m==="normal"?[]:[m],modus:"mit_spieler",beteiligte:1};
+  edNeu();edWechsel(id);render();
+  setTimeout(()=>document.getElementById("edText")?.focus(),0);
+}
+function edReset(){
+  delete ED.karten[S.ed.id];delete ED.rollen[S.ed.id];edNeu();
+  const c=aktKarte();if(c&&!imModus(c,S.ed.spielmodus))S.ed.spielmodus=kartenModi(c)[0];
+  render();
+}
+function edLoeschen(){ED.weg[S.ed.id]=true;edNeu();render();}
+function edWiederherstellen(){delete ED.weg[S.ed.id];edNeu();render();}
+function edVerwerfen(){
+  if(!confirm("Neue Karte verwerfen?"))return;
+  const id=S.ed.id;delete ED.karten[id];delete ED.rollen[id];delete ED.weg[id];
+  S.ed.id=null;edNeu();render();
+}
+function edAllesVerwerfen(){
+  if(!confirm("Wirklich alle lokalen Änderungen verwerfen (Karten, Presets und Vorauswahl)?"))return;
+  ED={karten:{},rollen:{},weg:{},presets:null,vor:null};edNeu();render();
+}
+const rKopie=()=>JSON.parse(JSON.stringify(rollenVon(S.ed.id)||{}));
+function rolleAend(s,f){const r=rKopie();r[s]=r[s]||{};f(r[s]);setRollen(r);render();}
+const rolleKoerper=(s,k)=>rolleAend(s,o=>{if(k)o.koerper=k;else delete o.koerper;});
+const rolleTag=(s,t,on)=>rolleAend(s,o=>{o.tags=(o.tags||[]).filter(x=>norm(x)!==t);if(on)o.tags.push(t);});
+const rolleTagWeg=(s,t)=>rolleAend(s,o=>{o.tags=(o.tags||[]).filter(x=>x!==t);});
+function rolleTagAdd(s,v){if(v==="__eigen")v=eigenerTag();if(v)rolleTag(s,v,true);else render();}
+function rolleLeeren(s){const r=rKopie();delete r[s];setRollen(r);render();}
+
+// Entweder-oder-Gruppe der Karte (Hauptpraktiken)
+function oderGruppe(c){
+  const t=c.tags.find(x=>ALT(x)&&altOpts(x).every(o=>D.paare[norm(o)]));
+  return t?altOpts(t).map(norm):null;
+}
+const gruppenStr=(P,s)=>P.map(x=>x+s).join("|");
+function setOder(P){
+  const c=aktKarte(),alt=oderGruppe(c),r=rKopie(),SUF=["","_a","_p"];
+  const alteT=alt?SUF.map(s=>gruppenStr(alt,s)):[];
+  const neuT=s=>P.length>1?gruppenStr(P,s):P.length===1?P[0]+s:null;
+  const ers=t=>{const i=alteT.indexOf(t);return i<0?t:neuT(SUF[i]);};
+  const tags=c.tags.map(ers).filter(Boolean);
+  if(!alt&&P.length>1)tags.push(neuT(""));
+  for(const o of Object.values(r))if(o.tags)o.tags=o.tags.map(ers).filter(Boolean);
+  setKarte({tags:uniq(tags)});setRollen(r);render();
+}
+function oderTog(e,on){
+  const c=aktKarte(),P=oderGruppe(c),cur=P||S.ed.oderNeu,ord=Object.keys(D.paare);
+  let neu=cur.filter(x=>x!==e);if(on)neu.push(e);
+  neu=uniq(neu).sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));
+  if(!P&&neu.length<2){S.ed.oderNeu=neu;return render();}
+  S.ed.oderNeu=[];setOder(neu);
+}
+
+function edNav(d){
+  const l=edListe();if(!l.length)return;
+  const i=l.findIndex(c=>c.id===S.ed.id);
+  edWechsel(l[(i+d+l.length)%l.length].id);render();
+}
+function edGehe(id){
+  if(!id)return;
+  const c=edKarten().find(k=>String(k.id).toLowerCase()===String(id).toLowerCase());
+  if(!c)return alert("Keine Karte mit der ID „"+id+"“.");
+  if(!imModus(c,S.ed.spielmodus))S.ed.spielmodus=kartenModi(c)[0];
+  Object.assign(S.ed,{tab:"karten",typ:c.typ,stufe:c.stufe});edWechsel(c.id);
+  S.view="editor";render();scrollTo(0,0);
+}
+
+// Rollen-Slots
+function slotIndex(s){if(s==="spieler")return 0;const m=s.match(/^partner(\d*)$/);return m?(m[1]?+m[1]:1):-1;}
+function slotGueltig(s,c){if(s==="alle")return true;const i=slotIndex(s);return i>=0&&(c.beteiligte==="alle"||i<c.beteiligte);}
+function slots(c,r){
+  const s=c.beteiligte==="alle"?["spieler"]:Array.from({length:c.beteiligte},(_,i)=>rollenName(i));
+  return uniq([...s,...Object.keys(r||{}).filter(k=>k!=="alle"),"alle"]);
+}
+function slotName(s){
+  if(s==="spieler")return "Spieler (am Zug)";
+  if(s==="alle")return "Alle (Standard für Rollen ohne eigenen Eintrag)";
+  const i=slotIndex(s);return i===1?"Partner":i>1?"Partner "+i:s;
+}
+
+// Check für eine Karte
+const PH_OK=[/^(spieler|partner\d*)$/,/^([Ss]pieler|[Pp]artner\d*):(er|ihn|ihm|sein)(\+[a-zäöü]+)?$/,/^(spieler|partner\d*)\|/,/^oder\|/];
+function probleme(c,r){
+  const p=[],cr={...c,rollen:r},alle=kartenTagsAlle(cr);
+  if(!String(c.text||"").trim())p.push("Kartentext fehlt – die Karte erscheint nicht im Spiel.");
+  if(modusProblem(c))p.push(modusProblem(c));
+  if(artProblem(c))p.push(artProblem(c));
+  const unb=uniq(flatTags(alle).filter(t=>!bekannt(t)));
+  if(unb.length)p.push("Unbekannte Tags (werden im Spiel ignoriert): "+unb.join(", "));
+  const ft=flatTags(c.tags);
+  const rollenTag=ft.some(t=>{const n=norm(t);return D.paare[n]||/_(a|p)$/.test(n);});
+  if(c.beteiligte!==1&&rollenTag&&!r)p.push("Rollen-Aktivität ohne Rollen-Angabe – wer gibt, wer empfängt?");
+  if(c.beteiligte===1&&ft.some(t=>/_(a|p)$/.test(norm(t))))p.push("1-Personen-Karte mit _a/_p-Tag – hier reicht der Basis-Tag.");
+  if(/\b(er\/sie|ihn\/sie|ihm\/ihr|sein\w*\/ihr\w*)\b/i.test(c.text))p.push("Alte Pronomen (er/sie …) – besser {partner:er} usw.");
+  const z=zaehle(c.text);
+  if(c.beteiligte!=="alle"&&z>c.beteiligte)p.push(`Text nennt ${z} Personen, die Karte hat aber nur ${c.beteiligte} Beteiligte.`);
+  if((c.text.match(/\{/g)||[]).length!==(c.text.match(/\}/g)||[]).length)p.push("Geschweifte Klammern { } passen nicht zusammen.");
+  [...c.text.matchAll(/\{([^{}]*)\}/g)].map(m=>m[1]).filter(x=>!PH_OK.some(re=>re.test(x)))
+    .forEach(x=>p.push(`Unbekannter Platzhalter {${x}}`));
+  const altL=uniq(alle.filter(ALT).map(t=>altOpts(t).length));
+  if(altL.length>1)p.push("Entweder-oder-Tags haben unterschiedlich viele Optionen – Varianten passen dann nicht zusammen.");
+  if(/\{oder\|/.test(c.text)&&!altL.length)p.push("Text nutzt {oder|…}, aber die Karte hat keinen Entweder-oder-Tag.");
+  Object.keys(r||{}).filter(s=>!slotGueltig(s,c)).forEach(s=>p.push(`Rolle „${s}“ kommt bei dieser Karte nicht vor.`));
+  for(const [s,o] of Object.entries(r||{})){
+    if(!o.koerper)continue;
+    for(const t of flatTags(o.tags||[])){
+      const m=norm(t).match(/^(.+)_(a|p)$/),req=m&&D.paare[m[1]]&&D.paare[m[1]][m[2]];
+      if(req&&req!==o.koerper)p.push(`Rolle „${s}“: Körper ${KOERPER[o.koerper]} passt nicht zu ${t}.`);
+    }
+  }
+  return p;
+}
+
+// ---------------------------------------------------------------------
+// Auswahl-Editor (gemeinsam für Presets und Vorauswahl)
+// ctx = "preset" | "vor". Gespeichert wird kompakt: gibt+empfängt → Paar-Key.
+// ---------------------------------------------------------------------
+function kompakt(liste){
+  const s=new Set(liste),out=[];
+  for(const t of liste){
+    const m=t.match(/^(.+)_(a|p)$/);
+    if(m&&D.paare[m[1]]&&s.has(m[1]+"_a")&&s.has(m[1]+"_p")){if(!out.includes(m[1]))out.push(m[1]);}
+    else out.push(t);
+  }
+  return uniq(out);
+}
+function auswahlListe(ctx){
+  if(ctx==="preset"){const pr=presetsAkt()[S.ed.preset];return pr?presetTags({koerper:"offen"},pr):[];}
+  return uniq((vorAkt()[S.ed.vorKey]||[]).flatMap(t=>einzel(norm(t))));
+}
+function auswahlSchreiben(ctx,liste){
+  if(ctx==="preset"){
+    const o=prKopie(),x=o[S.ed.preset];if(!x)return;
+    delete x.kats;delete x.alle;x.tags=kompakt(liste);if(!x.tags.length)delete x.tags;
+    setPresets(o);
+  }else{
+    const o=vorKopie();if(!S.ed.vorKey)return;o[S.ed.vorKey]=kompakt(liste);setVor(o);
+  }
+}
+function auswahlTag(ctx,t,on){const l=auswahlListe(ctx).filter(x=>x!==t);if(on)l.push(t);auswahlSchreiben(ctx,l);}
+function auswahlKat(ctx,k,on){
+  const ks=new Set(katTags(k)),l=auswahlListe(ctx).filter(x=>!ks.has(x));
+  if(on)l.push(...katTags(k));auswahlSchreiben(ctx,l);
+}
+function auswahlEditor(ctx){
+  const liste=auswahlListe(ctx),set=new Set(liste);
+  const sw=(t,l)=>`<label class="mini">${l}<span class="schalter"><input type="checkbox"${set.has(t)?" checked":""}
+    onchange="auswahlTag(${js(ctx)},${js(t)},this.checked)"><span></span></span></label>`;
+  const chip=(t,l)=>`<label class="chip klein"><input type="checkbox"${set.has(t)?" checked":""}
+    onchange="auswahlTag(${js(ctx)},${js(t)},this.checked)"><span>${esc(l)}</span></label>`;
+  const rz=x=>{
+    if(D.paare[x])return `<div class="paar"><span>${esc(D.paare[x].label||x)}${rollenHinweis(x)}</span>
+      <div class="row" style="margin:0;gap:14px">${sw(x+"_a","gibt")}${sw(x+"_p","empfängt")}</div></div>`;
+    const b=x.slice(0,-2),s=x.endsWith("_a")?"a":"p";
+    return `<div class="paar"><span>${esc(D.paare[b].label||b)}${rollenHinweis(b,s)}</span>
+      <div class="row" style="margin:0">${sw(x,s==="a"?"gibt":"empfängt")}</div></div>`;
+  };
+  const rest=liste.filter(t=>!ALLE_EINTRAEGE.includes(t));
+  return Object.keys(D.kat).map(k=>{
+    const alle=katTags(k),n=alle.filter(t=>set.has(t)).length,auf=S.ed.katAuf===k,e=D.kat[k].tags;
+    const einfach=e.filter(x=>!istRolleE(x)),rollen=e.filter(istRolleE);
+    return `<div class="kat${auf?" offen":""}">
+      <div class="katkopf" onclick="S.ed.katAuf=S.ed.katAuf===${js(k)}?null:${js(k)};render()">
+        <span class="n">${esc(D.kat[k].label||k)}${D.kat[k].premium?" 🔒":""}<span class="z">${n}/${alle.length}</span></span>
+        <label class="schalter" onclick="event.stopPropagation()"><input type="checkbox"${n&&n===alle.length?" checked":""}
+          onchange="auswahlKat(${js(ctx)},${js(k)},this.checked)"><span></span></label>
+        <span class="auf">▾</span></div>
+      ${auf?`<div class="katinhalt">
+        ${einfach.length?`<div class="chips">${einfach.map(x=>chip(x,D.tags[x]||x)).join("")}</div>`:""}
+        ${rollen.length?`<div class="lbl">Rollen</div>${rollen.map(rz).join("")}`:""}
+      </div>`:""}
+    </div>`;
+  }).join("")+(rest.length?`<div class="lbl">Sonstige Einträge</div><div class="chips">${rest.map(t=>tagX(t,`auswahlTag(${js(ctx)},${js(t)},false)`)).join("")}</div>`:"");
+}
+function schluesselBauer(btn,handler){
+  return `<div class="row" style="margin-top:10px">
+    <select style="flex:1;min-width:0" onchange="S.ed.kb.wer=this.value">${opt(WER,S.ed.kb.wer)}</select>
+    <select style="flex:1;min-width:0" onchange="S.ed.kb.int=this.value">${opt(INTERESSE,S.ed.kb.int)}</select></div>
+    <button class="sec full" onclick="${handler}">${btn}</button>`;
+}
+function schluessel(){
+  const {wer,int}=S.ed.kb;
+  if(wer==="alle"||(wer==="*"&&!int))return "alle";
+  if(istModusTag(wer))return wer; // Modus-Schlüssel kennen kein Interesse
+  return int?wer+">"+int:wer;
+}
+
+// Preset-Editor
+const prKopie=()=>JSON.parse(JSON.stringify(presetsAkt()));
+function setPresets(o){ED.presets=JSON.stringify(o)===JSON.stringify(D.presets)?null:o;edNeu();render();}
+function presetSet(f,v){
+  const o=prKopie(),x=o[S.ed.preset];if(!x)return;
+  if(f==="label")x.label=String(v).trim()||S.ed.preset;else if(v)x[f]=v;else delete x[f];
+  setPresets(o);
+}
+function presetFuerAdd(){
+  const o=prKopie(),x=o[S.ed.preset];if(!x)return;
+  x.fuer=uniq([...(x.fuer||[]),schluessel()]);setPresets(o);
+}
+function presetFuerWeg(f){
+  const o=prKopie(),x=o[S.ed.preset];x.fuer=(x.fuer||[]).filter(y=>y!==f);if(!x.fuer.length)delete x.fuer;setPresets(o);
+}
+function presetNeu(){
+  const l=(prompt("Name des neuen Presets:")||"").trim();if(!l)return;
+  const o=prKopie();
+  let k=l.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")||"preset";
+  if(o[k]){let n=2;while(o[k+n])n++;k+=n;}
+  o[k]={label:l};S.ed.preset=k;setPresets(o);
+}
+function presetMove(d){
+  const e=Object.entries(prKopie()),i=e.findIndex(([k])=>k===S.ed.preset),j=i+d;
+  if(i<0||j<0||j>=e.length)return;
+  [e[i],e[j]]=[e[j],e[i]];setPresets(Object.fromEntries(e));
+}
+function presetLoeschen(){
+  if(!confirm("Preset löschen?"))return;
+  const o=prKopie();delete o[S.ed.preset];S.ed.preset=null;setPresets(o);
+}
+function presetReset(){if(!confirm("Presets auf den Stand der karten.js zurücksetzen?"))return;ED.presets=null;edNeu();render();}
+
+// Vorauswahl-Editor
+const vorKopie=()=>JSON.parse(JSON.stringify(vorAkt()));
+function setVor(o){ED.vor=JSON.stringify(o)===JSON.stringify(D.vor)?null:o;edNeu();render();}
+function vorNeu(){
+  const k=schluessel(),o=vorKopie();
+  if(!o[k])o[k]=[];S.ed.vorKey=k;setVor(o);
+}
+function vorLoeschen(){
+  if(!confirm("Vorauswahl für „"+keyLabel(S.ed.vorKey)+"“ löschen?"))return;
+  const o=vorKopie();delete o[S.ed.vorKey];S.ed.vorKey=null;setVor(o);
+}
+function vorReset(){if(!confirm("Vorauswahl auf den Stand der karten.js zurücksetzen?"))return;ED.vor=null;edNeu();render();}
+
+// karten.js erzeugen
+function objZeilen(o){
+  const e=Object.entries(o||{});
+  return e.length?"{\n"+e.map(([k,v])=>"  "+JSON.stringify(k)+":"+JSON.stringify(v)).join(",\n")+"\n}":"{}";
+}
+function kZeile(c){
+  const a=[c.id,c.typ,c.stufe,c.text,c.romantisch,c.tags,c.modus,c.beteiligte];
+  const d=[null,null,null,null,false,[],"mit_spieler",zaehle(c.text)];
+  let n=a.length;while(n>4&&stab(a[n-1])===stab(d[n-1]))n--;
+  const args=a.slice(0,n).map(x=>JSON.stringify(x)).join(",");
+  const extra={};for(const f in c)if(!STD_FELDER.includes(f)&&c[f]!==undefined)extra[f]=c[f];
+  return Object.keys(extra).length?`KX(${JSON.stringify(extra)},${args})`:`K(${args})`;
+}
+function kartenJs(){
+  const TYP=["truth","dare"];
+  const liste=edKarten().filter(c=>!istWeg(c.id)&&String(c.text||"").trim())
+    .sort((a,b)=>(TYP.indexOf(a.typ)-TYP.indexOf(b.typ))||(SPIELSTUFEN.indexOf(a.stufe)-SPIELSTUFEN.indexOf(b.stufe))||natSort(a.id,b.id));
+  const R={};
+  for(const c of EXT_KARTEN)if(c.rollen)R[c.id]=c.rollen;
+  Object.assign(R,X.rollen||{});
+  for(const id in ED.rollen){if(ED.rollen[id])R[id]=ED.rollen[id];else delete R[id];}
+  for(const id in ED.weg)delete R[id];
+  const RS={};Object.keys(R).sort(natSort).forEach(id=>RS[id]=R[id]);
+  // Jede Karte landet in der Liste ihres ersten Modus. Der Modus-Tag dieser Liste
+  // wird beim Laden automatisch ergänzt und deshalb nicht mitgeschrieben.
+  const heimat=c=>Object.keys(MODI).find(m=>imModus(c,m));
+  const kartenZeilen=m=>{
+    const zeilen=[];let grp="";
+    for(const c of liste.filter(c=>heimat(c)===m)){
+      const g=`${c.typ==="truth"?"Wahrheit":"Pflicht"} ${c.stufe}`;
+      if(g!==grp){zeilen.push(`  // ---- ${g} ----`);grp=g;}
+      const tags=m!=="normal"||kartenModi(c).length===1?c.tags.filter(t=>t!==m):c.tags;
+      zeilen.push("  "+kZeile({...c,tags})+",");
+    }
+    return zeilen;
+  };
+  const t=[`// karten.js – erzeugt vom Karten-Editor am ${new Date().toLocaleString("de-DE")}`,
+    "// K(...), KX(...) und zaehle(...) stehen im Pre-Script der HTML und werden hier nicht definiert.",
+    "// Kommentare der vorherigen Datei werden beim Export nicht übernommen.",
+    "// Nach dem Hochladen in der HTML ?v= hochzählen.",""];
+  for(const [name,key] of [["TAGS","tags"],["PAARE","paare"],["ALIAS","alias"],["KATEGORIEN","kategorien"]])
+    if(X[key])t.push(`const ${name}=${objZeilen(X[key])};`,"");
+  const vor=ED.vor||(X.vorauswahl?D.vor:null);
+  if(vor){
+    const o={};Object.keys(vor).sort(keySort).forEach(k=>o[k]=vor[k]);
+    for(const k in VOR_STD)if(!(k in o))o[k]=[]; // [] = Standard der HTML leeren
+    t.push("// Vorauswahl: gleicher Schlüssel ersetzt den Standard der HTML",`const VORAUSWAHL=${objZeilen(o)};`,"");
+  }
+  const pr=ED.presets||(X.presets?D.presets:null);
+  if(pr)t.push("// Presets: label, fuer (Profil-Schlüssel, leer = alle), tags",`const PRESETS=${objZeilen(pr)};`,"");
+  for(const m in MODI){
+    t.push(`// ======== ${MODI[m].label} ========`);
+    if(m!=="normal")t.push(`// Der Tag "${m}" wird beim Laden automatisch ergänzt.`);
+    t.push(`const ${MODI[m].liste}=[`,...kartenZeilen(m),"];","");
+  }
+  t.push(`const ROLLEN=${objZeilen(RS)};`,"",
+    "// ---- Helfer für Nachträge per ID (bisherige Nachträge sind oben bereits eingearbeitet) ----",
+    "function rollenPlus(ids,r){for(const id of [].concat(ids)){const z=ROLLEN[id]=ROLLEN[id]||{};for(const [s,tg] of Object.entries(r)){const o=z[s]=z[s]||{};o.tags=[...new Set([...(o.tags||[]),...tg])];}}}",
+    "function kartePlus(ids,o){for(const id of [].concat(ids)){const k=[...KARTEN,...KARTEN_SOLO,...KARTEN_REMOTE].find(c=>c&&c.id===id);if(!k)continue;if(o.tags)k.tags=[...new Set([...(k.tags||[]),...o.tags])];if(o.beteiligte!==undefined)k.beteiligte=o.beteiligte;}}",
+    "");
+  return t.join("\n");
+}
+function edExport(){S.ed.export=kartenJs();render();}
+function edDownload(){
+  const b=new Blob([kartenJs()],{type:"text/javascript"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="karten.js";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function edKopieren(){
+  const alt=()=>{const a=document.getElementById("edOut");if(!a)return;a.focus();a.select();try{document.execCommand("copy");alert("Kopiert.");}catch(e){}};
+  if(navigator.clipboard)navigator.clipboard.writeText(S.ed.export).then(()=>alert("Kopiert."),alt);else alt();
+}
+
+// =====================================================================
+// EDITOR – ANSICHT
+// =====================================================================
+const tagX=(t,h)=>`<span class="tagx${flatTags([t]).every(bekannt)?"":" unbek"}" onclick="${h}">${esc(t)} ✕</span>`;
+function tagSelect(vorh,handler,mitPaaren){
+  const v=new Set(vorh.map(norm)),o=(k,l)=>v.has(k)?"":`<option value="${esc(k)}">${esc(l)}</option>`;
+  let h=`<optgroup label="Tags">${Object.entries(D.tags).filter(([k])=>!D.paare[k]).map(([k,l])=>o(k,l)).join("")}</optgroup>`;
+  if(mitPaaren)h+=`<optgroup label="Rollenpaar – egal welche Rolle">${Object.entries(D.paare).map(([k,d])=>o(k,d.label||k)).join("")}</optgroup>
+    <optgroup label="Einzelrolle">${Object.entries(D.paare).map(([k,d])=>{
+      const a=hinweis(k,"a"),p=hinweis(k,"p");
+      return o(k+"_a",(d.label||k)+" – gibt"+(a?" ("+a+")":""))+o(k+"_p",(d.label||k)+" – empfängt"+(p?" ("+p+")":""));
+    }).join("")}</optgroup>`;
+  return `<select class="tagsel" onchange="${handler}"><option value="">+ Tag</option>${h}<option value="__eigen">Eigener Tag …</option></select>`;
+}
+function secVorschau(){
+  const c=aktKarte(),ps=edPersonen(c),cr={...c,rollen:rollenVon(c.id)},vs=varianten(cr);
+  const k=vs[S.ed.var%vs.length],vk=variantKey(cr,k),modi=kartenModi(c),sek=timerSek(c);
+  const mark=[istWeg(c.id)?"gelöscht":"",!orig(c.id)?"neu":"",geaendert(c.id)&&orig(c.id)&&!istWeg(c.id)?"geändert":"",
+    ...(modi.length===1&&modi[0]==="normal"?[]:modi.map(m=>MODI[m].label)),ART[c.art]?.label||"",sek?`Timer ${zeitText(sek*1000)}`:""].filter(Boolean);
+  const leg=ps.slice(0,c.beteiligte==="alle"?3:ps.length)
+    .map((p,i)=>`${rollenName(i)} = ${esc(p.name)} (${PRON[p.pronomen]?p.pronomen:"Name"}, ${koerperText(p)})`).join(" · ");
+  const txt=String(c.text||"").trim()?fuelle(c.text,ps,vk):`<span class="mut">(noch kein Text)</span>`;
+  return `<div class="karte${istWeg(c.id)?" gedimmt":""}" style="--c:var(--${c.stufe});min-height:0">
+    <div class="top"><span class="typ">${c.typ==="truth"?"Wahrheit":"Pflicht"}</span>
+    <span class="badge">${esc(c.id)} · ${c.stufe}${c.beteiligte==="alle"?" · Gruppe":""}</span></div>
+    ${mark.length?`<div style="margin-top:10px">${mark.map(m=>`<span class="mark">${esc(m)}</span>`).join("")}</div>`:""}
+    <p class="big">${txt}</p>
+    ${c.art&&(c.items||[]).length?`<div class="mut" style="margin-top:10px">${c.items.map(esc).join(" · ")}</div>`:""}</div>
+  <div class="row" style="margin-top:10px"><div class="mut" style="flex:1">${leg}</div>
+    <div class="chips" style="flex:none;flex-direction:column;align-items:flex-end">
+      <button class="sec frei" onclick="S.ed.rot=(S.ed.rot+1)%BEISPIEL.length;render()">↻ Personen</button>
+      ${vs.length>1?`<button class="sec frei" onclick="S.ed.var++;render()">↻ ${esc(D.paare[vk]?.label||vk)}</button>`:""}</div></div>`;
+}
+function secEigen(){
+  const c=aktKarte(),z=zaehle(c.text),auto=c.beteiligte===z,P=oderGruppe(c),sel=P||S.ed.oderNeu,modi=kartenModi(c),A=ART[c.art];
+  const bopt=[["auto",`Automatisch (${z})`],...[1,2,3,4,5,6,7,8].map(n=>[String(n),n===1?"1 (allein)":String(n)]),["alle","alle"]];
+  const plain=c.tags.filter(t=>!istModusTag(t)&&!(P&&t===gruppenStr(P,"")));
+  const autoSek=timerSek({...c,timer:null});
+  return `${!orig(c.id)?`<div class="lbl">ID</div><input value="${esc(c.id)}" onchange="edId(this.value)">`:""}
+  <div class="lbl">Spielmodus (mehrere möglich)</div>
+  <div class="chips">${Object.keys(MODI).map(m=>`<label class="chip"><input type="checkbox"${modi.includes(m)?" checked":""}
+    onchange="edSpielmodus(${js(m)},this.checked)"><span>${esc(MODI[m].label)}</span></label>`).join("")}</div>
+  <div class="lbl">Typ</div>${radio("edtyp",[["truth","Wahrheit"],["dare","Pflicht"]],c.typ,"edSet('typ',this.value)")}
+  <div class="lbl">Stufe</div>${radio("edst",SPIELSTUFEN.map(s=>[s,s+" · "+STUFEN_NAME[s]]),c.stufe,"edSet('stufe',this.value)")}
+  <div class="lbl">Aufgabentyp</div>
+  <select onchange="edArt(this.value)">${opt([["","Normal"],...Object.entries(ART).map(([k,v])=>[k,v.label])],c.art||"")}</select>
+  ${A&&A.hilfe?`<div class="mut" style="margin:8px 0">${esc(A.hilfe)}</div>
+    <textarea style="font-family:inherit;font-size:.9rem;min-height:100px" onchange="edItems(this.value)">${esc((c.items||[]).join("\n"))}</textarea>`:""}
+  ${c.art==="story"?`<div class="lbl">Anzahl Sätze</div><input type="number" min="2" placeholder="6" value="${c.saetze??""}" onchange="edZahl('saetze',this.value)">`:""}
+  ${c.art==="lang"?`<div class="lbl">Frist in Stunden</div><input type="number" min="1" placeholder="24" value="${c.stunden??""}" onchange="edZahl('stunden',this.value)">`:""}
+  <div class="lbl">Timer in Sekunden</div>
+  <input type="number" min="0" placeholder="Automatisch (${autoSek||"kein Timer"})" value="${c.timer??""}" onchange="edZahl('timer',this.value)">
+  <div class="mut" style="margin-top:6px">Leer = aus dem Text lesen (nur Pflicht). 0 = kein Timer.</div>
+  <div class="frow" style="margin-top:8px"><span>Romantisch<div class="mut">nutzt die Freigaben zwischen den Personen</div></span>
+    <label class="schalter"><input type="checkbox"${c.romantisch?" checked":""} onchange="edSet('romantisch',this.checked)"><span></span></label></div>
+  <div class="lbl">Wer mit wem</div>${radio("edmod",[["mit_spieler","Mit Spieler"],["untereinander","Untereinander"]],c.modus,"edSet('modus',this.value)")}
+  <div class="lbl">Beteiligte</div><select onchange="edBeteiligte(this.value)">${opt(bopt,auto?"auto":String(c.beteiligte))}</select>
+  <div class="lbl">Entweder-oder (Hauptpraktik)</div>
+  <div class="mut">Die Karte funktioniert mit jeder gewählten Praktik; im Spiel wird eine passende ausgewählt. Rollen dazu unten unter „Entweder-oder“.</div>
+  <div class="chips" style="margin-top:8px">${Object.entries(D.paare).map(([e,d])=>`<label class="chip klein"><input type="checkbox"${sel.includes(e)?" checked":""}
+    onchange="oderTog(${js(e)},this.checked)"><span>${esc(d.label||e)}</span></label>`).join("")}</div>
+  ${!P&&S.ed.oderNeu.length===1?`<div class="mut" style="margin-top:6px">Mindestens eine weitere Praktik wählen.</div>`:""}
+  <div class="lbl">Tags (alle Beteiligten müssen zustimmen)</div>
+  <div class="chips">${plain.map(t=>tagX(t,`edTagWeg(${js(t)})`)).join("")}${tagSelect(c.tags,"edTagAdd(this.value)",true)}</div>`;
+}
+function secRollen(){
+  const c=aktKarte(),r=rollenVon(c.id)||{},P=oderGruppe(c);
+  const gruppe=P?["_a","_p",""].map(s=>gruppenStr(P,s)):[];
+  return slots(c,r).map(s=>{
+    const o=r[s]||{},t=o.tags||[],hatT=x=>t.some(y=>norm(y)===x),ok=slotGueltig(s,c),auf=S.ed.auf===s;
+    const info=[o.koerper?KOERPER[o.koerper]:"",...t].filter(Boolean).join(" · ")||"keine Vorgaben";
+    const ch=(x,l)=>`<label class="chip klein"><input type="checkbox"${hatT(x)?" checked":""} onchange="rolleTag(${js(s)},${js(x)},this.checked)"><span>${l}</span></label>`;
+    const grpZ=P?`<div class="paar"><span>Entweder-oder<div class="hint">${esc(P.map(x=>D.paare[x].label||x).join(" / "))}</div></span>
+      <div class="chips">${ch(gruppe[0],"gibt")}${ch(gruppe[1],"empfängt")}${ch(gruppe[2],"egal")}</div></div>`:"";
+    const paarZ=Object.entries(D.paare).map(([e,d])=>`<div class="paar"><span>${esc(d.label||e)}${rollenHinweis(e)}</span>
+      <div class="chips">${ch(e+"_a","gibt")}${ch(e+"_p","empfängt")}${ch(e,"egal")}</div></div>`).join("");
+    const weitere=t.filter(x=>{
+      if(gruppe.includes(x))return false;if(ALT(x))return true;
+      const n=norm(x),m=n.match(/^(.+)_(a|p)$/);return !(D.paare[n]||(m&&D.paare[m[1]]));
+    });
+    return `<div class="kat${auf?" offen":""}${ok?"":" gedimmt"}">
+      <div class="katkopf" onclick="S.ed.auf=S.ed.auf===${js(s)}?null:${js(s)};render()">
+        <span class="n">${esc(slotName(s))}<div class="mut">${esc(info)}</div></span><span class="auf">▾</span></div>
+      ${auf?`<div class="katinhalt">
+        ${ok?"":`<div class="prob">Kommt bei dieser Karte nicht vor.</div>`}
+        <div class="lbl">Körper</div>${radio("rk_"+s,[["","egal"],["vulva","Vulva"],["penis","Penis / Strap-on"]],o.koerper||"",`rolleKoerper(${js(s)},this.value)`)}
+        <div class="lbl">Rollen</div>${grpZ}${paarZ}
+        <div class="lbl">Weitere Tags</div>
+        <div class="chips">${weitere.map(x=>tagX(x,`rolleTagWeg(${js(s)},${js(x)})`)).join("")}${tagSelect(t,`rolleTagAdd(${js(s)},this.value)`,false)}</div>
+        ${r[s]?`<button class="sec warn full" style="margin-top:12px" onclick="rolleLeeren(${js(s)})">Rolle leeren</button>`:""}
+      </div>`:""}
+    </div>`;
+  }).join("");
+}
+function secProbleme(){
+  const c=aktKarte(),weg=istWeg(c.id),neu=!orig(c.id),p=probleme(c,rollenVon(c.id));
+  const info=weg?`<div class="prob">Diese Karte ist gelöscht – sie erscheint weder im Spiel noch im Export.</div>`
+    :p.length?p.map(x=>`<div class="prob">⚠ ${esc(x)}</div>`).join(""):`<div class="ok">✓ Keine Auffälligkeiten.</div>`;
+  const b=neu?`<button class="sec warn full" style="margin-top:10px" onclick="edVerwerfen()">Neue Karte verwerfen</button>`
+    :(weg?`<button class="sec full" style="margin-top:10px" onclick="edWiederherstellen()">Wiederherstellen</button>`
+         :`<button class="sec warn full" style="margin-top:10px" onclick="edLoeschen()">Karte löschen</button>`)+
+     (hatEig(ED.karten,c.id)||hatEig(ED.rollen,c.id)?`<button class="sec warn full" style="margin-top:8px" onclick="edReset()">Änderungen an dieser Karte zurücksetzen</button>`:"");
+  return info+b;
+}
+function secExport(){
+  const g=alleGeaendert(),extra=[ED.presets?"Presets geändert":"",ED.vor?"Vorauswahl geändert":""].filter(Boolean);
+  return `<div class="mut">${g.length?`${g.length} geänderte Karte${g.length===1?"":"n"}: `:"Keine Kartenänderungen."}${g.map(id=>`<a class="idl" onclick="edGehe(${js(id)})">${esc(id)}</a>`).join(", ")}${extra.length?" · "+extra.join(" · "):""}</div>
+  <div class="mut" style="margin-top:6px">Änderungen werden lokal auf diesem Gerät gespeichert und gelten sofort im Spiel. Der Export enthält die Listen aller Spielmodi.</div>
+  ${LADESTATUS?`<div class="prob">⚠ ${esc(LADESTATUS)} Der Export enthält dann nur die lokal bearbeiteten Daten – nicht als Ersatz hochladen!</div>`:""}
+  <div class="btns"><button onclick="edExport()">karten.js anzeigen</button><button class="sec" onclick="edDownload()">Herunterladen</button></div>
+  ${S.ed.export?`<textarea id="edOut" readonly style="margin-top:8px">${esc(S.ed.export)}</textarea>
+    <button class="sec full" style="margin-top:8px" onclick="edKopieren()">Kopieren</button>`:""}
+  ${g.length||extra.length?`<button class="sec warn full" style="margin-top:8px" onclick="edAllesVerwerfen()">Alle Änderungen verwerfen</button>`:""}`;
+}
+function viewKartenEd(){
+  const gesamt=edKarten(),alle=gesamt.filter(c=>imModus(c,S.ed.spielmodus)),liste=edListe(),n=f=>alle.filter(f).length;
+  if(!liste.some(c=>c.id===S.ed.id))edWechsel(liste[0]?.id||null);
+  const pos=liste.findIndex(c=>c.id===S.ed.id);
+  const kopf=`<div class="box">
+    <div class="lbl">Kartenliste</div>
+    ${radio("edsm",Object.keys(MODI).map(m=>[m,`${MODI[m].label} (${gesamt.filter(c=>imModus(c,m)).length})`]),S.ed.spielmodus,"S.ed.spielmodus=this.value;S.ed.id=null;render()")}
+    <div style="margin-top:8px">${radio("edft",[["truth",`Wahrheit (${n(c=>c.typ==="truth")})`],["dare",`Pflicht (${n(c=>c.typ==="dare")})`]],S.ed.typ,"S.ed.typ=this.value;S.ed.id=null;render()")}</div>
+    <div style="margin-top:8px">${radio("edfs",SPIELSTUFEN.map(s=>[s,`${s} (${n(c=>c.typ===S.ed.typ&&c.stufe===s)})`]),S.ed.stufe,"S.ed.stufe=this.value;S.ed.id=null;render()")}</div>
+    ${liste.length?`<div class="row" style="margin-top:12px">
+      <button class="sec" style="padding:11px 16px" onclick="edNav(-1)">◀</button>
+      <select style="flex:1;min-width:0" onchange="edWechsel(this.value);render()">${opt(liste.map(c=>[c.id,c.id+(istWeg(c.id)?" ✕":geaendert(c.id)?" •":"")]),S.ed.id)}</select>
+      <button class="sec" style="padding:11px 16px" onclick="edNav(1)">▶</button></div>`:""}
+    <div class="row" style="margin-bottom:0;margin-top:${liste.length?0:12}px"><span class="mut" style="flex:1">${liste.length?`Karte ${pos+1} von ${liste.length}`:"Keine Karten in dieser Auswahl."}</span>
+      <input style="width:120px" placeholder="ID springen" onchange="edGehe(this.value.trim())"></div>
+    <button class="sec full" style="margin-top:10px" onclick="edNeueKarte()">+ Neue Karte (${esc(MODI[S.ed.spielmodus].label)} · ${S.ed.typ==="truth"?"Wahrheit":"Pflicht"} ${S.ed.stufe})</button>
+  </div>`;
+  if(!S.ed.id)return kopf;
+  const c=aktKarte(),P=oderGruppe(c);
+  const einf=[...EINFUEGEN,...(P?[`{oder|${P.map(x=>x+":").join("|")}}`]:[])];
+  return kopf+`<div id="edVor">${secVorschau()}</div>
+  <div class="box"><div class="lbl">Kartentext</div>
+    <textarea id="edText" style="font-family:inherit;font-size:.95rem;min-height:110px" oninput="edText(this.value)">${esc(c.text)}</textarea>
+    <div class="chips" style="margin-top:8px">${einf.map(s=>`<button class="sec frei" onmousedown="event.preventDefault()" onclick="edEinfuegen(${js(s)})">${esc(s)}</button>`).join("")}</div>
+    <div class="mut" style="margin-top:8px">Großes P = großer Anfangsbuchstabe · {partner:sein+em} = Possessiv mit Endung · Varianten auch mit frau:/mann:/strapon: · {oder|…} folgt der Entweder-oder-Praktik</div></div>
+  <div class="box"><div class="lbl">Eigenschaften</div><div id="edEigen">${secEigen()}</div></div>
+  <div class="box"><div class="lbl">Rollen</div>
+    <div class="mut">Wer gibt und wer empfängt. „egal“ = Basis-Tag, irgendeine Rolle reicht.</div>
+    <div id="edRollen">${secRollen()}</div></div>
+  <div class="box"><div class="lbl">Check</div><div id="edProb">${secProbleme()}</div></div>`;
+}
+function viewPresets(){
+  const pr=presetsAkt(),keys=Object.keys(pr);
+  if(!pr[S.ed.preset])S.ed.preset=keys[0]||null;
+  const k=S.ed.preset,v=k&&pr[k];
+  const h=`<div class="box"><div class="lbl">Presets für die Spielerprofile</div>
+    <div class="mut" style="margin-bottom:10px">Erscheinen im Profil als Buttons über den Präferenzen – nur bei Profilen, auf die „Sichtbar für“ passt. Im Solo-Modus gibt es keine Presets.</div>
+    ${keys.length?`<div class="chips">${keys.map(x=>`<label class="chip"><input type="radio" name="edpr"${x===k?" checked":""}
+      onchange="S.ed.preset=${js(x)};render()"><span>${esc(pr[x].label||x)}</span></label>`).join("")}</div>`:`<div class="mut">Noch keine Presets.</div>`}
+    <button class="sec full" style="margin-top:10px" onclick="presetNeu()">+ Neues Preset</button>
+    ${ED.presets?`<button class="sec warn full" style="margin-top:8px" onclick="presetReset()">Presets zurücksetzen</button>`:""}</div>`;
+  if(!v)return h;
+  return h+`<div class="box">
+    <div class="lbl">Name</div><input value="${esc(v.label||"")}" onchange="presetSet('label',this.value)">
+    <div class="mut" style="margin-top:6px">Schlüssel: ${esc(k)} · ${auswahlListe("preset").length} Einträge</div>
+    <div class="lbl">Sichtbar für</div>
+    <div class="chips">${(v.fuer||[]).length?v.fuer.map(f=>`<span class="tagx" onclick="presetFuerWeg(${js(f)})">${esc(keyLabel(f))} ✕</span>`).join("")
+      :`<span class="mut">alle Profile</span>`}</div>
+    ${schluesselBauer("+ Profil hinzufügen","presetFuerAdd()")}
+    <div class="mut" style="margin-top:6px">Sichtbar, wenn einer der Einträge passt. Beispiele: Mann → Frauen (hetero), Frau → Frauen (lesbisch), Vulva → Männer (körperbezogen).</div>
+  </div>
+  <div class="box"><div class="lbl">Auswahl</div>
+    <div class="mut">Schalter = ganze Kategorie. Tippe auf den Namen für einzelne Tags und Rollen (gibt/empfängt). Rollen, die nicht zum Körper passen, werden beim Anwenden weggelassen.</div>
+    ${auswahlEditor("preset")}
+    <div class="btns" style="margin-top:12px"><button class="sec" onclick="presetMove(-1)">▲ Nach vorne</button><button class="sec" onclick="presetMove(1)">▼ Nach hinten</button></div>
+    <button class="sec warn full" style="margin-top:8px" onclick="presetLoeschen()">Preset löschen</button></div>`;
+}
+function viewVor(){
+  const v=vorAkt(),keys=Object.keys(v).sort(keySort);
+  if(!hatEig(v,S.ed.vorKey))S.ed.vorKey=keys[0]||null;
+  const k=S.ed.vorKey;
+  const h=`<div class="box"><div class="lbl">Vorauswahl je Profil</div>
+    <div class="mut" style="margin-bottom:10px">Ein Profil bekommt die Einträge aller Schlüssel, die passen (Spielmodus, Körper oder Geschlecht, Interesse, Strap-on) – zusammengezählt. Was der Spieler selbst ändert, bleibt.</div>
+    <div class="chips">${keys.map(x=>`<label class="chip"><input type="radio" name="edvor"${x===k?" checked":""}
+      onchange="S.ed.vorKey=${js(x)};render()"><span>${esc(keyLabel(x))} <small>(${(v[x]||[]).length})</small></span></label>`).join("")}</div>
+    ${schluesselBauer("+ Schlüssel anlegen / öffnen","vorNeu()")}
+    ${ED.vor?`<button class="sec warn full" style="margin-top:8px" onclick="vorReset()">Vorauswahl zurücksetzen</button>`:""}</div>`;
+  if(!k)return h;
+  return h+`<div class="box"><div class="lbl">${esc(keyLabel(k))}</div>
+    <div class="mut">Schlüssel: ${esc(k)} · ${auswahlListe("vor").length} Einträge</div>
+    ${auswahlEditor("vor")}
+    <button class="sec warn full" style="margin-top:12px" onclick="vorLoeschen()">Schlüssel löschen</button></div>`;
+}
+function viewEditor(){
+  return `<h2>Karten-<span class="grad">Editor</span></h2>
+  ${radio("edtab",[["karten","Karten"],["presets","Presets"],["vor","Vorauswahl"]],S.ed.tab,"S.ed.tab=this.value;render()")}
+  ${S.ed.tab==="presets"?viewPresets():S.ed.tab==="vor"?viewVor():viewKartenEd()}
+  <div class="box"><div class="lbl">Lokale Kopie &amp; Export</div><div id="edExp">${secExport()}</div></div>
+  <div class="dock"><div class="in"><button class="sec full" onclick="S.view='dev';render()">Zurück zum Dev-Modus</button></div></div>`;
+}
+
+// =====================================================================
+// ANSICHTEN – START, DATENSCHUTZ, REMOTE-AUFBAU
+// =====================================================================
+function viewModus(){
+  return `<h1>Wahrheit <em>oder</em> Pflicht</h1><p class="mut">Für Erwachsene ab 18. Jede Grenze zählt.</p>
+  <div class="lbl" style="margin-top:22px">Wie möchtest du spielen?</div>
+  ${Object.keys(MODI).map(m=>`<button class="sec modus" style="--c:${MODI[m].farbe}" onclick="setSpielmodus(${js(m)})">
+    <b>${esc(MODI[m].label)}</b><span class="mut">${esc(MODI[m].text)}</span></button>`).join("")}
+  <div class="btns" style="margin-top:20px"><button class="sec" onclick="info('merkliste')">Gemerkt${MERK.length?` (${MERK.length})`:""}</button>
+    <button class="sec" onclick="info('datenschutz')">Datenschutz</button></div>`;
+}
+// Beschreibt die Testversion mit Direktverbindung. Bei einem Wechsel auf einen eigenen Server anpassen!
+function dsText(){
+  const a=(t,x)=>`<div class="lbl">${t}</div><div class="mut">${x}</div>`;
+  return a("Klassisch und Solo","Namen, Profile und Antworten bleiben auf deinem Gerät. Beim Neuladen der Seite sind sie weg.")
+  +a("Auf deinem Gerät gespeichert","Gemerkte Langzeitaufgaben und Gutscheine (mit Namen) sowie Änderungen im Karten-Editor. Gemerktes löschst du unter „Gemerkt“, alles zusammen über die Website-Daten deines Browsers.")
+  +a("Remote","Dein Profil, Spielzüge, Nachrichten, Fotos und Sprachnachrichten werden auf deinem Gerät verschlüsselt und an das Gerät deines Gegenübers geschickt. Lesen können sie nur Personen mit dem Einladungslink. Wir speichern nichts davon. Teile den Link deshalb nur mit der Person, mit der du spielen willst.")
+  +a("Was technisch anfällt","Seite und Karten werden von GitHub geladen, das Verbindungsmodul bei Remote von unpkg. Den Verbindungsaufbau übernehmen Server von PeerJS, dabei können auch Server von Google (STUN) genutzt werden. Diese Anbieter erhalten deine IP-Adresse, auch außerhalb der EU. Klappt keine direkte Verbindung, können die verschlüsselten Daten über einen PeerJS-Server laufen. Dein Gegenüber kann deine IP-Adresse technisch sehen.")
+  +a("Was wir nicht verhindern können","Dein Gegenüber kann Inhalte speichern oder abfotografieren und dein Profil technisch auslesen. Über Screenshots können wir dich nicht informieren. Teile nur, womit du dich wohlfühlst, und nur Aufnahmen von Personen, die einverstanden sind.")
+  +a("Einwilligung","Remote startet erst, wenn du zustimmst. Dein Profil kann Angaben zu deinem Sexualleben enthalten, deine Zustimmung gilt ausdrücklich auch dafür. Du kannst sie jederzeit für die Zukunft widerrufen, indem du das Spiel beendest.")
+  +a("Verantwortlich und deine Rechte",esc(VERANTWORTLICH)+". Du hast unter anderem das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Datenschutzbehörde.");
+}
+function viewDatenschutz(){
+  return `<h2>Daten<span class="grad">schutz</span></h2><div class="box">${dsText()}</div>
+  <div class="dock"><div class="in"><button class="sec full" onclick="S.view=S.vorInfo;render()">Zurück</button></div></div>`;
+}
+function viewZustimmung(){
+  return `<h2>Bevor es <span class="grad">losgeht</span></h2>
+  <p class="mut">${S.remote.einladung?"Du wurdest zu einem Remote-Spiel eingeladen. ":""}Beim Remote-Spiel werden intime Angaben an das Gerät deines Gegenübers übertragen. Lies bitte kurz, wie das funktioniert.</p>
+  <div class="box">${dsText()}</div>
+  <div class="dock"><div class="in"><button class="full" onclick="zustimmen()">Ich bin mindestens 18 und stimme zu</button>
+    <button class="sec full" style="margin-top:8px" onclick="S.remote.einladung=null;S.view='modus';render()">Abbrechen</button></div></div>`;
+}
+function viewMerkliste(){
+  const d=t=>new Date(t).toLocaleString("de-DE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  return `<h2>Gem<span class="grad">erkt</span></h2>
+  <p class="mut">Langzeitaufgaben und Gutscheine. Die Liste liegt nur auf diesem Gerät, eine Erinnerung gibt es noch nicht.</p>
+  ${MERK.length?MERK.map(m=>`<div class="box"><div class="lbl">${m.art==="lang"?"Langzeitaufgabe":"Gutschein"} · ${esc(m.von)}${m.an?" → "+esc(m.an):""}</div>
+    <div>${nurFett(m.text)}</div>
+    <div class="mut" style="margin-top:6px">${m.faellig?(m.faellig<Date.now()?"Fällig seit ":"Fällig bis ")+d(m.faellig):"Vom "+d(m.zeit)}</div>
+    <button class="sec full" style="margin-top:10px" onclick="merkWeg(${js(m.id)})">${m.art==="lang"?"Erledigt":"Eingelöst"} – entfernen</button></div>`).join("")
+    :`<div class="box mut">Noch nichts gemerkt.</div>`}
+  <div class="dock"><div class="in"><button class="sec full" onclick="S.view=S.vorInfo;render()">Zurück</button></div></div>`;
+}
+let EINL="";
+function viewRemstart(){
+  return `<h2>${esc(MODI.remote.label)}</h2><p class="mut">Ihr spielt gleichzeitig, jeder am eigenen Handy. Beide müssen die Seite geöffnet lassen.</p>
+  <button class="sec modus" style="--c:var(--E)" onclick="remoteHost()"><b>Einladen</b><span class="mut">Du bekommst einen Link zum Verschicken und stellst das Spiel ein.</span></button>
+  <div class="box"><div class="lbl">Eingeladen worden?</div>
+    <input id="einlIn" placeholder="Einladungslink einfügen" value="${esc(EINL)}" oninput="EINL=this.value">
+    <button class="full" style="margin-top:8px" onclick="remoteGast(einlParse(EINL))">Beitreten</button></div>
+  <button class="sec modus" style="--c:var(--line)" onclick="remoteTest()"><b>Ausprobieren</b><span class="mut">Beide Ansichten auf einem Gerät, ohne Verbindung.</span></button>
+  <div class="dock"><div class="in"><button class="sec full" onclick="S.view='modus';render()">Zurück</button></div></div>`;
+}
+function viewLobby(){
+  return `<h2>Einladung <span class="grad">verschicken</span></h2>
+  <div class="box"><div class="lbl">Dein Link</div><div class="mut" style="overflow-wrap:anywhere">${esc(einlLink())}</div>
+    <div class="btns" style="margin-top:12px"><button onclick="linkTeilen()">Teilen</button><button class="sec" onclick="linkKopieren()">Kopieren</button></div>
+    <div class="mut" style="margin-top:10px">Der Link enthält den Schlüssel für euer Spiel. Er gilt, solange du diese Seite geöffnet lässt.</div>
+    ${location.protocol==="file:"?`<div class="prob">⚠ Die Seite ist als lokale Datei geöffnet. Der Link funktioniert auf anderen Geräten erst, wenn die HTML online liegt.</div>`:""}</div>
+  <div class="dock"><div class="in btns"><button class="sec" onclick="verbindungEnde();S.view='remstart';render()">Abbrechen</button>
+    <button onclick="S.view='namen';render()">Weiter</button></div></div>`;
+}
+function viewWarten(){
+  return `<div class="karte leer" style="--c:var(--acc)"><div class="mut">Dein Profil ist fertig</div>
+    <div class="name">${esc(anzeige(anderer()))}</div><div class="mut">Es geht los, sobald beide Profile fertig sind.</div></div>
+  <div class="dock"><div class="in"><button class="sec full" onclick="zumMenue()">Abbrechen</button></div></div>`;
+}
+
+// =====================================================================
+// ANSICHTEN – NAMEN, EINSTELLUNGEN, PROFIL
+// =====================================================================
+function viewNamen(){
+  const m=S.spielmodus,M=MODI[m],fest=M.min===M.max,e=echt();
+  return `<h2>${esc(M.label)}</h2><p class="mut">${e?"Dein Gegenüber gibt den eigenen Namen auf dem anderen Gerät ein.":esc(M.text)}</p>
+  <div class="box"><div class="lbl">${m==="solo"||e?"Wer bist du?":"Wer spielt mit?"}</div>
+  ${S.players.map((p,i)=>e&&i!==S.remote.ich?"":`<div class="row">
+    <input id="name${i}" style="flex:2" maxlength="40" value="${esc(p.name)}" placeholder="${m==="solo"?"Name (optional)":"Name"}" oninput="S.players[${i}].name=this.value">
+    <select style="flex:1;min-width:0" onchange="S.players[${i}].geschlecht=this.value;S.players[${i}].init=false">${opt(Object.entries(GESCHLECHTER),p.geschlecht)}</select>
+    ${fest?"":`<button class="sec" style="padding:11px 14px" onclick="S.players.splice(${i},1);render()">✕</button>`}</div>`).join("")}
+  ${!fest&&S.players.length<M.max?`<button class="sec full" onclick="neuerSpieler()">+ Spieler</button>`:""}</div>
+  <div class="dock"><div class="in btns">${e?`<button class="sec" onclick="zumMenue()">Abbrechen</button>`
+    :`<button class="sec" onclick="S.view='modus';render()">Modus wechseln</button>`}
+  <button onclick="namenWeiter()">Weiter</button></div></div>`;
+}
+function viewEinst(){
+  const c=S.config,n=S.players.length,st=SPIELSTUFEN.map(s=>[s,s]),solo=S.spielmodus==="solo",klassisch=S.spielmodus==="normal";
+  return `<h2>Spiel<span class="grad">einstellungen</span></h2>
+  <div class="box">
+    <div class="lbl">Startstufe</div>${radio("start",st,c.startStufe,"setCfg('startStufe',this.value)")}
+    <div class="lbl">Höchste Stufe der Runde</div>${radio("max",st,c.maxStufe,"setCfg('maxStufe',this.value)")}
+    <div class="legend">${SPIELSTUFEN.map(s=>`<span style="--c:var(--${s})"><b>${s}</b> ${STUFEN_NAME[s]}</span>`).join("")}</div>
+    <div class="lbl">Karten pro Stufe</div>
+    <input type="number" min="1" value="${c.kartenProStufe}" oninput="S.config.kartenProStufe=Math.max(1,+this.value||1)">
+    <div class="mut" style="margin-top:6px">${solo?"Nach so vielen Karten beginnt die nächste Stufe.":`${n} Karten = eine Runde, in der jeder einmal dran ist.`}</div>
+  </div>
+  <div class="box">
+    <div class="lbl">Kartenmix</div>${radio("mix",Object.entries(MIX),c.mix,"setCfg('mix',this.value)")}
+    <div class="mut" style="margin-top:6px">Wie stark Karten der aktuellen Stufe bevorzugt werden (${gewichte().join(" / ")} %). Niedrigere Stufen kommen sonst nur, wenn nichts Passendes übrig ist.</div>
+    <div class="lbl">Wahrheit oder Pflicht</div>${radio("wahl",[["waehlen",solo?"Selbst wählen":"Spieler wählt"],["zufall","Zufall"]],c.wahl,"setCfg('wahl',this.value)")}
+    ${klassisch?`<div class="lbl">Gruppenkarten (3+ Personen)</div>${radio("gr",[["an","An"],["aus","Aus"]],c.gruppen,"setCfg('gruppen',this.value)")}
+    <div class="lbl">Abwechslung bei Partnern</div>${radio("fair",[["aus","Egal"],["normal","Normal"],["stark","Stark"]],c.fair,"setCfg('fair',this.value)")}`:""}
+  </div>
+  <div class="box">
+    <div class="lbl">Erweiterte Geschlechtsoptionen im Profil</div>${radio("erw",[["an","Anzeigen"],["aus","Ausblenden"]],c.erweitert,"setCfg('erweitert',this.value)")}
+    <div class="mut" style="margin-top:6px">Körper, Pronomen und Strap-on als aufklappbares Feld. Ausgeblendet gelten die Standardwerte zum Geschlecht.${echt()?" Gilt nur für dein Gerät.":""}</div>
+  </div>
+  <div class="dock"><div class="in btns"><button class="sec" onclick="S.view='namen';render()">Zurück</button>
+  <button onclick="startProfile()">${solo||echt()?"Zum Profil":"Zu den Profilen"}</button></div></div>`;
+}
+function katInhalt(p,i,k){
+  const lock=gesperrt(k),aus=p.kat_aus.includes(k);
+  // Solo/Remote: nur Einträge, die dort vorkommen; ein Paar mit nur einer genutzten Seite wird zur Einzelrolle
+  const eintr=D.kat[k].tags.flatMap(e=>{const x=einzel(e),r=x.filter(relevant);return r.length===x.length?[e]:r;});
+  const chip=(t,l)=>{const kd=koerperGesperrt(p,t);
+    return `<label class="chip"><input type="checkbox"${p.tags_ja.includes(t)&&!kd?" checked":""}${kd||lock?" disabled":""}
+      onchange="subTog(${i},'${t}',this.checked)"><span>${esc(l)}</span></label>`;};
+  const zeile=(l,hint,c)=>`<div class="paar"><span>${esc(l)}${hint}</span><div class="chips">${c}</div></div>`;
+  const rolle=e=>{
+    if(D.paare[e]){const d=D.paare[e];return zeile(d.label||e,rollenHinweis(e),chip(e+"_a","gebe")+chip(e+"_p","empfange"));}
+    const b=e.slice(0,-2),s=e.endsWith("_a")?"a":"p";
+    return zeile(D.paare[b].label||b,rollenHinweis(b,s),chip(e,s==="a"?"gebe":"empfange"));
+  };
+  const einfach=eintr.filter(e=>!istRolleE(e)),rollen=eintr.filter(istRolleE);
+  return `${lock?`<div class="mut" style="margin-bottom:10px">🔒 Premium-Kategorie – noch nicht freigeschaltet.</div>`
+      :aus?`<div class="mut" style="margin-bottom:10px">Kategorie ist aus. Deine Auswahl bleibt gespeichert und gilt wieder, sobald du sie einschaltest.</div>`:""}
+    <div class="${lock||aus?"gedimmt":""}">
+      ${einfach.length?`<div class="chips">${einfach.map(e=>chip(e,D.tags[e]||e)).join("")}</div>`:""}
+      ${rollen.length?`${einfach.length?`<div class="lbl">Rollen</div>`:""}<div class="mut">Was du gibst und was du empfängst – getrennt wählbar.</div>${rollen.map(rolle).join("")}`:""}
+    </div>`;
+}
+function katZeile(p,i,k){
+  const lock=gesperrt(k),auf=S.katAuf===k,subs=katSubs(p,k);
+  const n=subs.filter(t=>p.tags_ja.includes(t)).length;
+  const rechts=lock
+    ?`<button class="sec frei" onclick="event.stopPropagation();freischalten('${k}')">🔒 Freischalten</button>`
+    :`<label class="schalter" onclick="event.stopPropagation()"><input type="checkbox"${katAn(p,k)?" checked":""}
+        onchange="katToggle(${i},'${k}')"><span></span></label>`;
+  return `<div class="kat${auf?" offen":""}">
+    <div class="katkopf" onclick="S.katAuf=S.katAuf==='${k}'?null:'${k}';render()">
+      <span class="n">${esc(D.kat[k].label||k)}<span class="z">${lock?"Premium":n+"/"+subs.length}</span></span>
+      ${rechts}<span class="auf">▾</span>
+    </div>
+    ${auf?`<div class="katinhalt">${katInhalt(p,i,k)}</div>`:""}
+  </div>`;
+}
+function viewProfil(){
+  const i=S.profilIdx,p=S.players[i],solo=S.spielmodus==="solo",e=echt();
+  if(S.verdeckt)return `<div class="karte leer neu" style="--c:var(--acc)">
+      <div class="mut">Weitergeben an</div><div class="name">${esc(p.name)}</div>
+      <div class="mut">Alle anderen schauen bitte weg.</div></div>
+    <div class="dock"><div class="in"><button class="full" onclick="S.verdeckt=false;render()">Ich bin ${esc(p.name)}</button></div></div>`;
+  const strapOk=p.geschlecht!=="mann",erw=S.config.erweitert==="an";
+  const presets=[["__auto","Automatisch"],...Object.entries(presetsAkt()).filter(([,v])=>presetSichtbar(p,v)).map(([k,v])=>[k,v.label||k])];
+  const medSch=(k,l)=>`<div class="frow"><span>${l}</span><label class="schalter"><input type="checkbox"${p.medien[k]?" checked":""}
+    onchange="setMedien('${k}',this.checked)"><span></span></label></div>`;
+  return `<div class="mut">${solo||e?"Dein Profil":`Profil ${i+1} von ${S.players.length}`}</div><h2>${esc(p.name)}</h2>
+  <div class="box">
+    <div class="lbl">Geschlecht</div>${radio("g"+i,Object.entries(GESCHLECHTER),p.geschlecht,`setGeschlecht(${i},this.value)`)}
+    ${erw?`<div class="kat${S.geschAuf?" offen":""}" style="margin-top:10px;border-top:1px solid var(--line)">
+      <div class="katkopf" onclick="S.geschAuf=!S.geschAuf;render()">
+        <span class="n">Körper, Pronomen${strapOk?" &amp; Strap-on":""}<div class="mut">${esc(koerperText(p))} · ${esc(PRONOMEN[p.pronomen])}</div></span>
+        <span class="auf">▾</span></div>
+      ${S.geschAuf?`<div class="katinhalt">
+        <div class="lbl">Pronomen</div>${radio("pr"+i,Object.entries(PRONOMEN),p.pronomen,`S.players[${i}].pronomen=this.value;render()`)}
+        <div class="mut" style="margin-top:6px">So wirst du auf den Karten genannt.</div>
+        <div class="lbl">Körper</div>${radio("k"+i,Object.entries(KOERPER),p.koerper,`setKoerper(${i},this.value)`)}
+        <div class="mut" style="margin-top:6px">${p.koerper==="offen"
+          ?"Bei „Keine Angabe“ entscheidest du bei allen Rollen selbst, was für dich passt."
+          :"Bestimmt, welche Karten körperlich zu dir passen."}</div>
+        ${strapOk?`<div class="frow" style="margin-top:8px"><span>Strap-on<div class="mut">Ermöglicht zusätzlich Rollen, die einen Penis voraussetzen.</div></span>
+          <label class="schalter"><input type="checkbox"${p.strapon?" checked":""} onchange="setStrapon(${i},this.checked)"><span></span></label></div>`:""}
+      </div>`:""}
+    </div>`:""}
+    ${solo?"":`<div class="lbl">Romantisch interessiert an</div>
+    <div class="chips">${Object.entries(GESCHLECHTER).map(([k,l])=>`<label class="chip"><input type="checkbox"${p.interesse_an.includes(k)?" checked":""}
+      onchange="setInteresse(${i},'${k}',this.checked)"><span>${l}</span></label>`).join("")}</div>`}
+  </div>
+  ${solo?"":`<div class="box"><div class="lbl">Schnellauswahl</div>
+    <div class="chips">${presets.map(([k,l])=>`<button class="sec frei${presetAktiv(p,k)?" an":""}" onclick="presetAnwenden(${i},${js(k)})">${esc(l)}</button>`).join("")}</div>
+    <div class="mut" style="margin-top:8px">Setzt deine Auswahl unten. Danach kannst du alles einzeln anpassen.</div>
+  </div>`}
+  <div class="box">
+    <div class="lbl">${solo?"Darauf habe ich Lust":"Das ist okay für mich"}</div>
+    <div class="mut">Schalter = ganze Kategorie an/aus. Tippe auf den Namen für die Details.</div>
+    ${Object.keys(D.kat).filter(k=>katZeigen(p,k)).map(k=>katZeile(p,i,k)).join("")}
+  </div>
+  <div class="box">
+    <div class="lbl">Wie weit willst du heute maximal gehen?</div>
+    ${radio("m"+i,SPIELSTUFEN.map(s=>[s,s+" · "+STUFEN_NAME[s]]),p.max_stufe,`S.players[${i}].max_stufe=this.value`)}
+    ${solo?"":`<div class="lbl">Freigaben</div>
+    <div class="mut">Bis zu welcher Stufe sind romantische Karten mit dieser Person okay? Greift nur, wenn es auch umgekehrt passt. ${e?"Die App zeigt deine Angaben deinem Gegenüber nicht an.":"Niemand sieht deine Angaben."}</div>
+    ${S.players.filter(q=>q!==p).map(q=>`<div class="frow"><span>${esc(anzeige(q))}${!p.freigaben[q.id]?' <span class="mut">· Vorschlag</span>':""}</span>
+      <select onchange="S.players[${i}].freigaben['${q.id}']=this.value">${opt([["platonisch","nur platonisch"],...SPIELSTUFEN.map(s=>[s,"bis "+s])],p.freigaben[q.id]||vorschlag(p,q))}</select></div>`).join("")}`}
+  </div>
+  ${e?`<div class="box"><div class="lbl">Das darf im Chat bei mir ankommen</div>${medSch("bild","Fotos")}${medSch("audio","Sprachnachrichten")}
+    <div class="mut" style="margin-top:6px">Kannst du im Chat jederzeit ändern. Textnachrichten sind immer möglich.</div></div>`:""}
+  <div class="dock"><div class="in"><button class="sec full" style="margin-bottom:8px" onclick="zumMenue()">Menü</button><button class="full" onclick="profilFertig()">${solo?"Los geht's":e?"Fertig":"Fertig – verbergen"}</button></div></div>`;
+}
+
+// =====================================================================
+// ANSICHTEN – AUFGABENTYPEN
+// EW = Entwurf der eigenen Antwort. Bleibt bis zum Absenden auf diesem Gerät.
+// =====================================================================
+let EW={key:"",wert:null,offen:false},SATZ="",ANIM=0;
+function entwurf(k,wer){
+  const key=k.nr+":"+wer;
+  if(EW.key!==key)EW={key,offen:false,wert:k.art==="tier"?{akt:null,r:k.items.map(()=>-1)}:k.art==="match"||k.art==="schnell"?[]:k.art==="regler"?5:null};
+  return EW;
+}
+function antworten(wer){tue("antwort",{wert:EW.wert&&EW.wert.r?EW.wert.r:EW.wert},wer);}
+function tierTap(i){EW.wert.akt=EW.wert.akt===i?null:i;render();}
+function tierSetz(t){const w=EW.wert;if(w.akt==null)return;w.r[w.akt]=t;w.akt=null;render();}
+function matchTap(i){const w=EW.wert,j=w.indexOf(i);if(j<0)w.push(i);else w.splice(j,1);render();}
+function schnellTap(o,n,wer){EW.wert.push(o);if(EW.wert.length>=n)antworten(wer);else render();}
+function satzSenden(wer){const t=SATZ.trim();if(!t)return;SATZ="";tue("satz",{text:t},wer);}
+
+const tierZeile=(t,inhalt,extra="")=>`<div class="tier${extra?" ziel":""}" style="--c:${RANG_FARBE[t]}"${extra}><b>${RAENGE[t]}</b><div>${inhalt}</div></div>`;
+function viewErg(k){
+  const e=k.erg;
+  if(k.art==="tier")return `<div class="lbl">Ergebnis</div>${RAENGE.map((_,t)=>tierZeile(t,(e.raenge[t]||[]).map(x=>`<span class="stk">${esc(x)}</span>`).join(""))).join("")}`;
+  if(k.art==="match")return `<div class="lbl">Eure gemeinsamen Treffer</div>${e.treffer.length?`<div class="chips">${e.treffer.map(x=>`<span class="stk an">${esc(x)}</span>`).join("")}</div>`
+    :`<div class="mut">Diesmal keine Übereinstimmung. Alles andere bleibt geheim.</div>`}`;
+  if(k.art==="schaetz")return `<div class="lbl">Die ehrliche Antwort</div><div class="gross">${esc(e.wahl)}</div>
+    ${e.tipps.map(t=>`<div class="frow"><span>${esc(t.name)}: ${esc(t.tipp)}</span><span class="${t.ok?"ok":"prob"}">${t.ok?"✓ richtig":"✕ daneben"}</span></div>`).join("")}`;
+  if(k.art==="schnell")return `<div class="lbl">Entschieden für</div><div class="chips">${e.wahl.map(x=>`<span class="stk an">${esc(x)}</span>`).join("")}</div>`;
+  if(k.art==="regler")return `<div class="gross">${esc(e.wert)} / 10</div>${k.items.length?`<div class="top mut"><span>0 = ${esc(k.items[0])}</span><span>10 = ${esc(k.items[1]||"")}</span></div>`:""}`;
+  return "";
+}
+function viewInt(s,ichId){
+  const k=s.karte,name=id=>esc((s.spieler.find(p=>p.id===id)||{}).name||"");
+  if(!k.art)return "";
+  if(k.erg)return viewErg(k);
+  if(k.art==="wuerfel"){
+    if(k.wurf)return `<div class="gross">${k.wurf.map(esc).join(" · ")}</div>`;
+    return !ichId||s.amZug===ichId?`<button class="full" onclick="tue('wuerfeln')">Würfeln</button>`:`<div class="mut">${name(s.amZug)} würfelt gleich …</div>`;
+  }
+  if(k.art==="story"){
+    const d=k.storyDran,darf=d&&(!ichId||d===ichId);
+    return `<div class="lbl">Eure Geschichte · ${k.story.length}/${esc(k.saetze)}</div>
+      ${k.story.map(x=>`<p class="satz"><span class="mut">${name(x.von)}:</span> ${esc(x.text)}</p>`).join("")}
+      ${darf?`<input id="satzIn" maxlength="300" placeholder="${name(d)}, dein Satz" value="${esc(SATZ)}" oninput="SATZ=this.value" onkeydown="if(event.key==='Enter')satzSenden(${js(d)})">
+        <button class="full" style="margin-top:8px" onclick="satzSenden(${js(d)})">Satz hinzufügen</button>`
+        :d?`<div class="mut">${name(d)} schreibt …</div>`:`<div class="ok">Ende. Schöne Geschichte!</div>`}`;
+  }
+  if(k.art==="lang")return `<div class="mut">Langzeitaufgabe: Beim Annehmen landet sie unter „Gemerkt“.</div>`;
+  if(k.art==="gutschein")return `<div class="mut">Gutschein: Beim Annehmen landet er unter „Gemerkt“ und kann später eingelöst werden.</div>`;
+  // Antwort-Typen
+  const offen=k.resp.filter(id=>!k.fertig.includes(id)),wer=ichId?(offen.includes(ichId)?ichId:null):offen[0];
+  if(!wer)return `<div class="mut">Warte auf ${offen.map(name).join(", ")} …</div>`;
+  const e=entwurf(k,wer),w=e.wert;
+  if(!ichId&&k.resp.length>1&&!e.offen)return `<div class="lbl">Verdeckt antworten</div><div class="mut" style="margin-bottom:10px">Gib das Handy an ${name(wer)}. Alle anderen schauen weg.</div>
+    <button class="full" onclick="EW.offen=true;render()">Ich bin ${name(wer)}</button>`;
+  const ok=an=>`<button class="full" style="margin-top:12px"${an?"":" disabled"} onclick="antworten(${js(wer)})">Antwort abgeben</button>`;
+  if(k.art==="tier"){
+    const st=i=>`<span class="stk${w.akt===i?" an":""}" onclick="event.stopPropagation();tierTap(${i})">${esc(k.items[i])}</span>`;
+    const in_=t=>k.items.map((_,i)=>i).filter(i=>w.r[i]===t).map(st).join("");
+    return `<div class="mut" style="margin-bottom:10px">Tippe einen Begriff an und dann den Rang.</div>
+      ${RAENGE.map((_,t)=>tierZeile(t,in_(t),w.akt!=null?` onclick="tierSetz(${t})"`:"")).join("")}
+      <div class="chips" style="margin-top:10px">${in_(-1)}</div>${ok(w.r.every(x=>x>=0))}`;
+  }
+  if(k.art==="match")return `<div class="mut" style="margin-bottom:10px">Tippe alles an, worauf du Lust hast. Gezeigt wird nur, was alle gewählt haben.</div>
+    <div class="chips">${k.items.map((x,i)=>`<span class="stk${w.includes(i)?" an":""}" onclick="matchTap(${i})">${esc(x)}</span>`).join("")}</div>${ok(true)}`;
+  if(k.art==="schaetz")return `<div class="lbl">${wer===s.amZug?"Deine ehrliche Antwort":"Was antwortet "+name(s.amZug)+"?"}</div>
+    <div class="chips">${k.items.map((x,i)=>`<span class="stk${w===i?" an":""}" onclick="EW.wert=${i};render()">${esc(x)}</span>`).join("")}</div>${ok(w!==null)}`;
+  if(k.art==="schnell"){
+    const n=k.items.length,o=altOpts(k.items[w.length]||"");
+    return `<div class="lbl">Frage ${Math.min(w.length+1,n)} von ${n}</div><div class="btns">${[0,1].map(j=>`<button class="sec" onclick="schnellTap(${j},${n},${js(wer)})">${esc(o[j]||"–")}</button>`).join("")}</div>`;
+  }
+  if(k.art==="regler")return `<div class="gross" id="regZ">${w}</div>
+    <input type="range" min="0" max="10" value="${w}" style="padding:0" oninput="EW.wert=+this.value;document.getElementById('regZ').textContent=this.value">
+    ${k.items.length?`<div class="top mut"><span>${esc(k.items[0])}</span><span>${esc(k.items[1]||"")}</span></div>`:""}${ok(true)}`;
+  return "";
+}
+
+// =====================================================================
+// ANSICHT – SPIEL (alle Modi)
+// =====================================================================
+const ziehKnoepfe=w=>w==="zufall"
+  ?`<button class="full" onclick="tue('ziehen',{typ:Math.random()<.5?'truth':'dare'})">Karte ziehen</button>`
+  :`<div class="btns"><button onclick="tue('ziehen',{typ:'truth'})">Wahrheit</button><button onclick="tue('ziehen',{typ:'dare'})">Pflicht</button></div>`;
+function viewSpiel(){
+  const remote=S.spielmodus==="remote",solo=S.spielmodus==="solo";
+  const s=S.remote.rolle==="gast"?S.remote.stand:oeffentlicherStand();
+  if(!s)return viewWarten();
+  const n=s.spieler.length,k=s.karte,ichId=remote?s.spieler[S.remote.ich].id:null,dran=!remote||s.amZug===ichId;
+  const akt=s.spieler.find(p=>p.id===s.amZug)||s.spieler[0],st=s.stufe;
+  const kopf=`<div class="top"><span class="mut">${solo?`Karte ${s.zug+1}`:`Runde ${Math.floor(s.zug/n)+1}`}</span><button class="sec" style="padding:10px 18px" onclick="zumMenue()">Menü</button>
+    <span class="badge" style="--c:var(--${st});margin-right:${echt()?0:48}px">${st} · ${STUFEN_NAME[st]}</span></div>
+    <div class="prog">${SPIELSTUFEN.map(x=>`<i style="--c:var(--${x})" class="${idx(x)<=idx(st)?"on":""}"></i>`).join("")}</div>
+    ${S.remote.rolle==="test"?`<div class="box" style="padding:12px 16px"><div class="lbl">Testbetrieb · Gerät von</div>
+      ${radio("rich",s.spieler.map((p,i)=>[String(i),esc(p.name)]),String(S.remote.ich),"S.remote.ich=+this.value;render()")}</div>`:""}`;
+  if(!k){
+    ANIM=0;
+    return kopf+`<div class="karte leer" style="--c:var(--${st})"><div class="mut">${solo?"Nächste Karte":remote&&dran?"Du bist am Zug":"Am Zug"}</div>
+      <div class="name">${solo?"Bereit?":esc(akt.name)}</div>${dran?"":`<div class="mut">Warte, bis ${esc(akt.name)} eine Karte zieht …</div>`}</div>
+      ${dran?`<div class="dock"><div class="in">${ziehKnoepfe(s.wahl)}</div></div>`:""}`;
+  }
+  const neu=ANIM!==k.nr;ANIM=k.nr;
+  const inter=viewInt(s,ichId),tim=timerBox(),merk=k.art==="lang"||k.art==="gutschein";
+  const sw=`<button class="sec warn${dran?"":" full"}" onclick="tue('safeword')">${solo?"Stufe zurück":"Safeword"}</button>`;
+  return kopf+`<div class="karte${neu?" neu":""}${inter||tim?" kurz":""}" style="--c:var(--${k.stufe})">
+    <div class="top"><span class="typ">${k.typ==="truth"?"Wahrheit":"Pflicht"}</span>
+    <span class="badge">${k.stufe}${k.variante?" · "+esc(k.variante):""}${k.art?" · "+esc(ART[k.art]?.label||""):""}${k.gruppe?" · Gruppe":""}</span></div>
+    ${solo?"":`<div class="mut" style="margin-top:18px">${!remote?esc(akt.name):dran?"Deine Karte":"Karte für "+esc(akt.name)}</div>`}
+    <p class="big">${nurFett(k.text)}</p></div>
+    ${inter?`<div class="box">${inter}</div>`:""}
+    ${tim?`<div class="box" id="timBox">${tim}</div>`:""}
+    <div class="dock"><div class="in">${dran?`<button class="full" onclick="tue('${merk?"merken":"erledigt"}')">${merk?"Annehmen und merken":"Erledigt"}</button>
+      <div class="btns"><button class="sec" onclick="tue('ueberspringen')">↻ Andere Karte</button>${sw}</div>`:sw}</div></div>`;
+}
+
+// =====================================================================
+// ANSICHT – DEV
+// =====================================================================
+function viewDev(){
+  const W=gewichte(),ck=kartenCheck(),liste=a=>a.length?esc(a.join(", ")):"–";
+  const listeK=a=>a.length?a.map(x=>`<a class="idl" onclick="edGehe(${js(String(x).split(" ")[0])})">${esc(x)}</a>`).join(", "):"–";
+  const prem=Object.keys(D.kat).filter(k=>D.kat[k].premium),ng=alleGeaendert().length;
+  const quelle=(x,start)=>x?x.length+" aus karten.js":start.length+" Startkarten der HTML";
+  return `<h2>Dev-<span class="grad">Modus</span></h2>
+  <div class="box"><div class="lbl">Editor</div>
+    <div class="mut">Karten, Presets und Vorauswahl bearbeiten und eine neue karten.js erzeugen.${ng?` · ${ng} Karten lokal geändert`:""}${ED.presets?" · Presets geändert":""}${ED.vor?" · Vorauswahl geändert":""}</div>
+    <button class="full" style="margin-top:10px" onclick="S.view='editor';render();scrollTo(0,0)">Editor öffnen</button></div>
+  <div class="box"><div class="lbl">Eigene Gewichtung</div>
+    <div class="mut">Rundenstufe / eine darunter / zwei+ darunter (überschreibt den Kartenmix)</div>
+    <div class="row" style="margin-top:8px">${[0,1,2].map(i=>`<input type="number" min="0" value="${W[i]}"
+      onchange="S.config.gewichte=gewichte().slice();S.config.gewichte[${i}]=Math.max(0,+this.value||0);S.config.mix='eigen'">`).join("")}</div>
+    <div class="lbl">Aktuelle Rundenstufe</div>
+    ${S.remote.rolle==="gast"?`<div class="mut">Die Stufe steuert das Gerät, das eingeladen hat.</div>`
+      :`<select onchange="S.game.stufe=this.value;S.game.stufeSeit=S.game.zug">${opt(SPIELSTUFEN.map(s=>[s,s]),S.game.stufe)}</select>`}</div>
+  <div class="box"><div class="lbl">karten.js</div>
+    <div class="mut">${esc(LADESTATUS||"Geladen.")} Klassisch: ${X_KARTEN.length} Karten · Solo: ${quelle(X.solo,START_SOLO)} · Remote: ${quelle(X.remote,START_REMOTE)} · ${Object.keys(X.tags||{}).length} Tags · ${Object.keys(X.paare||{}).length} Rollen · ${Object.keys(X.kategorien||{}).length} Kategorien · ${Object.keys(X.vorauswahl||{}).length} Vorauswahl-Schlüssel · ${Object.keys(X.presets||{}).length} Presets · ${Object.keys(X.rollen||{}).length} Rollen-Zuordnungen</div>
+    ${prem.length?`<div class="lbl">Premium freischalten (Test)</div><div class="chips">${prem.map(k=>`<label class="chip"><input type="checkbox"${S.frei.includes(k)?" checked":""}
+      onchange="S.frei=this.checked?[...S.frei,'${k}']:S.frei.filter(x=>x!=='${k}')"><span>${esc(D.kat[k].label||k)}</span></label>`).join("")}</div>`:""}</div>
+  <div class="box"><div class="lbl">Karten (${S.cards.length})</div>
+    ${Object.keys(MODI).map(m=>{const l=S.cards.filter(c=>imModus(c,m));
+      return `<div class="mut"><b>${esc(MODI[m].label)} (${l.length}):</b> ${SPIELSTUFEN.map(s=>s+" "+l.filter(c=>c.stufe===s).length).join(" · ")}</div>`;}).join("")}
+    ${S.extra.length?`<div class="mut">${S.extra.length} importiert</div>`:""}
+    <div class="lbl">Kartencheck</div>
+    <div class="mut"><b>Doppelte IDs:</b> ${listeK(ck.doppelt)}</div>
+    <div class="mut"><b>Personenzahl passt nicht zum Spielmodus:</b> ${listeK(ck.modusF)}</div>
+    <div class="mut"><b>Aufgabentyp unvollständig:</b> ${listeK(ck.artF)}</div>
+    <div class="mut"><b>Unbekannte Tags:</b> ${listeK(ck.unbekannt)}</div>
+    <div class="mut"><b>Rollen-Aktivität ohne rollen-Angabe:</b> ${listeK(ck.ohneRollen)}</div>
+    <div class="mut"><b>1-Personen-Karten mit _a/_p-Tag:</b> ${listeK(ck.soloRolle)}</div>
+    <div class="mut"><b>Kategorien mit unbekannten Einträgen:</b> ${liste(ck.katFehler)}</div>
+    <div class="mut"><b>Alte Pronomen (er/sie …):</b> ${listeK(ck.altPron)}</div>
+    <div class="lbl">Import (JSON)</div>
+    <div class="mut" style="margin-bottom:8px">Für Solo- oder Remote-Karten den Tag "solo" bzw. "remote" angeben.</div>
+    <textarea id="kartenIn" placeholder='[{"id":"X1","typ":"dare","stufe":"B","text":"... {partner} ...","romantisch":true,"tags":["massage"],"rollen":{"partner":{"tags":["spanking_p"]}}}]'></textarea>
+    <input type="file" accept=".json,.txt" onchange="datei(this,'kartenIn')" style="margin-top:8px">
+    <div class="btns"><button onclick="kartenImport(false)">Hinzufügen</button><button class="sec" onclick="kartenImport(true)">Alle ersetzen</button></div>
+    <button class="sec full" style="margin-top:8px" onclick="kartenReset()">Importe entfernen</button></div>
+  <div class="box"><div class="lbl">Spielstand</div>
+    <textarea id="stand"></textarea><input type="file" accept=".json,.txt" onchange="datei(this,'stand')" style="margin-top:8px">
+    <div class="btns"><button onclick="standExport()">Exportieren</button><button class="sec" onclick="standImport()">Importieren</button></div></div>
+  <div class="dock"><div class="in"><button class="sec full" onclick="S.view=S.vorDev;render()">Zurück</button></div></div>`;
+}
+
+// =====================================================================
+// RENDER
+// =====================================================================
+const VIEWS={modus:viewModus,datenschutz:viewDatenschutz,zustimmung:viewZustimmung,merkliste:viewMerkliste,remstart:viewRemstart,
+  lobby:viewLobby,warten:viewWarten,namen:viewNamen,einst:viewEinst,profil:viewProfil,spiel:viewSpiel,dev:viewDev,editor:viewEditor};
+function render(){
+  const h=S.hinweis;S.hinweis=null;
+  // Fokus merken: Nachrichten vom anderen Gerät können jederzeit ein Neuzeichnen auslösen
+  const a=document.activeElement,app=document.getElementById("app");
+  const fok=a&&a.id&&app.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)?{id:a.id,s:a.selectionStart,e:a.selectionEnd}:null;
+  const dev=["dev","editor"].includes(S.view);
+  app.innerHTML=(!dev?`<button class="gear" onclick="S.vorDev=S.view;S.view='dev';render()">⚙</button>`+netzLeiste():"")+
+    (h?`<div class="toast">${esc(h)}</div>`:"")+VIEWS[S.view]();
+  if(fok){const el=document.getElementById(fok.id);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(fok.s,fok.e);}catch(e){}}}
+  if(S.remote.rolle==="host"&&S.view==="spiel")sendeStand(h);
+}
+
+// Pfeiltasten blättern im Editor (nicht beim Tippen)
+document.addEventListener("keydown",e=>{
+  if(S.view!=="editor"||S.ed.tab!=="karten"||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==="ArrowLeft")edNav(-1);
+  if(e.key==="ArrowRight")edNav(1);
+});
+
+// START – ein Einladungslink (#r=…&k=…) führt direkt zur Zustimmung
+S.game=neuesSpiel();baueKarten();S.hinweis=LADESTATUS;S.players=[spielerObj(),spielerObj()];
+(function(){
+  const e=einlParse(location.hash);if(!e)return;
+  S.spielerJe.normal=S.players;S.players=[spielerObj(),spielerObj()];
+  S.spielmodus="remote";S.remote.einladung=e;S.view="zustimmung";
+})();
+render();
+</script>
 </body>
 </html>

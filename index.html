@@ -3423,5 +3423,63 @@ body.kompakt:not(.tippt):not(:has(.inter)) #chat.inline{flex-basis:calc(240px + 
   render();
 })();
 </script>
+<style>
+/* NACHTRAG 2: weiche Bewegung mit der Tastatur, mehr Abstand zwischen Karte und Chat */
+@property --vh{syntax:"<length>";inherits:true;initial-value:0px}
+@property --dock{syntax:"<length>";inherits:true;initial-value:0px}
+body.mitchat{transition:--vh .32s cubic-bezier(.25,.8,.3,1),--dock .32s cubic-bezier(.25,.8,.3,1)}
+/* iPad: Nachrichten blenden etwa eine Zeile früher aus */
+body.mitchat:not(.kompakt) #chat.inline{padding-top:48px}
+/* iPad: Knöpfe nebeneinander und immer gleich hoch, damit beim Tippen nichts springt */
+body.mitchat:not(.kompakt) .dock{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+body.mitchat:not(.kompakt) .dock::before{display:none}
+body.mitchat:not(.kompakt) .dock .in{display:flex;gap:8px}
+body.mitchat:not(.kompakt) .dock .in>*{flex:1;margin:0!important}
+body.mitchat:not(.kompakt) .dock button[onclick*="ueberspringen"]{display:block}
+</style>
+<script>
+(function(){
+  // Gemerkte Höhen je Bildschirmbreite: AUF = mit Tastatur, ZU = ohne
+  const AUF={},ZU={},HALT_MS=700;
+  let halt=0;
+  masse=function(){
+    const b=document.body,cl=b.classList,feld=tippFeld(),vv=window.visualViewport,inl=cl.contains("mitchat");
+    cl.toggle("tippt",!!feld&&S.view==="spiel");
+    cl.toggle("tchat",!!feld&&S.view==="spiel"&&feld.id==="chatIn");
+    const d=document.querySelector("#app .dock");
+    if(!vv||vv.scale<1.02){
+      let h=vv?vv.height:innerHeight;
+      const oben=vv?vv.offsetTop:0,w=innerWidth,klein=ZU[w]&&h<ZU[w]-120;
+      if(inl&&Date.now()<halt){
+        // Safari hat die neue Höhe noch nicht gemeldet: gemerkten Wert nehmen
+        if(feld&&!klein&&AUF[w])h=AUF[w];
+        else if(!feld&&klein)h=ZU[w];
+      }else if(!feld)ZU[w]=h;
+      else if(klein)AUF[w]=h;
+      else delete AUF[w]; // z. B. externe Tastatur
+      stil("--vh",h+"px");stil("--vt",oben+"px");
+      cl.toggle("kompakt",inl&&(w<KOMPAKT_BREITE||h<KOMPAKT_HOEHE));
+      const k=feld&&d&&!inl?d.getBoundingClientRect().bottom+KB-(oben+h):0;
+      KB=k>60?Math.round(k):0;
+      stil("--kb",KB+"px");
+    }
+    stil("--dock",(cl.contains("kompakt")?0:d?d.offsetHeight:20)+"px");
+  };
+  const los=()=>{halt=Date.now()+HALT_MS;masse();messen(HALT_MS+600);};
+  document.addEventListener("focusin",()=>{if(tippFeld())los();});
+  document.addEventListener("focusout",()=>setTimeout(()=>{if(!tippFeld())los();},40));
+
+  // Chatfeld selbst fokussieren, damit Safari die Seite nicht zusätzlich verschiebt
+  let y0=0;
+  document.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",e=>{
+    const f=e.target;
+    if(f.id!=="chatIn"||document.activeElement===f||!document.body.classList.contains("mitchat"))return;
+    if(Math.abs(e.changedTouches[0].clientY-y0)>10)return;
+    e.preventDefault();f.focus({preventScroll:true});
+  },{passive:false});
+  render();
+})();
+</script>
 </body>
 </html>

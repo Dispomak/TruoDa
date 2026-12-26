@@ -1885,7 +1885,7 @@ function kartenJs(){
 }
 function edExport(){S.ed.export=kartenJs();render();}
 function edDownload(){
-  const b=new Blob([kartenJs()],{type:"text/javascript"}),a=document.createElement("a");
+  const b=new Blob(["\ufeff"+kartenJs()],{type:"text/javascript;charset=utf-8"}),a=document.createElement("a");
   a.href=URL.createObjectURL(b);a.download="karten.js";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }

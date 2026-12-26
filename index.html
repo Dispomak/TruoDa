@@ -3368,5 +3368,60 @@ if(!sitzungLaden()){
 render();
 if(echt())verbinde();
 </script>
+<style>
+/* NACHTRAG 1: Stufe zurück als Symbol, mindestens 3 Chatzeilen, Eingabefeld fest am Boden */
+.kreihe{display:flex;align-items:center;gap:10px}
+#chat.inline>.row,#chat.inline>.chatmehr{flex:none}
+body.mitchat:not(.kompakt) #chat.inline{flex-basis:calc(max(250px,var(--vh,100dvh) * .34) + var(--dock,20px))}
+body.mitchat:not(.kompakt) #chat.inline:has(.chatmehr){flex-basis:calc(370px + var(--dock,20px))}
+body.mitchat:not(.kompakt) #chat.inline #chatListe{padding-top:28px}
+/* Handy: 3 Zeilen, solange weder Tastatur noch Aufgabe den Platz braucht */
+body.kompakt:not(.tippt):not(:has(.inter)) #chat.inline{flex-basis:calc(240px + env(safe-area-inset-bottom))}
+</style>
+<script>
+(function(){
+  // Stufe zurück: überall als Symbol in der Karte, immer mit Abfrage
+  VIEWS.spiel=function(){
+    const t=document.createElement("template");t.innerHTML=viewSpiel();
+    const q=s=>t.content.querySelector(s);
+    const alt=q(`.dock button[onclick*="safeword"]`),oben=q(".feld .karte .top");
+    if(alt&&oben){
+      alt.remove();
+      const reihe=document.createElement("span");reihe.className="kreihe";
+      reihe.append(oben.querySelector(".badge"));
+      reihe.insertAdjacentHTML("beforeend",`<button class="sec warn ico" aria-label="Stufe zurück" onclick="tue('safeword')">${IKON.runter}</button>`);
+      oben.append(reihe);
+      const neu=q(`.dock button[onclick*="ueberspringen"]`);
+      if(neu){neu.classList.add("full");neu.style.marginTop="8px";neu.parentElement.replaceWith(neu);}
+      const dock=q(".dock");if(dock&&!dock.querySelector("button"))dock.remove();
+    }
+    t.content.querySelectorAll(`[onclick="tue('safeword')"]`).forEach(b=>b.setAttribute("onclick","stufeFragen()"));
+    return t.innerHTML;
+  };
+  window.stufeFragen=function(){
+    if(VE.an)vibErlauben(false); // laufende Vibration stoppt schon beim Antippen
+    if(document.activeElement)document.activeElement.blur();
+    const s=S.remote.rolle==="gast"?S.remote.stand:S.game,i=SPIELSTUFEN.indexOf(s.stufe);
+    dialog(`<h2>Stufe zurück?</h2>
+      <p class="mut">${i>0?`Es geht weiter mit Stufe ${SPIELSTUFEN[i-1]} · ${STUFEN_NAME[SPIELSTUFEN[i-1]]}.`:"Ihr seid schon auf der niedrigsten Stufe."} Die aktuelle Karte wird verworfen.</p>
+      <button class="full" onclick="stufeOk(${ALT_NR})">Stufe zurück</button>
+      <button class="sec full" onclick="dialogZu()">Fenster schließen</button>`);
+  };
+  window.stufeOk=function(nr){
+    dialogZu();
+    if(nr===ALT_NR)return tue("safeword");
+    S.hinweis="Die Karte hat inzwischen gewechselt.";render();
+  };
+  // Remote-Spiel: Nur Karte und Chatverlauf scrollen, nie die ganze Seite
+  document.addEventListener("touchmove",e=>{
+    if(!document.body.classList.contains("mitchat")||e.touches.length>1)return;
+    if(e.target.closest("#menuDlg,#bildschau,input[type=range]"))return;
+    for(let el=e.target;el&&el!==document.body;el=el.parentElement)
+      if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return;
+    if(e.cancelable)e.preventDefault();
+  },{passive:false});
+  render();
+})();
+</script>
 </body>
 </html>

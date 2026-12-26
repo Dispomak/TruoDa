@@ -3481,5 +3481,78 @@ body.mitchat:not(.kompakt) .dock button[onclick*="ueberspringen"]{display:block}
   render();
 })();
 </script>
+<style>
+/* NACHTRAG 3: Querformat im Remote-Spiel – links Spielfeld, rechts Chat
+   quer = zwei Spalten · eng = wenig Höhe (✓ statt „Erledigt“) · flach = kaum Höhe (iPhone quer mit Tastatur) */
+body.quer{--rand:20px;--chatb:45%;flex-direction:row;align-items:stretch}
+body.quer main{flex:1 1 0;width:auto;min-width:0;padding-left:max(20px,env(safe-area-inset-left))}
+body.quer .gear{right:calc(var(--chatb) + 16px)}
+body.quer .toast{right:calc(var(--chatb) + 72px)}
+body.quer #chat.inline{flex:0 0 var(--chatb)!important;width:auto;min-width:0;border-left:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 20px}
+body.quer.tippt #chat.inline{padding-bottom:10px}
+body.quer.tippt:not(.tchat) #chat.inline{display:flex}
+/* Karte: Leerraum schrumpft zuerst, dann scrollt der Text */
+body.quer:not(.eng) .feld .karte,body.quer:not(.eng) .karte.leer{min-height:calc(var(--vh,100dvh) * .28)}
+body.quer .feld .big,body.quer.tchat .feld .big{font-size:1.3rem}
+body.quer.tchat .rolle{max-height:none}
+body.quer.tchat .prog{display:flex}
+body.quer.tchat:not(.eng) .feld .kfuss{display:block}
+body.quer:not(.eng) button.nurT{display:none!important}
+body.quer .vpad{width:min(34vw,calc(var(--vh,100dvh) * .4),260px)}
+/* Wenig Höhe */
+body.quer.eng .kfuss{display:none}
+body.quer.eng button.nurT{display:flex!important}
+body.quer.eng .feld .big{font-size:1.1rem}
+/* Kaum Höhe */
+body.quer.flach .netz,body.quer.flach .prog,body.quer.flach .gear,body.quer.flach .chatmehr{display:none}
+body.quer.flach main{padding-top:4px;padding-bottom:4px}
+body.quer.flach #chat.inline{padding-top:2px;padding-bottom:4px}
+body.quer.flach .kkopf{padding-top:2px;padding-bottom:0}
+body.quer.flach button.ico{width:38px;height:38px;min-height:38px}
+body.quer.flach .feld .big{font-size:1rem;line-height:1.3}
+body.quer.flach .karte.leer{padding:6px 12px}
+</style>
+<script>
+(function(){
+  const QUER_BREITE=660,QUER_FAKTOR=1.15,ENG_HOEHE=420,FLACH_HOEHE=230,HALT_MS=700;
+  const AUF={},ZU={};           // gemerkte Höhen je Bildschirmbreite: mit / ohne Tastatur
+  let halt=0;
+  // Ersetzt masse() aus Nachtrag 2 und ergänzt das Querformat
+  masse=function(){
+    const b=document.body,cl=b.classList,feld=tippFeld(),vv=window.visualViewport,inl=cl.contains("mitchat");
+    cl.toggle("tippt",!!feld&&S.view==="spiel");
+    cl.toggle("tchat",!!feld&&S.view==="spiel"&&feld.id==="chatIn");
+    const d=document.querySelector("#app .dock");
+    if(!vv||vv.scale<1.02){
+      let h=vv?vv.height:innerHeight;
+      const oben=vv?vv.offsetTop:0,w=innerWidth,klein=ZU[w]&&h<ZU[w]-120;
+      if(Date.now()<halt){
+        // Safari hat die neue Höhe noch nicht gemeldet: gemerkten Wert nehmen
+        if(inl&&feld&&!klein&&AUF[w])h=AUF[w];
+        else if(inl&&!feld&&klein)h=ZU[w];
+      }else if(!feld)ZU[w]=h;
+      else if(klein)AUF[w]=h;
+      else delete AUF[w];       // z. B. externe Tastatur
+      stil("--vh",h+"px");stil("--vt",oben+"px");
+      // Querformat immer anhand der Höhe OHNE Tastatur bestimmen
+      const voll=ZU[w]||Math.max(h,innerHeight),quer=inl&&w>=QUER_BREITE&&w>voll*QUER_FAKTOR;
+      cl.toggle("quer",quer);
+      cl.toggle("eng",quer&&h<ENG_HOEHE);
+      cl.toggle("flach",quer&&h<FLACH_HOEHE);
+      cl.toggle("kompakt",quer||(inl&&(w<KOMPAKT_BREITE||h<KOMPAKT_HOEHE)));
+      const k=feld&&d&&!inl?d.getBoundingClientRect().bottom+KB-(oben+h):0;
+      KB=k>60?Math.round(k):0;
+      stil("--kb",KB+"px");
+    }
+    stil("--dock",(cl.contains("kompakt")?0:d?d.offsetHeight:20)+"px");
+  };
+  // Läuft vor den Listenern aus Nachtrag 2 (capture), damit der gemerkte Wert sofort gilt
+  const los=()=>{if(tippFeld())halt=Date.now()+HALT_MS;};
+  document.addEventListener("focusin",los,true);
+  document.addEventListener("focusout",()=>{halt=Date.now()+HALT_MS;},true);
+  render();
+})();
+</script>
 </body>
 </html>

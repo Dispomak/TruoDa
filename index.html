@@ -3554,5 +3554,26 @@ body.quer.flach .karte.leer{padding:6px 12px}
   render();
 })();
 </script>
+<style>
+/* NACHTRAG 4: iPad hoch im Remote-Spiel – Timer und Aufgaben in der Karte wie auf dem Handy */
+body.mitchat:not(.kompakt) main{display:flex;flex-direction:column;overflow:hidden}
+body.mitchat:not(.kompakt) main>*{flex:none}
+body.mitchat:not(.kompakt) main>.karte.leer{flex:0 1 auto}
+body.mitchat:not(.kompakt) main>.feld{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;overflow:hidden;border-radius:26px;
+  background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line);border-top:4px solid var(--c);
+  box-shadow:0 24px 60px -24px var(--c)}
+body.mitchat:not(.kompakt) .rolle{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+body.mitchat:not(.kompakt) .feld .karte{border:0;border-radius:0;background:none;box-shadow:none}
+body.mitchat:not(.kompakt) .feld .box{margin:0;padding:12px 22px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+/* Timer in einer Zeile */
+body.mitchat:not(.kompakt) #timBox{flex:none}
+body.mitchat:not(.kompakt) .timer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:left}
+body.mitchat:not(.kompakt) .zeit{font-size:1.8rem;flex:1}
+body.mitchat:not(.kompakt) .timer .btns{flex:none}
+body.mitchat:not(.kompakt) .timer .btns button{padding:8px 20px}
+body.mitchat:not(.kompakt) .balken{order:3;flex:0 0 100%;height:4px;margin:0}
+body.mitchat .timer .nurK{display:inline!important}
+body.mitchat .timer .nurB{display:none!important}
+</style>
 </body>
 </html>

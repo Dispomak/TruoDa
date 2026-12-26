@@ -3564,5 +3564,76 @@ function kartePlus(ids, o) {
     tagNeu,tagUnbekannt,tagLabel,tagKat,tagUmbenennen,tagLoeschen});
 })();
 </script>
+<style>
+/* Tippen: Erledigt und Safeword kompakt nebeneinander */
+body.tippt .dock button{display:block!important;padding-left:10px;padding-right:10px}
+body.tippt .dock button[onclick*="ueberspringen"]{display:none!important}
+body.tippt .dock .in{display:flex;gap:8px}
+body.tippt .dock .in>*{flex:1;margin:0!important}
+/* Remote-Spiel: oben scrollen Karte und Werkzeuge, unten bleibt fester Platz für den Chat */
+body.mitchat{--kb:0px!important;position:fixed;left:0;right:0;top:var(--vt,0px);
+  height:var(--vh,100dvh);min-height:0;overflow:hidden}
+body.mitchat main{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:8px}
+body.mitchat .dock{position:absolute;transform:none;padding-top:10px}
+body.mitchat.tippt .dock{padding-bottom:8px}
+body.mitchat #chat.inline{flex:1 0 calc(max(130px,var(--vh,100dvh)*.34) + var(--dock,20px));min-height:0;
+  padding-top:6px;padding-bottom:calc(var(--dock,20px) + 4px)}
+body.mitchat #chat.inline:has(.chatmehr){flex-basis:calc(250px + var(--dock,20px))}
+body.mitchat #chat.inline #chatListe{padding-top:14px;
+  -webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}
+body.mitchat .karte{min-height:0;padding:16px 18px}
+body.mitchat .prog{margin-bottom:12px}
+body.mitchat .vpad{width:min(56vw,28vh,220px)}
+/* Statuszeile: immer gleich hoch */
+body.mitchat .netz{height:44px;margin-bottom:6px}
+body.mitchat .netz .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script>
+// 6) RUHIGES REMOTE-LAYOUT
+(function(){
+  const app=document.getElementById("app");
+  let gezeigt=null,altNr=0,war=null;
+
+  // Während der Neuversuche bleibt der Text gleich
+  const leisteAlt=netzLeiste;
+  netzLeiste=function(){
+    if(!echt())return leisteAlt();
+    const r=S.remote;
+    if(r.status==="offen"){war=r;return leisteAlt();}
+    if(war!==r&&S.view!=="spiel")return leisteAlt();
+    const b=r.rolle==="host"?`<button class="sec frei" onclick="linkTeilen()">Link</button>`
+      :`<button class="sec frei" onclick="neuVerbinden()">Neu verbinden</button>`;
+    return `<div class="netz"><span class="punkt"></span><span class="t">${esc(anzeige(anderer()))} getrennt, verbinde neu …</span>${b}
+      <button class="sec frei" onclick="chatAuf()">Chat<span id="chatZ">${CH.neu?" ("+CH.neu+")":""}</span></button></div>`;
+  };
+  // Statuswechsel zeichnet nur die Statuszeile neu
+  setStatus=function(s,fehler=""){
+    S.remote.status=s;S.remote.fehler=fehler;
+    if(!echt()||gezeigt!==S.view)return render();
+    const el=app.querySelector(".netz");
+    if(el)el.outerHTML=netzLeiste();
+  };
+  // Scrollposition halten, bei neuer Karte nach oben
+  const renderAlt6=render;
+  render=function(){
+    const y=app.scrollTop;
+    renderAlt6();gezeigt=S.view;
+    const k=S.remote.rolle==="gast"?S.remote.stand&&S.remote.stand.karte:S.aktuell,nr=k?k.nr:0;
+    app.scrollTop=nr===altNr?y:0;altNr=nr;
+  };
+  // Neueste Nachricht bleibt sichtbar, wenn sich der Platz ändert
+  if(window.ResizeObserver)new ResizeObserver(()=>{
+    const l=document.getElementById("chatListe");if(l)l.scrollTop=l.scrollHeight;
+  }).observe(document.getElementById("chat"));
+  // Tastatur: mehrfach nachmessen, weil manche Browser spät melden
+  document.addEventListener("focusin",e=>{
+    [200,400,700].forEach(ms=>setTimeout(masse,ms));
+    if(app.contains(e.target)&&/INPUT|TEXTAREA/.test(e.target.tagName))
+      setTimeout(()=>{if(document.body.classList.contains("mitchat"))e.target.scrollIntoView({block:"nearest"});},420);
+  });
+  render();
+})();
+</script>
 </body>
 </html>

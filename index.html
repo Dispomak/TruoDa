@@ -3575,5 +3575,33 @@ body.mitchat:not(.kompakt) .balken{order:3;flex:0 0 100%;height:4px;margin:0}
 body.mitchat .timer .nurK{display:inline!important}
 body.mitchat .timer .nurB{display:none!important}
 </style>
+<style>
+/* NACHTRAG 5: Würfelergebnis passt sich der Textlänge an */
+.wurf{font-size:1.7rem;line-height:1.35;margin:4px 0}
+.wurf.mittel{font-size:1.4rem}
+.wurf.lang{font-size:1.15rem}
+.wurf span{display:inline-block;max-width:100%}
+</style>
+<script>
+(function(){
+  const alt=viewAufgabe;
+  viewAufgabe=function(s,ichId){
+    const k=s.karte;
+    if(k.art!=="wuerfel"||!k.wurf)return alt(s,ichId);
+    const n=k.wurf.join("").length,letzter=k.wurf.length-1;
+    return `<div class="gross wurf${n>45?" lang":n>24?" mittel":""}">${k.wurf.map((x,i)=>
+      `<span>${esc(x)}${i<letzter?" ·":""}</span>`).join(" ")}</div>`;
+  };
+  render();
+})();
+</script>
+<style>
+/* OPTIONAL: Tierlist – Begriffe oben, bleiben beim Scrollen sichtbar */
+.inter:has(>.tier):has(>button){display:flex;flex-direction:column}
+.inter:has(>.tier):has(>button)>*{flex:none}
+.inter:has(>.tier):has(>button)>.mut{order:-2}
+.inter:has(>.tier):has(>button)>.chips{order:-1;position:sticky;top:0;z-index:2;margin:0 0 8px!important;padding:8px 0;background:var(--card)}
+.inter:has(>.tier)>.chips:empty{display:none}
+</style>
 </body>
 </html>

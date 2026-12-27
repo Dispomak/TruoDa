@@ -52,6 +52,7 @@ const TAGS = {
   squirting:     "Squirting",  // 4 Karten
   nudes:         "Nudes",  // 13 Karten
   porno:         "Porno / Video",  // 3 Karten
+//[VIB_TAG]:"Vibration aus der Ferne"
 
 };
 
@@ -91,7 +92,7 @@ const KATEGORIEN = {
   zuschauer:    {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
   grenzbereich: {label: "Grenzbereich", tags: ["degradation", "choking"], premium: true},
   ausziehen:    {label: "Ausziehen", tags: ["ausziehen", "kleidung"]},
-  fern:         {label:"Fernsteuerung",tags:[VIB_TAG],nur:["remote"]} // bewusst nicht vorausgewählt
+  // fern:         {label:"Fernsteuerung",tags:[VIB_TAG],nur:["remote"]} // bewusst nicht vorausgewählt
 };
 
 // ======================================================================

@@ -91,6 +91,7 @@ const KATEGORIEN = {
   zuschauer:    {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
   grenzbereich: {label: "Grenzbereich", tags: ["degradation", "choking"], premium: true},
   ausziehen:    {label: "Ausziehen", tags: ["ausziehen", "kleidung"]},
+  fern:         {label:"Fernsteuerung",tags:[VIB_TAG],nur:["remote"]} // bewusst nicht vorausgewählt
 };
 
 // ======================================================================

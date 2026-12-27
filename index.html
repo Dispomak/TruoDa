@@ -451,16 +451,7 @@ const PAAR_HINWEIS={
 //   interesse= frau/mann/nonbinaer oder * (irgendwer)
 // Standard-Vorauswahl der HTML; ein gleicher Schlüssel in karten.js ERSETZT diesen Eintrag.
 const VOR_STD={
-  alle:["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe"],
-  solo:["kleidung","stimme","massage","beruehren","intime_fragen","masturbation"],
-  remote:["kleidung","stimme","blickkontakt","beruehren","intime_fragen","massage"],
-  "vulva>mann":["petting","stellungen","oral","finger","vaginal_p"],
-  "penis>frau":["petting","stellungen","oral","finger","vaginal_a"],
-  "vulva>frau":["petting","oral","finger"],
-  "penis>mann":["petting","stellungen","oral","finger","anal"],
-  "*>nonbinaer":["petting","oral","finger"],
-  "offen>*":["petting","oral","finger"],
-  "strapon>frau":["vaginal_a"]
+
 };
 
 // Basisdaten (werden durch karten.js ergänzt)
@@ -470,24 +461,19 @@ const D={
   // Rollenpaare. a/p = nötiger Körper für Geben/Empfangen (gilt nicht bei „Keine Angabe";
   // „penis" ist auch mit Strap-on erfüllt). karten.js ergänzt pro Eintrag; "p":null entfernt eine Vorgabe.
   paare:{
-    oral:{label:"Oral"},finger:{label:"Finger"},vaginal:{label:"Vaginal",a:"penis",p:"vulva"},
-    anal:{label:"Anal"},spanking:{label:"Spanking"},bondage:{label:"Bondage"},dominanz:{label:"Dominanz"}
+    
   },
-  alias:{fingerspiele:"finger",domination:"dominanz_a",submission:"dominanz_p"},
+  alias:{
+    
+  },
   // Überkategorien: tags = Tag-Keys, Paar-Keys (beide Rollen) oder einzelne Rollen (x_a / x_p)
   // premium:true = gesperrt bis zur Freischaltung · nur:["solo"] = nur in diesen Spielmodi sichtbar
   kat:{
-    basics:{label:"Basics",tags:["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe"]},
-    vorspiel:{label:"Vorspiel",tags:["petting","reibung","finger","masturbation","dirty_talk"]},
-    oral:{label:"Oral",tags:["oral"]},
-    sex:{label:"Sex",tags:["vaginal","stellungen","creampie"]},
-    hoehepunkt:{label:"Höhepunkt-Spiele",tags:["orgasmus","edging","ruined"]},
-    anal:{label:"Anal",tags:["anal"]},
-    toys:{label:"Toys",tags:["toys"]},
-    kink:{label:"Kink",tags:["spanking","bondage","dominanz"]},
-    fern:{label:"Fernsteuerung",tags:[VIB_TAG],nur:["remote"]} // bewusst nicht vorausgewählt
+
   },
-  vor:{...VOR_STD}
+  vor:{
+    
+  }
 };
 
 const MIX={strikt:"Nur aktuelle Stufe",fokus:"Fokussiert",ausgewogen:"Ausgewogen",gemischt:"Gemischt"};

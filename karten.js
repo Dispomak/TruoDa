@@ -52,7 +52,7 @@ const TAGS = {
   squirting:     "Squirting",  // 4 Karten
   nudes:         "Nudes",  // 13 Karten
   porno:         "Porno / Video",  // 3 Karten
-//[VIB_TAG]:"Vibration aus der Ferne"
+  [VIB_TAG]:     "Vibration aus der Ferne",
 
 };
 

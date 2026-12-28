@@ -1,8 +1,8 @@
 // ======================================================================
 // KARTEN.JS für Wahrheit oder Pflicht
-// Erzeugt vom Karten-Editor am 28.12.2026, 12:48:21
+// Erzeugt vom Karten-Editor am 28.12.2026, 13:47:51
 // Klassisch: 319 Karten
-// Solo: 22 Karten
+// Solo: 31 Karten
 // Remote: 591 Karten
 //
 // Aufbau einer Karte (hinten Fehlendes = Standardwert):
@@ -26,7 +26,7 @@ const TAGS = {
   naehe:         "Nähe",  // 0 Karten
   petting:       "Petting",  // 15 Karten
   reibung:       "Reibung",  // 18 Karten
-  masturbation:  "Masturbation",  // 135 Karten
+  masturbation:  "Masturbation",  // 139 Karten
   stellungen:    "Stellungen",  // 48 Karten
   dirty_talk:    "Dirty Talk",  // 61 Karten
   praise:        "Lob",  // 0 Karten
@@ -35,7 +35,7 @@ const TAGS = {
   orgasmus:      "Orgasmus",  // 92 Karten
   edging:        "Edging",  // 40 Karten
   ruined:        "Ruined Orgasm",  // 3 Karten
-  toys:          "Toys",  // 7 Karten
+  toys:          "Toys",  // 5 Karten
   creampie:      "Creampie",  // 0 Karten
   facesitting:   "Facesitting",  // 2 Karten
   deepthroat:    "Deepthroat",  // 0 Karten
@@ -48,12 +48,12 @@ const TAGS = {
   overstim:      "Überstimulation",  // 0 Karten
   rimming:       "Rimming",  // 8 Karten
   squirting:     "Squirting",  // 4 Karten
-  nudes:         "Nudes",  // 13 Karten
+  nudes:         "Nudes",  // 14 Karten
   porno:         "Porno / Video",  // 3 Karten
   nacktheit:     "Nacktheit",  // 44 Karten
-  dildo:         "Dildo",  // 0 Karten
-  vibrator:      "Vibrator",  // 0 Karten
-  plug:          "Buttplug",  // 0 Karten
+  dildo:         "Dildo",  // 2 Karten
+  vibrator:      "Vibrator",  // 1 Karten
+  plug:          "Buttplug",  // 1 Karten
   masturbator:   "Masturbator",  // 0 Karten
   handschellen:  "Handschellen",  // 0 Karten
 };
@@ -65,8 +65,8 @@ const TAGS = {
 const PAARE = {
   oral:        {label: "Oral"},  // 55 Karten
   finger:      {label: "Finger"},  // 24 Karten
-  vaginal:     {label: "Vaginal", p: "vulva"},  // 51 Karten
-  anal:        {label: "Anal", a: "penis"},  // 6 Karten
+  vaginal:     {label: "Vaginal", p: "vulva"},  // 54 Karten
+  anal:        {label: "Anal", a: "penis"},  // 9 Karten
   spanking:    {label: "Spanking"},  // 16 Karten
   bondage:     {label: "Bondage", a_lbl: "fessle", p_lbl: "werde gefesselt"},  // 8 Karten
   dominanz:    {label: "Dominanz", a_lbl: "dominant", p_lbl: "devot"},  // 43 Karten
@@ -87,14 +87,14 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  vorspiel:     {tags: ["gentle", "praise", "marking", "teasing"]},
-  oral:         {tags: ["facesitting", "deepthroat", "rimming"]},
-  hoehepunkt:   {tags: ["overstim", "squirting"]},
-  kink:         {tags: ["rough", "hairpulling"]},
-  zuschauer:    {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
-  bdsm: {label: "BDSM", tags: ["degradation", "choking"], premium: true},
-  ausziehen:    {label: "Ausziehen", tags: ["nacktheit"]},
-  toys:         {label: "Toys"},
+  vorspiel:   {tags: ["gentle", "praise", "marking", "teasing"]},
+  oral:       {tags: ["facesitting", "deepthroat", "rimming"]},
+  hoehepunkt: {tags: ["overstim", "squirting"]},
+  kink:       {tags: ["rough", "hairpulling"]},
+  zuschauer:  {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
+  bdsm:       {label: "BDSM", tags: ["degradation", "choking"], premium: true},
+  ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
+  toys:       {label: "Toys"},
 };
 
 // ======================================================================
@@ -478,7 +478,7 @@ const KARTEN = [
 ];
 
 // ======================================================================
-// KARTEN_SOLO: Solo (22)
+// KARTEN_SOLO: Solo (31)
 // Der Tag "solo" wird beim Laden automatisch ergänzt.
 // ======================================================================
 const KARTEN_SOLO = [
@@ -501,6 +501,10 @@ const KARTEN_SOLO = [
   KX({art: "regler", items: ["gar nicht", "kaum auszuhalten"]},
      "STB5", "truth", "B", "Wie sehr kribbelt es gerade?", false, ["intime_fragen"]),
 
+  // ---------- Wahrheit D · Intim+ (1) ----------
+  KX({art: "regler"},
+     "STD1", "truth", "D", "Wie sehr möchtest du gerade gefickt werden?"),
+
   // ---------- Pflicht A · Warm-up (6) ----------
   K("SDA1", "dare", "A", "Stell dich vor den Spiegel und sag dir laut drei ehrliche Komplimente.", false, ["stimme"]),
   K("SDA2", "dare", "A", "Dimm das Licht und mach einen Song an, der dich in Stimmung bringt."),
@@ -518,6 +522,21 @@ const KARTEN_SOLO = [
   K("SDB4", "dare", "B", "Schreib die Nachricht, die du jetzt gern bekommen würdest. Abschicken musst du sie nicht.", false, ["intime_fragen"]),
   KX({art: "wuerfel", items: ["Streichle|Massiere", "Nacken|Hals|Unterarm|Schultern", "20 Sekunden|30 Sekunden|60 Sekunden"]},
      "SDB5", "dare", "B", "Würfle, was du dir jetzt gönnst.", false, ["beruehren"]),
+
+  // ---------- Pflicht D · Intim+ (8) ----------
+  KX({timer: 60},
+     "SDD1", "dare", "D", "Stimuliere 60 Sekunden mit einem Vibrator deine Klitoris. ", false, ["masturbation", "vibrator"]),
+  K("SDD2", "dare", "D", "Mach es dir 40 Sekunden mit einem Dildo. ", false, ["dildo", "vaginal|anal"]),
+  K("SDD3", "dare", "D", "Umfasse mit Zeige- & Mittelfinger seitlich deine Klitoris. Lass die Finger nun so vor und zurück gleiten, als ob du dir einen runterholst. ", false, ["masturbation"]),
+  K("SDD4", "dare", "D", "Setze dich mit gespreizten Beinen vor einen Spiegel und beobachte dich darin 60 Sekunden lang beim masturbieren. ", false, ["masturbation"]),
+  KX({timer: 60},
+     "SDD5", "dare", "D", "Knie dich in doggy und mach es dir 60 Sekunden selbst. Stell dabei dein Handy mit gedrehter Kamera vor dich und beobachte dich selbst. Traust du dich, auf Aufnahme zu drücken?", false, ["masturbation", "vaginal|anal"]),
+  KX({timer: 30},
+     "SDD6", "dare", "D", "Umgreife deinen Schwanz mit einer Hand, während du mit der Hanfläche der anderen über deine Eichel streichst. Gleitgel empfohlen. ", false, ["masturbation"]),
+  KX({art: "story", saetze: 1},
+     "SDD7", "dare", "D", "Stell dir vor dein Crush liegt neben dir. Was würdest du gerade am liebsten tun? Schreib es auf!"),
+  KX({timer: 0},
+     "SDD8", "dare", "D", "Film dich 30 Sekunde beim masturbieren. Fällt dir jemand ein, der das Video gerne sehen würde? Traust du dich, es abzuschicken? \n(Aber frag vorher nach!)", false, ["nudes"]),
 ];
 
 // ======================================================================
@@ -1120,7 +1139,7 @@ const KARTEN_REMOTE = [
   K("RDD11", "dare", "D", "Leg das Handy neben dich und mach es dir. {partner} bekommt 20 Sekunden Ton, ohne ein einziges Wort.", true, ["masturbation", "stimme"]),
   K("RDD12", "dare", "D", "Auf die Knie, Gesicht ins Kissen. Mach es dir eine Minute lang, als stünde {partner} hinter dir.", true, ["masturbation"]),
   K("RDD13", "dare", "D", "Berichte {partner} in drei kurzen Nachrichten live, was deine andere Hand macht. Aufhören gilt nicht.", true, ["masturbation", "dirty_talk"]),
-  K("RDD14", "dare", "D", "Setz dir mit viel Gleitgel einen Plug ein und spiel damit weiter. {partner} darf jederzeit fragen, wie er sitzt.", true, ["toys"]),
+  K("RDD14", "dare", "D", "Setz dir mit viel Gleitgel einen Plug ein und spiel damit weiter. {partner} darf jederzeit fragen, wie er sitzt.", true),
   K("RDD15", "dare", "D", "Bind dir locker die Knöchel zusammen und mach es dir trotzdem, bis {partner} stopp schreibt.", true, ["bondage", "masturbation"]),
   K("RDD16", "dare", "D", "Setz dir Klammern an die Brustwarzen und mach es dir 30 Sekunden lang. Danach gibt {partner} sie frei.", true, ["masturbation", "beruehren"]),
   K("RDD17", "dare", "D", "Reite ein Kissen oder ein Toy, bis du außer Atem bist, und erzähl {partner} per Sprachnachricht, wie es war.", true, ["masturbation", "reibung", "stimme"]),
@@ -1154,7 +1173,8 @@ const KARTEN_REMOTE = [
   K("RDD41", "dare", "D", "Zieh auf dem Rücken die Knie zur Brust und mach es dir so 60 Sekunden lang. Sag {partner}, was in der Haltung anders ist.", true, ["masturbation"]),
   K("RDD42", "dare", "D", "Beschreib {partner} in fünf Sätzen, wie du {partner:ihn} mit dem Mund verwöhnst: Anfang, Zunge, Hände, Tempo, Ende.", true, ["oral", "dirty_talk"]),
   K("RDD43", "dare", "D", "Schreib {partner} vor, wie ihr es jetzt treiben würdet: Stellung, Tiefe, Tempo und wer das Sagen hat.", true, ["dirty_talk"]),
-  K("RDD44", "dare", "D", "{spieler|vulva:Führ ein Toy ein und lass es reglos in dir|penis:Umfass die Peniswurzel fest wie ein Ring und halt still|sonst:Leg ein Toy an und halt es ganz still}, bis {partner} dir drei Fragen gestellt hat.", true, ["toys", "masturbation"]),
+  KX({timer: 60},
+     "RDD44", "dare", "D", "Lass dir von {partner} einen Dildo einführen und es dir 60 Sekunden von {partner:ihm} besorgen. ", true, ["vaginal|anal"]),
   K("RDD45", "dare", "D", "Bring dich auf acht von zehn und halt das 30 Sekunden. {partner} entscheidet: runter auf vier oder rauf auf neun.", true, ["masturbation", "edging"]),
   K("RDD46", "dare", "D", "Eine Hand an die Brustwarze, eine zwischen die Beine, beide im selben Takt. Nach einer Minute fragt {partner}, welche du zuerst wegnehmen würdest.", true, ["masturbation"]),
   K("RDD47", "dare", "D", "Reib dich 45 Sekunden lang ohne Hände an der Matratzenkante. {partner} bekommt drei Wörter dazu.", true, ["reibung", "masturbation"]),
@@ -1366,7 +1386,7 @@ const ROLLEN = {
   DD65:  {spieler: {tags: ["vaginal_p|anal_p"]}, partner: {tags: ["vaginal_a|anal_a"]}, partner2: {tags: ["vaginal_a|anal_a"]}},
   RDD6:  {spieler: {tags: ["dominanz_p"]}, partner: {tags: ["dominanz_a"]}},
   RDD8:  {spieler: {tags: ["dominanz_p"]}, partner: {tags: ["dominanz_a"]}},
-  RDD14: {spieler: {tags: ["anal_p"]}},
+  RDD14: {spieler: {tags: ["anal_p", "plug"]}},
   RDD15: {spieler: {tags: ["bondage_p"]}, partner: {tags: ["bondage_a"]}},
   RDD19: {spieler: {tags: ["spanking_p"]}, partner: {tags: ["spanking_a"]}},
   RDD22: {spieler: {tags: ["dominanz_a"]}, partner: {tags: ["dominanz_p"]}},
@@ -1374,11 +1394,17 @@ const ROLLEN = {
   RDD31: {spieler: {tags: ["dominanz_p"]}, partner: {tags: ["dominanz_a"]}},
   RDD36: {spieler: {tags: ["anal_p"]}},
   RDD42: {spieler: {tags: ["oral_a"]}, partner: {tags: ["oral_p"]}},
+  RDD44: {spieler: {tags: ["dildo", "vaginal_p|anal_p"]}, partner: {tags: ["vaginal_a|anal_a"]}},
   RDD50: {spieler: {tags: ["dominanz_a"]}, partner: {tags: ["dominanz_p"]}},
   RDD52: {spieler: {tags: ["oral_a"]}, partner: {tags: ["oral_p"]}},
   RDD67: {spieler: {tags: ["anal_p"]}},
   RDD72: {spieler: {tags: ["finger_a"]}, partner: {tags: ["finger_p"]}},
   RDD93: {spieler: {tags: ["dominanz_p"]}, partner: {tags: ["dominanz_a"]}},
+  SDD1:  {spieler: {koerper: "vulva"}},
+  SDD2:  {spieler: {tags: ["vaginal_p|anal_p"]}},
+  SDD3:  {spieler: {koerper: "vulva"}},
+  SDD5:  {spieler: {tags: ["vaginal_p|anal_p"]}},
+  SDD6:  {spieler: {koerper: "penis"}},
 
   // ---------- Pflicht E ----------
   DE1:   {spieler: {tags: ["oral_a", "finger_a"]}, partner: {tags: ["oral_p", "finger_p"]}},

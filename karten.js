@@ -1,6 +1,6 @@
 // ======================================================================
 // KARTEN.JS für Wahrheit oder Pflicht
-// Erzeugt vom Karten-Editor am 26.12.2026, 01:29:32
+// Erzeugt vom Karten-Editor am 28.12.2026, 12:48:21
 // Klassisch: 319 Karten
 // Solo: 22 Karten
 // Remote: 591 Karten
@@ -19,12 +19,11 @@
 const TAGS = {
   kuessen:       "Küssen",  // 23 Karten
   massage:       "Massage",  // 10 Karten
-  kleidung:      "Kleidung",  // 32 Karten
   beruehren:     "Berührungen",  // 56 Karten
   intime_fragen: "Intime Fragen",  // 374 Karten
   blickkontakt:  "Blickkontakt",  // 4 Karten
   stimme:        "Stimme",  // 34 Karten
-  naehe:         "Nähe",  // 3 Karten
+  naehe:         "Nähe",  // 0 Karten
   petting:       "Petting",  // 15 Karten
   reibung:       "Reibung",  // 18 Karten
   masturbation:  "Masturbation",  // 135 Karten
@@ -33,7 +32,6 @@ const TAGS = {
   praise:        "Lob",  // 0 Karten
   marking:       "Markieren",  // 0 Karten
   teasing:       "Teasing",  // 87 Karten
-  ausziehen:     "Ausziehen",  // 26 Karten
   orgasmus:      "Orgasmus",  // 92 Karten
   edging:        "Edging",  // 40 Karten
   ruined:        "Ruined Orgasm",  // 3 Karten
@@ -46,14 +44,18 @@ const TAGS = {
   public:        "Vor anderen",  // 11 Karten
   degradation:   "Erniedrigung",  // 1 Karten
   hairpulling:   "Haare ziehen",  // 5 Karten
-  choking:       "Leichtes Würgen",  // 1 Karten
+  choking:       "Choking",  // 1 Karten
   overstim:      "Überstimulation",  // 0 Karten
   rimming:       "Rimming",  // 8 Karten
   squirting:     "Squirting",  // 4 Karten
   nudes:         "Nudes",  // 13 Karten
   porno:         "Porno / Video",  // 3 Karten
-
-
+  nacktheit:     "Nacktheit",  // 44 Karten
+  dildo:         "Dildo",  // 0 Karten
+  vibrator:      "Vibrator",  // 0 Karten
+  plug:          "Buttplug",  // 0 Karten
+  masturbator:   "Masturbator",  // 0 Karten
+  handschellen:  "Handschellen",  // 0 Karten
 };
 
 // ======================================================================
@@ -90,9 +92,9 @@ const KATEGORIEN = {
   hoehepunkt:   {tags: ["overstim", "squirting"]},
   kink:         {tags: ["rough", "hairpulling"]},
   zuschauer:    {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
-  grenzbereich: {label: "Grenzbereich", tags: ["degradation", "choking"], premium: true},
-  ausziehen:    {label: "Ausziehen", tags: ["ausziehen", "kleidung"]},
-  // fern:         {label:"Fernsteuerung",tags:[VIB_TAG],nur:["remote"]} // bewusst nicht vorausgewählt
+  bdsm: {label: "BDSM", tags: ["degradation", "choking"], premium: true},
+  ausziehen:    {label: "Ausziehen", tags: ["nacktheit"]},
+  toys:         {label: "Toys"},
 };
 
 // ======================================================================
@@ -100,9 +102,9 @@ const KATEGORIEN = {
 // Ein gleicher Schlüssel ersetzt den Standard der HTML, [] leert ihn.
 // ======================================================================
 const VORAUSWAHL = {
-  alle:              ["kuessen", "massage", "kleidung", "beruehren", "intime_fragen", "blickkontakt", "stimme", "naehe", "teasing", "praise", "ausziehen", "dirty_talk"],  // Alle
-  remote:            ["kleidung", "stimme", "blickkontakt", "beruehren", "intime_fragen", "massage"],  // Modus Remote
-  solo:              ["kleidung", "stimme", "massage", "beruehren", "intime_fragen", "masturbation"],  // Modus Solo
+  alle:              ["kuessen", "massage", "nacktheit", "beruehren", "intime_fragen", "blickkontakt", "stimme", "teasing", "praise", "dirty_talk"],  // Alle
+  remote:            ["nacktheit", "stimme", "blickkontakt", "beruehren", "intime_fragen", "massage"],  // Modus Remote
+  solo:              ["nacktheit", "stimme", "massage", "beruehren", "intime_fragen", "masturbation"],  // Modus Solo
   offen:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk"],  // Körper k. A.
   penis:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Penis
   vulva:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Vulva
@@ -156,7 +158,7 @@ const KARTEN = [
   K("TB4",  "truth", "B", "Welche Stelle an deinem Körper findest du selbst am erotischsten?", false, ["intime_fragen"]),
   K("TB5",  "truth", "B", "Wie häufig machst du es dir selbst?", false, ["intime_fragen"]),
   K("TB6",  "truth", "B", "Was müsste {partner} jetzt tun, damit du {partner:ihn} küsst?", true, ["intime_fragen"]),
-  K("TB7",  "truth", "B", "Welches Kleidungsstück an {partner} würdest du am liebsten ausziehen? {Partner:er} entscheidet, ob {partner:er} das tut.", true, ["kleidung", "ausziehen"]),
+  K("TB7",  "truth", "B", "Welches Kleidungsstück an {partner} würdest du am liebsten ausziehen? {Partner:er} entscheidet, ob {partner:er} das tut.", true, ["nacktheit"]),
   K("TB8",  "truth", "B", "Wie wirst du am liebsten geküsst?", false, ["intime_fragen"]),
   K("TB9",  "truth", "B", "Alle, die schon mal jemanden hier küssen wollten, heben die Hand.", false, [], "untereinander", "alle"),
   K("TB10", "truth", "B", "Was war der heißeste Traum, an den du dich erinnerst?", false, ["intime_fragen"]),
@@ -197,14 +199,14 @@ const KARTEN = [
   K("TC25", "truth", "C", "Hast du schon mal jemanden absichtlich so lange edgen lassen, bis gebettelt wurde?", false, ["edging", "intime_fragen"]),
   K("TC26", "truth", "C", "Wie lange kannst du es aushalten, nur angeschaut zu werden, ohne berührt zu werden?", false, ["teasing", "intime_fragen"]),
   K("TC27", "truth", "C", "Hast du schon mal Nudes von dir verschickt?", false, ["nudes", "intime_fragen"]),
-  K("TC28", "truth", "C", "Was findest du am heißesten daran, jemanden langsam auszuziehen?", false, ["ausziehen", "intime_fragen"]),
+  K("TC28", "truth", "C", "Was findest du am heißesten daran, jemanden langsam auszuziehen?", false, ["nacktheit", "intime_fragen"]),
   K("TC29", "truth", "C", "Magst du Rimming?", false, ["rimming", "intime_fragen"]),
   K("TC30", "truth", "C", "Würdest du vor den anderen ein heißes Foto von dir machen lassen?", true, ["nudes", "public", "intime_fragen"]),
   K("TC31", "truth", "C", "Was ist intensiver für dich: langsam geleckt zu werden oder fest gefingert?", false, ["oral", "finger", "intime_fragen"]),
   K("TC32", "truth", "C", "Magst du es, wenn man dich beim Oralverkehr leicht an den Haaren festhält?", false, ["oral", "hairpulling", "intime_fragen"]),
   K("TC33", "truth", "C", "Hast du schon mal jemanden so lange geleckt, bis er dich weggestoßen hat?", false, ["oral", "intime_fragen"]),
-  K("TC34", "truth", "C", "Würdest du dich von {partner} vor den anderen ausziehen lassen?", true, ["ausziehen", "public", "intime_fragen"]),
-  K("TC35", "truth", "C", "Was findest du heißer: jemanden langsam auszuziehen oder selbst ausgezogen zu werden?", false, ["ausziehen", "intime_fragen"]),
+  K("TC34", "truth", "C", "Würdest du dich von {partner} vor den anderen ausziehen lassen?", true, ["nacktheit", "public", "intime_fragen"]),
+  K("TC35", "truth", "C", "Was findest du heißer: jemanden langsam auszuziehen oder selbst ausgezogen zu werden?", false, ["nacktheit", "intime_fragen"]),
 
   // ---------- Wahrheit E · Maximal (24) ----------
   K("TE1",  "truth", "E", "Was bringt dich am zuverlässigsten zum Orgasmus?", false, ["intime_fragen", "orgasmus"]),
@@ -240,7 +242,7 @@ const KARTEN = [
   K("DA5",  "dare", "A", "Schau {partner} 20 Sekunden lang direkt in die Augen.", true, ["blickkontakt"]),
   K("DA6",  "dare", "A", "Flüstere {partner} ein ehrliches Kompliment ins Ohr.", true, ["stimme"]),
   K("DA7",  "dare", "A", "Streichel {partner} einmal langsam über den Unterarm.", true, ["beruehren"]),
-  K("DA8",  "dare", "A", "Setz dich so nah wie möglich an {partner} und bleib 30 Sekunden so sitzen.", true, ["naehe"]),
+  K("DA8",  "dare", "A", "Setz dich so nah wie möglich an {partner} und bleib 30 Sekunden so sitzen.", true),
   K("DA9",  "dare", "A", "Sag {partner} drei Dinge, die du an {partner:sein+em} Lächeln magst.", true),
   K("DA10", "dare", "A", "Nimm {partner}s Hand und zeichne langsam eine Form darauf.", true, ["beruehren"]),
   K("DA11", "dare", "A", "Mach {partner} ein Kompliment zu etwas Ungewöhnlichem (Stimme, Hände, Gang).", true),
@@ -251,7 +253,7 @@ const KARTEN = [
   K("DA16", "dare", "A", "Massagekette: Du massierst {partner}, {partner} massiert {partner2} – eine Minute.", true, ["massage"], "untereinander"),
   K("DA17", "dare", "A", "Massiere {partner} 45 Sekunden den Nacken.", true, ["massage"]),
   K("DA18", "dare", "A", "Flüstere {partner} etwas Flirty ins Ohr.", true, ["stimme"]),
-  K("DA19", "dare", "A", "Setz dich auf {partner}s Schoß und bleib 20 Sekunden so sitzen.", true, ["naehe"]),
+  K("DA19", "dare", "A", "Setz dich auf {partner}s Schoß und bleib 20 Sekunden so sitzen.", true),
   KX({art: "story", saetze: 6},
      "XDA1", "dare", "A", "Erzählt abwechselnd, wie {spieler} und {partner} sich an einer Bar kennenlernen."),
   KX({art: "lang", stunden: 24},
@@ -259,23 +261,23 @@ const KARTEN = [
 
   // ---------- Pflicht B · Spicy (20) ----------
   K("DB1",  "dare", "B", "Gib {partner} einen Kuss auf die Lippen oder den Hals – {partner} entscheidet.", true, ["kuessen"]),
-  K("DB2",  "dare", "B", "Zieh ein Kleidungsstück deiner Wahl aus. Wenn du nichts mehr trägst, suche dir aus, wer ein Kleidungsstück ablegen soll.", false, ["kleidung", "ausziehen"]),
+  K("DB2",  "dare", "B", "Zieh ein Kleidungsstück deiner Wahl aus. Wenn du nichts mehr trägst, suche dir aus, wer ein Kleidungsstück ablegen soll.", false, ["nacktheit"]),
   K("DB3",  "dare", "B", "Küsse {partner} und {partner2} gleichzeitig.", true, ["kuessen"]),
   K("DB4",  "dare", "B", "Küsse {partner} vom Hals herab bis in die Leiste.", true, ["kuessen"]),
   K("DB5",  "dare", "B", "Küss {partner} sanft auf die Innenseite der Oberschenkel.", true, ["kuessen"]),
   K("DB6",  "dare", "B", "Such dir eine Person aus, die du 60 Sekunden lang im Schritt massierst.", true, ["beruehren"]),
-  K("DB7",  "dare", "B", "Zieh ein Kleidungsstück deiner Wahl aus.", false, ["kleidung", "ausziehen"]),
-  K("DB8",  "dare", "B", "Wähle ein Kleidungsstück, das alle Spieler ablegen müssen.", false, ["kleidung", "ausziehen"]),
+  K("DB7",  "dare", "B", "Zieh ein Kleidungsstück deiner Wahl aus.", false, ["nacktheit"]),
+  K("DB8",  "dare", "B", "Wähle ein Kleidungsstück, das alle Spieler ablegen müssen.", false, ["nacktheit"]),
   K("DB9",  "dare", "B", "Lass {partner} entscheiden: Kuss auf den Bauch oder auf den Hals.", true, ["kuessen"]),
   K("DB10", "dare", "B", "Streichel {partner} langsam über den Oberschenkel.", true, ["beruehren"]),
   K("DB11", "dare", "B", "Massiere {partner} den Oberkörper oder den Hintern. {partner} entscheidet.", true, ["beruehren"]),
   K("DB12", "dare", "B", "Gib {partner} und {partner2} je einen Kuss auf den Hals.", true, ["kuessen"], "untereinander"),
-  K("DB13", "dare", "B", "Zieh dein Oberteil aus. Wenn du keines mehr trägst, wähle eine Person aus, die ihres ausziehen muss.", false, ["kleidung", "ausziehen"]),
-  K("DB14", "dare", "B", "Lass {partner} ein Kleidungsstück von dir aussuchen, das du ausziehst.", true, ["kleidung", "ausziehen"]),
+  K("DB13", "dare", "B", "Zieh dein Oberteil aus. Wenn du keines mehr trägst, wähle eine Person aus, die ihres ausziehen muss.", false, ["nacktheit"]),
+  K("DB14", "dare", "B", "Lass {partner} ein Kleidungsstück von dir aussuchen, das du ausziehst.", true, ["nacktheit"]),
   K("DB15", "dare", "B", "Küss {partner} 5 Sekunden lang den Hals.", true, ["kuessen"]),
-  K("DB16", "dare", "B", "Zieh deine Hose aus. Wenn du keine mehr trägst, wähle eine Person aus, die ihre ausziehen muss.", false, ["kleidung", "ausziehen"]),
-  K("DB17", "dare", "B", "Ziehe dich vollständig aus. Bist du der Erste, zieh dich gemeinsam mit {partner} aus.", true, ["kleidung", "ausziehen"]),
-  K("DB18", "dare", "B", "Zieh {partner} langsam ein Kleidungsstück aus – so langsam, dass es fast quälend ist.", true, ["ausziehen", "teasing", "kleidung"]),
+  K("DB16", "dare", "B", "Zieh deine Hose aus. Wenn du keine mehr trägst, wähle eine Person aus, die ihre ausziehen muss.", false, ["nacktheit"]),
+  K("DB17", "dare", "B", "Ziehe dich vollständig aus. Bist du der Erste, zieh dich gemeinsam mit {partner} aus.", true, ["nacktheit"]),
+  K("DB18", "dare", "B", "Zieh {partner} langsam ein Kleidungsstück aus – so langsam, dass es fast quälend ist.", true, ["nacktheit", "teasing"]),
   KX({art: "wuerfel", items: ["Küsse|Streichle|Massiere", "Hals|Hand|Nacken|Schulter", "10 Sekunden|20 Sekunden|30 Sekunden"]},
      "XDB1", "dare", "B", "Würfle und setze das Ergebnis bei {partner} um.", true, ["kuessen", "beruehren", "massage"]),
   KX({art: "gutschein"},
@@ -285,7 +287,7 @@ const KARTEN = [
   // C Dares
   K("DC1",  "dare", "C", "Küss {partner} zehn Sekunden lang zwischen den Oberschenkeln.", true, ["kuessen"]),
   K("DC2",  "dare", "C", "Lass dir die Augen verbinden. {partner} darf dich eine Minute berühren.", true, ["beruehren"]),
-  K("DC3",  "dare", "C", "Legt gemeinsam alle verbliebenen Kleidungsstücke ab.", true, ["kleidung", "ausziehen"]),
+  K("DC3",  "dare", "C", "Legt gemeinsam alle verbliebenen Kleidungsstücke ab.", true, ["nacktheit"]),
   K("DC4",  "dare", "C", "Küss {partner} 10 Sekunden lang – die Stelle bestimmt {partner}.", true, ["kuessen"]),
   K("DC5",  "dare", "C", "Lass dir die Augen verbinden. {partner} darf dich eine Minute lang berühren.", true, ["beruehren", "petting"]),
   K("DC6",  "dare", "C", "Streichel {partner} langsam den Innenschenkel.", true, ["beruehren", "petting"]),
@@ -335,10 +337,10 @@ const KARTEN = [
   K("DC50", "dare", "C", "Zu dritt: Jeder bekommt 30 Sekunden Oral von einer anderen Person.", true, ["oral"], "untereinander"),
   K("DC52", "dare", "C", "Lass {partner} dich 60 Sekunden nur anschauen und beschreiben, was {partner:er} mit dir machen würde.", true, ["teasing", "dirty_talk"]),
   K("DC53", "dare", "C", "Mach ein verführerisches Foto von dir und zeig es {partner}.", true, ["nudes"]),
-  K("DC54", "dare", "C", "Zieh dich vollständig aus und posiere 30 Sekunden für {partner}.", true, ["ausziehen", "nudes", "kleidung"]),
+  K("DC54", "dare", "C", "Zieh dich vollständig aus und posiere 30 Sekunden für {partner}.", true, ["nacktheit", "nudes"]),
   K("DC55", "dare", "C", "Lecke {partner} 40 Sekunden den Po.", true, ["rimming", "oral"]),
   K("DC56", "dare", "C", "Tease {partner} 70 Sekunden mit Fingern und Mund, aber lass {partner:ihn} nicht kommen.", true, ["teasing", "edging", "oral", "finger"]),
-  K("DC57", "dare", "C", "Lass {partner} und {partner2} entscheiden, in welcher Reihenfolge du vollständig ausgezogen wirst.", true, ["ausziehen", "kleidung"], "untereinander"),
+  K("DC57", "dare", "C", "Lass {partner} und {partner2} entscheiden, in welcher Reihenfolge du vollständig ausgezogen wirst.", true, ["nacktheit"], "untereinander"),
   K("DC58", "dare", "C", "Setz dich auf {partner}s Schoß und reibe dich 40 Sekunden an {partner:ihm}, ohne die Hände zu benutzen.", true, ["reibung", "teasing"]),
   K("DC59", "dare", "C", "Lass dir die Augen verbinden und es dir von {partner} gleichzeitig mit Hand und Mund besorgen.", true, ["oral", "beruehren"]),
   K("DC60", "dare", "C", "Gib {partner} 8 Schläge auf den Po und streichel danach 20 Sekunden darüber.", true, ["spanking"]),
@@ -347,7 +349,7 @@ const KARTEN = [
   K("DC63", "dare", "C", "Setz dich auf {partner}s Gesicht und reibe dich 45 Sekunden daran.", true, ["facesitting", "reibung", "oral"]),
   K("DC64", "dare", "C", "Zwing {partner} dazu, dich 40 Sekunden zu lecken, während du {partner:sein+e} Haare festhältst.", true, ["oral", "dominanz", "hairpulling"]),
   K("DC65", "dare", "C", "Lecke {partner} 50 Sekunden den Po.", true, ["rimming", "oral"]),
-  K("DC66", "dare", "C", "Leg den Kopf von {partner} zwischen deine Beine. {partner} darf dich 50 Sekunden nur anschauen.", true, ["ausziehen"]),
+  K("DC66", "dare", "C", "Leg den Kopf von {partner} zwischen deine Beine. {partner} darf dich 50 Sekunden nur anschauen.", true, ["nacktheit"]),
   K("DC67", "dare", "C", "Tease {partner} 70 Sekunden mit Mund und Fingern, ohne {partner:ihn} kommen zu lassen.", true, ["teasing", "edging", "oral", "finger"]),
   K("DC68", "dare", "C", "{partner} und {partner2} dürfen abwechselnd 25 Sekunden an dir oral arbeiten.", true, ["oral"], "untereinander"),
 
@@ -355,7 +357,7 @@ const KARTEN = [
   // (Formulierungen leicht variiert: „Nimm“, „besorg es“, „mach es“ etc.)
   K("DD1",  "dare", "D", "Berühre {partner} 60 Sekunden intim – unter der Kleidung, aber ohne Penetration.", true, ["petting", "finger"]),
   K("DD2",  "dare", "D", "Lass {partner} entscheiden, ob du oral oder mit den Fingern anfängst – 90 Sekunden.", true, ["oral", "finger"]),
-  K("DD3",  "dare", "D", "Zieh ein weiteres Kleidungsstück aus, bis du nur noch Unterwäsche trägst.", false, ["kleidung", "ausziehen"]),
+  K("DD3",  "dare", "D", "Zieh ein weiteres Kleidungsstück aus, bis du nur noch Unterwäsche trägst.", false, ["nacktheit"]),
   K("DD4",  "dare", "D", "Reibe dich 45 Sekunden an {partner}.", true, ["reibung"]),
   K("DD5",  "dare", "D", "Küss {partner} intensiv, während du deine Hand zwischen {partner:sein+en} Beinen bewegst.", true, ["kuessen", "petting"]),
   K("DD6",  "dare", "D", "Lass dir die Augen verbinden. {partner} darf dich 90 Sekunden intim berühren.", true, ["finger", "petting"]),
@@ -404,7 +406,7 @@ const KARTEN = [
   K("DD49", "dare", "D", "Lecke {partner} 70 Sekunden intensiv den Po.", true, ["rimming", "oral"]),
   K("DD50", "dare", "D", "Versuch {partner} zum Squirten zu bringen.", true, ["squirting", "finger", "oral"]),
   K("DD51", "dare", "D", "Lass {partner} und {partner2} dich gleichzeitig berühren und küssen – 60 Sekunden.", true, ["petting", "kuessen"], "untereinander"),
-  K("DD52", "dare", "D", "Zieh {partner} komplett aus und betrachte {partner:ihn} 30 Sekunden, ohne zu berühren.", true, ["ausziehen", "teasing", "kleidung"]),
+  K("DD52", "dare", "D", "Zieh {partner} komplett aus und betrachte {partner:ihn} 30 Sekunden, ohne zu berühren.", true, ["nacktheit", "teasing"]),
   K("DD53", "dare", "D", "Macht ein kurzes Video von euch beiden (nur für euch) – 20 Sekunden.", true, ["porno", "nudes"]),
   K("DD54", "dare", "D", "Tease {partner} so lange, bis {partner:er} dich anbettelt, weiterzumachen.", true, ["teasing", "edging"]),
   K("DD55", "dare", "D", "Bring {partner} in Doggystyle und nimm {partner:ihn} 80 Sekunden hart und tief.", true, ["stellungen"]),
@@ -416,7 +418,7 @@ const KARTEN = [
   K("DD61", "dare", "D", "Nimm {partner} in Doggystyle, während du {partner:sein+e} Haare festhältst.", true, ["stellungen", "dominanz", "hairpulling"]),
   K("DD62", "dare", "D", "Rimme {partner} 60 Sekunden lang und geh danach direkt zu Oral über.", true, ["rimming", "oral"]),
   K("DD63", "dare", "D", "Versuch {partner} zum Squirten zu bringen – 90 Sekunden Zeit.", true, ["squirting"]),
-  K("DD64", "dare", "D", "Zieh {partner} komplett aus und betrachte {partner:ihn} 40 Sekunden, bevor du weitermachst.", true, ["ausziehen", "teasing"]),
+  K("DD64", "dare", "D", "Zieh {partner} komplett aus und betrachte {partner:ihn} 40 Sekunden, bevor du weitermachst.", true, ["nacktheit", "teasing"]),
   K("DD65", "dare", "D", "{partner} und {partner2} dürfen nacheinander 30 Sekunden entscheiden, in welcher Stellung du genommen wirst.", true, ["stellungen", "vaginal", "vaginal|anal"], "untereinander"),
 
   // ---------- Pflicht E · Maximal (52) ----------
@@ -511,7 +513,7 @@ const KARTEN_SOLO = [
 
   // ---------- Pflicht B · Spicy (5) ----------
   K("SDB1", "dare", "B", "Streich mit den Fingerspitzen eine Minute lang langsam über Arme, Hals und Schlüsselbein.", false, ["beruehren"]),
-  K("SDB2", "dare", "B", "Zieh ein Kleidungsstück aus – so langsam, als würde dir jemand zusehen.", false, ["kleidung"]),
+  K("SDB2", "dare", "B", "Zieh ein Kleidungsstück aus – so langsam, als würde dir jemand zusehen.", false, ["nacktheit"]),
   K("SDB3", "dare", "B", "Tanz einen ganzen Song lang nur für dich."),
   K("SDB4", "dare", "B", "Schreib die Nachricht, die du jetzt gern bekommen würdest. Abschicken musst du sie nicht.", false, ["intime_fragen"]),
   KX({art: "wuerfel", items: ["Streichle|Massiere", "Nacken|Hals|Unterarm|Schultern", "20 Sekunden|30 Sekunden|60 Sekunden"]},
@@ -904,16 +906,16 @@ const KARTEN_REMOTE = [
      "RDA5",  "dare", "A", "Erzählt abwechselnd, wie {spieler} und {partner} sich zufällig im Nachtzug begegnen."),
   KX({art: "lang", stunden: 24},
      "RDA6",  "dare", "A", "Schick {partner} bis morgen eine Nachricht, die {partner:ihn} zum Lächeln bringt."),
-  K("RDA7",  "dare", "A", "{partner} bestimmt ein Kleidungsstück. Zieh es aus und leg es bis zum Spielende außer Reichweite.", true, ["kleidung"]),
+  K("RDA7",  "dare", "A", "{partner} bestimmt ein Kleidungsstück. Zieh es aus und leg es bis zum Spielende außer Reichweite.", true, ["nacktheit"]),
   K("RDA8",  "dare", "A", "Schick {partner} drei Emojis für das, was du gerade willst. Errät {partner:er} es, hast du einen Wunsch frei.", true),
   K("RDA9",  "dare", "A", "Schreib {partner} in genau sechs Wörtern, was du heute noch vorhast.", true, ["dirty_talk"]),
-  K("RDA10", "dare", "A", "Zieh etwas von {partner} an. Hast du nichts da, nimm das Teil, das {partner:er} dir am liebsten klauen würde.", true, ["kleidung"]),
+  K("RDA10", "dare", "A", "Zieh etwas von {partner} an. Hast du nichts da, nimm das Teil, das {partner:er} dir am liebsten klauen würde.", true, ["nacktheit"]),
   K("RDA11", "dare", "A", "Schick {partner} ein Foto von deinen Lippen, sonst nichts.", true, ["teasing"]),
-  K("RDA12", "dare", "A", "Tausch deine Unterwäsche gegen die gewagteste, die du besitzt. {partner} erfährt nur die Farbe.", true, ["kleidung"]),
+  K("RDA12", "dare", "A", "Tausch deine Unterwäsche gegen die gewagteste, die du besitzt. {partner} erfährt nur die Farbe.", true, ["nacktheit"]),
   K("RDA13", "dare", "A", "Nimm für {partner} eine Sprachnachricht auf, in der man zehn Sekunden lang nur deinen Atem hört.", true, ["stimme", "teasing"]),
   K("RDA14", "dare", "A", "{partner} bekommt für die nächsten drei Karten einen neuen Kosenamen. Vergisst du ihn, schuldest du eine ehrliche Antwort.", true),
   K("RDA15", "dare", "A", "Such in eurem Chat die Nachricht oder das Foto, bei dem du zuletzt Lust bekommen hast, und schick es {partner} zurück.", true, ["teasing"]),
-  K("RDA16", "dare", "A", "{partner} stellt dir drei schnelle Fragen. Für jede, der du ausweichst, fällt ein Kleidungsstück.", true, ["kleidung", "intime_fragen"]),
+  K("RDA16", "dare", "A", "{partner} stellt dir drei schnelle Fragen. Für jede, der du ausweichst, fällt ein Kleidungsstück.", true, ["nacktheit", "intime_fragen"]),
   K("RDA17", "dare", "A", "Küss deinen Handrücken so, wie du {partner} jetzt küssen würdest, und beschreib den Kuss in drei Wörtern.", true, ["kuessen", "teasing"]),
   K("RDA18", "dare", "A", "Schreib {partner} eine Rezension für {partner:sein+en} letzten Kuss, mit Sternen und einem Verbesserungsvorschlag.", true, ["kuessen"]),
   K("RDA19", "dare", "A", "Schließ 30 Sekunden die Augen und denk an {partner}. Verrate danach, wo deine Hände gelandet sind.", true, ["beruehren", "teasing"]),
@@ -921,7 +923,7 @@ const KARTEN_REMOTE = [
      "RDA20", "dare", "A", "Würfle, was {partner} jetzt von dir bekommt.", true, ["dirty_talk"]),
   KX({art: "story", saetze: 6},
      "RDA21", "dare", "A", "Erzählt abwechselnd, wie {spieler} und {partner} im Hotel aus Versehen nur ein Bett bekommen.", true, ["dirty_talk"]),
-  K("RDA22", "dare", "A", "Öffne einen Knopf, einen Reißverschluss oder einen Verschluss an dir. {partner} rät, was es war.", true, ["kleidung", "teasing"]),
+  K("RDA22", "dare", "A", "Öffne einen Knopf, einen Reißverschluss oder einen Verschluss an dir. {partner} rät, was es war.", true, ["nacktheit", "teasing"]),
   KX({art: "gutschein"},
      "RDA23", "dare", "A", "Schenk {partner} einen Gutschein für eine Frage, der du nicht ausweichen darfst.", true, ["intime_fragen"]),
   K("RDA24", "dare", "A", "Speichere {partner} unter einem unanständigen Namen in deinen Kontakten und schick den Screenshot als Beweis.", true),
@@ -932,15 +934,15 @@ const KARTEN_REMOTE = [
   K("RDA29", "dare", "A", "Beschreib {partner} dein Outfit wie bei einer Auktion. Das Startgebot legst du fest.", true, ["dirty_talk"]),
   K("RDA30", "dare", "A", "Flüster {partner} per Sprachnachricht ein Geheimnis, das aus genau vier Wörtern besteht.", true, ["stimme"]),
   K("RDA31", "dare", "A", "Schreib {partner} eine Kontaktanzeige für dich: höchstens zwanzig Wörter, kein einziges davon brav.", true, ["dirty_talk"]),
-  K("RDA32", "dare", "A", "{partner} nennt eine Farbe. Zieh innerhalb einer Minute etwas davon an oder alles andere aus.", true, ["kleidung"]),
+  K("RDA32", "dare", "A", "{partner} nennt eine Farbe. Zieh innerhalb einer Minute etwas davon an oder alles andere aus.", true, ["nacktheit"]),
   K("RDA33", "dare", "A", "Fotografier dein Schlüsselbein, deinen Nacken oder deinen Knöchel. {partner} sagt, wohin die Küsse von dort wandern.", true, ["teasing"]),
-  K("RDA34", "dare", "A", "Zieh eine Socke so verführerisch aus, wie es nur geht, und schildere {partner} den Striptease live.", true, ["kleidung", "dirty_talk"]),
+  K("RDA34", "dare", "A", "Zieh eine Socke so verführerisch aus, wie es nur geht, und schildere {partner} den Striptease live.", true, ["nacktheit", "dirty_talk"]),
   K("RDA35", "dare", "A", "Schreib {partner} den unanständigsten Satz, der ohne ein einziges unanständiges Wort auskommt.", true, ["dirty_talk"]),
   K("RDA36", "dare", "A", "Sag {partner} per Sprachnachricht dreimal „Komm her“: einmal lieb, einmal bettelnd, einmal als Befehl.", true, ["stimme"]),
   K("RDA37", "dare", "A", "Nenn {partner} die Überschriften von zwei Geständnissen. {Partner:er} wählt, welches du erzählen musst.", true, ["intime_fragen"]),
   K("RDA38", "dare", "A", "Leg die Hand auf die Brust und zähl 30 Sekunden deinen Herzschlag. {partner} bekommt die Zahl und den Grund.", true, ["teasing"]),
   K("RDA39", "dare", "A", "Lade {partner} zu heute Nacht ein, so förmlich wie ein Schreiben vom Finanzamt.", true, ["dirty_talk"]),
-  K("RDA40", "dare", "A", "Wirf eine Münze: Kopf heißt Oberteil aus, Zahl heißt Hose aus. {partner} erfährt das Ergebnis.", true, ["kleidung"]),
+  K("RDA40", "dare", "A", "Wirf eine Münze: Kopf heißt Oberteil aus, Zahl heißt Hose aus. {partner} erfährt das Ergebnis.", true, ["nacktheit"]),
   K("RDA41", "dare", "A", "Beantworte die nächste Nachricht von {partner} nur mit einem Seufzer als Sprachnachricht.", true, ["stimme", "teasing"]),
   K("RDA42", "dare", "A", "Leck dir über die Lippen, beiß auf die untere und beschreib {partner}, welcher Geschmack dir gerade fehlt.", true, ["kuessen", "teasing"]),
   K("RDA43", "dare", "A", "Erfinde ein Codewort für Sex, das ihr ab jetzt überall benutzen könnt. {partner} hat ein Vetorecht.", true),
@@ -961,10 +963,10 @@ const KARTEN_REMOTE = [
   KX({art: "gutschein"},
      "RDB6",  "dare", "B", "Schenk {partner} einen Gutschein für eine ausgiebige Massage beim nächsten Treffen.", true, ["massage"]),
   K("RDB7",  "dare", "B", "Schieb eine Hand in deine Unterwäsche und lass sie bis zu deiner nächsten Karte dort. Bewegen verboten.", false, ["beruehren", "teasing"]),
-  K("RDB8",  "dare", "B", "Zieh das Outfit an, das {partner} dir am liebsten sofort wieder ausziehen würde, und spiel darin weiter.", true, ["kleidung"]),
+  K("RDB8",  "dare", "B", "Zieh das Outfit an, das {partner} dir am liebsten sofort wieder ausziehen würde, und spiel darin weiter.", true, ["nacktheit"]),
   K("RDB9",  "dare", "B", "Schreib {partner} an, als wärt ihr Fremde in einer Bar und du wolltest {partner:ihn} heute noch mitnehmen.", true, ["dirty_talk"]),
-  K("RDB10", "dare", "B", "Zieh dein Unterteil aus, aber lass die Unterwäsche an. Sie fällt erst, wenn {partner} es erlaubt.", true, ["kleidung", "teasing"]),
-  K("RDB11", "dare", "B", "{partner} spricht ein Verbot aus, das drei Karten lang gilt. Brichst du es, verlierst du ein Kleidungsstück.", true, ["kleidung", "teasing"]),
+  K("RDB10", "dare", "B", "Zieh dein Unterteil aus, aber lass die Unterwäsche an. Sie fällt erst, wenn {partner} es erlaubt.", true, ["nacktheit", "teasing"]),
+  K("RDB11", "dare", "B", "{partner} spricht ein Verbot aus, das drei Karten lang gilt. Brichst du es, verlierst du ein Kleidungsstück.", true, ["nacktheit", "teasing"]),
   K("RDB12", "dare", "B", "Klemm dir ein Kissen zwischen die Schenkel, bis du wieder dran bist. {partner} darf fragen, was es mit dir macht.", true, ["reibung", "teasing"]),
   K("RDB13", "dare", "B", "Fahr mit einem Eiswürfel vom Hals bis zum Bauch. Schreib {partner}, wo du gezuckt hast.", true, ["beruehren", "teasing"]),
   K("RDB14", "dare", "B", "Schick {partner} ein Foto von deinem nackten Schatten.", true, ["nudes"]),
@@ -983,25 +985,25 @@ const KARTEN_REMOTE = [
   K("RDB24", "dare", "B", "Bettle {partner} in einer einzigen Nachricht um etwas an. Als Antwort gibt es nur Ja, Nein oder Noch nicht.", true, ["dominanz"]),
   K("RDB25", "dare", "B", "Zieh deine Unterwäsche straff nach oben und beweg dich 30 Sekunden darin. Schreib {partner}, was das auslöst.", true, ["reibung", "teasing"]),
   K("RDB26", "dare", "B", "Sprich {partner} die versauteste Nachricht aus eurem Chat ein, ohne zu lachen.", true, ["stimme", "dirty_talk"]),
-  K("RDB27", "dare", "B", "Stell dich nackt vor den Spiegel und schreib {partner}, wo {partner:er} dich jetzt zuerst anfassen dürfte.", true, ["ausziehen"]),
+  K("RDB27", "dare", "B", "Stell dich nackt vor den Spiegel und schreib {partner}, wo {partner:er} dich jetzt zuerst anfassen dürfte.", true, ["nacktheit"]),
   K("RDB28", "dare", "B", "{partner} schreibt dir eine Minute lang, wohin deine Hand wandert. Unter der Wäsche ist noch tabu.", true, ["beruehren", "teasing"]),
   K("RDB29", "dare", "B", "{partner} nennt einen Buchstaben. Berühr drei Stellen an dir, die damit anfangen, und melde die beste.", true, ["beruehren", "teasing"]),
   K("RDB30", "dare", "B", "Schreib {partner} die Rechnung für euren letzten Sex: Leistungen, Extras und offener Betrag.", true, ["dirty_talk"]),
-  K("RDB31", "dare", "B", "Zieh alles aus bis auf das unsexyste Teil, das du trägst. Überzeug {partner}, dass es doch sexy ist.", true, ["ausziehen"]),
+  K("RDB31", "dare", "B", "Zieh alles aus bis auf das unsexyste Teil, das du trägst. Überzeug {partner}, dass es doch sexy ist.", true, ["nacktheit"]),
   K("RDB32", "dare", "B", "Sprich {partner} die Ansage deiner privaten Hotline ein. Was bei Taste eins, zwei und drei passiert, bestimmst du.", true, ["stimme", "dirty_talk"]),
   K("RDB33", "dare", "B", "{partner} wählt links oder rechts. Auf dieser Seite streichst du dir 30 Sekunden vom Hals bis zur Leiste.", true, ["beruehren", "teasing"]),
   K("RDB34", "dare", "B", "Schieb zwei Finger unter den Bund deiner Unterwäsche. Dort bleiben sie, bis du {partner} eine Frage beantwortet hast.", true, ["beruehren", "teasing"]),
   K("RDB35", "dare", "B", "Schreib dir ein Wort auf die Haut, das nur {partner} lesen soll, und schick das Foto.", true, ["teasing"]),
   K("RDB36", "dare", "B", "Tropf dir Wasser auf den Bauch und lass es laufen. Sag {partner}, wohin dein Finger ihm gefolgt ist.", true, ["beruehren", "teasing"]),
-  K("RDB37", "dare", "B", "Verhandle mit {partner}: ein Kleidungsstück von dir gegen ein Geständnis. Du nennst zuerst den Preis.", true, ["kleidung", "intime_fragen"]),
+  K("RDB37", "dare", "B", "Verhandle mit {partner}: ein Kleidungsstück von dir gegen ein Geständnis. Du nennst zuerst den Preis.", true, ["nacktheit", "intime_fragen"]),
   K("RDB38", "dare", "B", "Spiel 20 Sekunden durch den Stoff mit einer Brustwarze. Verrate {partner}, ob die andere jetzt eifersüchtig ist.", true, ["beruehren", "teasing"]),
-  K("RDB39", "dare", "B", "Nimm auf, wie du dir langsam etwas ausziehst. {partner} muss am Geräusch erkennen, was es war.", true, ["kleidung", "stimme"]),
+  K("RDB39", "dare", "B", "Nimm auf, wie du dir langsam etwas ausziehst. {partner} muss am Geräusch erkennen, was es war.", true, ["nacktheit", "stimme"]),
   K("RDB40", "dare", "B", "Gib bei {partner} eine Bestellung für heute Nacht auf: Vorspeise, Hauptgang, Dessert. Essen ist nicht gemeint.", true, ["dirty_talk"]),
   K("RDB41", "dare", "B", "Tanz einen Refrain lang nur mit dem Becken und verrate {partner}, was dabei verrutscht ist.", true, ["teasing"]),
   K("RDB42", "dare", "B", "Zieh dir das Shirt über die Augen und streich 30 Sekunden blind über deinen Körper. {partner} fragt, wo du hängen geblieben bist.", true, ["beruehren", "teasing"]),
   K("RDB43", "dare", "B", "{partner} wünscht sich ein Foto von einer völlig harmlosen Körperstelle. Mach es so unanständig wie möglich.", true, ["teasing"]),
   K("RDB44", "dare", "B", "Stöhn den Namen von {partner} so, dass man es im Nebenzimmer hören könnte. Ab in den Chat damit.", true, ["stimme"]),
-  K("RDB45", "dare", "B", "Öffne BH, Gürtel oder Hose mit nur einer Hand. Jeder Fehlversuch bringt {partner} eine Frage.", true, ["kleidung"]),
+  K("RDB45", "dare", "B", "Öffne BH, Gürtel oder Hose mit nur einer Hand. Jeder Fehlversuch bringt {partner} eine Frage.", true, ["nacktheit"]),
   K("RDB46", "dare", "B", "Stell {partner} einen Strafzettel aus für das letzte Mal, als {partner:er} dich scharfgemacht und dann stehen gelassen hat.", true, ["dirty_talk"]),
   K("RDB47", "dare", "B", "Beine auf, Beine zu, zehnmal und ganz langsam. Dann sagst du {partner}, was das mit dir gemacht hat.", true, ["teasing"]),
   K("RDB48", "dare", "B", "Behalt einen Finger im Mund, bis {partner} schreibt, wo er als Nächstes hinsoll. Unterhalb der Gürtellinie ist noch gesperrt.", true, ["beruehren", "teasing"]),
@@ -1013,8 +1015,8 @@ const KARTEN_REMOTE = [
      "RDB52", "dare", "B", "Erzählt abwechselnd, wie {spieler} und {partner} beim Strip-Poker beide schummeln, um zu verlieren.", true, ["dirty_talk"]),
   K("RDB53", "dare", "B", "Sag {partner} per Sprachnachricht in einem Atemzug, was du willst. Der erste Versuch zählt.", true, ["stimme", "dirty_talk"]),
   KX({art: "gutschein"},
-     "RDB54", "dare", "B", "Schenk {partner} eine Runde Strip-Poker, bei der du absichtlich schlecht spielst.", true, ["kleidung"]),
-  K("RDB55", "dare", "B", "Zieh deine Unterwäsche bis zu den Knien, warte zehn Sekunden und zieh sie wieder hoch. {partner} erfährt, wie schwer das war.", true, ["ausziehen"]),
+     "RDB54", "dare", "B", "Schenk {partner} eine Runde Strip-Poker, bei der du absichtlich schlecht spielst.", true, ["nacktheit"]),
+  K("RDB55", "dare", "B", "Zieh deine Unterwäsche bis zu den Knien, warte zehn Sekunden und zieh sie wieder hoch. {partner} erfährt, wie schwer das war.", true, ["nacktheit"]),
   K("RDB56", "dare", "B", "Nenn {partner} eine Stelle, an der {partner:er} dich noch nie geküsst hat, und zeig ihr mit zwei Fingern, was sie verpasst.", true, ["beruehren", "kuessen"]),
   K("RDB57", "dare", "B", "Schreib {partner} eine Abwesenheitsnotiz für deine Vernunft, mit Grund und Rückkehrdatum.", true, ["dirty_talk"]),
   K("RDB58", "dare", "B", "Press die Schenkel 30 Sekunden fest zusammen und denk an {partner}. Danach schreibst du genau ein Wort.", true, ["teasing"]),
@@ -1029,7 +1031,7 @@ const KARTEN_REMOTE = [
   KX({timer: 600},
      "RDC4",  "dare", "C", "{partner} sperrt für zehn Minuten eine Stelle an dir. Alles andere darfst du berühren.", true, ["beruehren", "teasing"]),
   K("RDC5",  "dare", "C", "Hol zwei Dinge, die sich auf nackter Haut gut anfühlen. {partner} wählt eins und sagt dir, wohin damit.", true),
-  K("RDC6",  "dare", "C", "Zieh dich bis auf ein einziges Teil aus. {partner} rät, welches du anbehalten hast.", true, ["ausziehen"]),
+  K("RDC6",  "dare", "C", "Zieh dich bis auf ein einziges Teil aus. {partner} rät, welches du anbehalten hast.", true, ["nacktheit"]),
   K("RDC7",  "dare", "C", "Berühr dich durch den Stoff, bis {partner} dir etwas schreibt, das dich noch mehr anmacht.", true, ["masturbation", "teasing"]),
   K("RDC8",  "dare", "C", "Leg zwei Finger dorthin, wo du {partner} jetzt spüren willst. Stillhalten, bis du {partner:ihm} eine Frage beantwortet hast.", true, ["masturbation", "teasing"]),
   K("RDC9",  "dare", "C", "Leg dein Lieblingstoy griffbereit neben dich. {partner} entscheidet, ob es heute noch mitspielt.", true, ["toys"]),
@@ -1049,7 +1051,7 @@ const KARTEN_REMOTE = [
      "RDC21", "dare", "C", "Erzählt abwechselnd, was {spieler} und {partner} in der letzten Kinoreihe anstellen.", true, ["dirty_talk"]),
   KX({art: "gutschein"},
      "RDC22", "dare", "C", "Schenk {partner} eine Ölmassage, bei der {partner:er} entscheidet, wo sie endet.", true, ["massage"]),
-  K("RDC23", "dare", "C", "Häng deine Unterwäsche an die Türklinke und schick {partner} das Foto. Den Rest muss {partner:er} sich denken.", true, ["ausziehen"]),
+  K("RDC23", "dare", "C", "Häng deine Unterwäsche an die Türklinke und schick {partner} das Foto. Den Rest muss {partner:er} sich denken.", true, ["nacktheit"]),
   K("RDC24", "dare", "C", "Creme dir die Innenseiten der Schenkel ein und hör auf, sobald es zu gut wird. {partner} will wissen, wie weit du kamst.", true, ["beruehren", "teasing"]),
   K("RDC25", "dare", "C", "Stell {partner} die schmutzigste Frage, die dir einfällt. Du musst sie zuerst selbst beantworten.", true, ["dirty_talk", "intime_fragen"]),
   K("RDC26", "dare", "C", "Knie dich hin, bevor du weiterschreibst. {partner} sagt dir, wann du wieder aufstehen darfst.", true, ["dominanz"]),
@@ -1057,13 +1059,13 @@ const KARTEN_REMOTE = [
   K("RDC28", "dare", "C", "Setz dir 20 Sekunden lang eine Wäscheklammer an eine weiche Stelle. Beschreib {partner} den Moment, in dem du sie löst.", true, ["beruehren", "teasing"]),
   K("RDC29", "dare", "C", "Du hast jetzt 30 Sekunden das Kommando. Schreib {partner}, was {partner:er} in dieser Zeit tun muss.", true, ["dominanz"]),
   K("RDC30", "dare", "C", "Leg dich nackt unter ein dünnes Laken und schick {partner} ein Foto, auf dem man nur die Umrisse sieht.", true, ["nudes"]),
-  K("RDC31", "dare", "C", "Schieb dein Oberteil hoch und lass es so, bis du wieder dran bist.", false, ["kleidung"]),
+  K("RDC31", "dare", "C", "Schieb dein Oberteil hoch und lass es so, bis du wieder dran bist.", false, ["nacktheit"]),
   K("RDC32", "dare", "C", "Mach zwei Finger nass und kreis 30 Sekunden um deine Brustwarzen. Sag {partner}, welche empfindlicher ist.", true, ["beruehren", "teasing"]),
   K("RDC33", "dare", "C", "Stell dein Handy auf Vibration und leg es dir zwischen die Beine. {partner} schreibt dir eine Minute lang im Messenger Sturm.", true, ["reibung", "teasing"]),
   K("RDC34", "dare", "C", "Wärm deine Hände auf und leg sie dir zwischen die Beine, als wären es die von {partner}.", true, ["masturbation", "teasing"]),
   K("RDC35", "dare", "C", "Such etwas, das vibriert, und halt es 30 Sekunden außen an deine Unterwäsche. {partner} rät, was es ist.", true, ["masturbation", "teasing"]),
   K("RDC36", "dare", "C", "Leg dich auf den Bauch, eine Hand unter dir. 45 Sekunden lang darf sich nur deine Hüfte bewegen.", false, ["masturbation", "reibung"]),
-  K("RDC37", "dare", "C", "Zieh deine Unterwäsche aus und wickel sie dir ums Handgelenk. Dort bleibt sie bis zum Spielende.", false, ["ausziehen"]),
+  K("RDC37", "dare", "C", "Zieh deine Unterwäsche aus und wickel sie dir ums Handgelenk. Dort bleibt sie bis zum Spielende.", false, ["nacktheit"]),
   K("RDC38", "dare", "C", "Setz dich breitbeinig hin, bis du wieder dran bist. Schließt du die Beine, schuldest du {partner} ein Geständnis.", true, ["teasing"]),
   K("RDC39", "dare", "C", "Fass dich 40 Sekunden nur mit den Rückseiten deiner Finger an. Schreib {partner}, was dir gefehlt hat.", true, ["masturbation", "teasing"]),
   K("RDC40", "dare", "C", "{partner} sucht eine Stelle aus. Mach sie mit Gleitgel oder Spucke nass und lass dir Zeit dabei.", true, ["masturbation", "teasing"]),
@@ -1072,7 +1074,7 @@ const KARTEN_REMOTE = [
   KX({art: "wuerfel", items: ["linke Hand|rechte Hand|beide Hände", "über der Wäsche|unter der Wäsche|ganz ohne", "15 Sekunden|30 Sekunden|45 Sekunden"]},
      "RDC43", "dare", "C", "Würfle, wie du dich anfasst. {partner} darf einen Würfel überstimmen.", true, ["masturbation", "teasing"]),
   K("RDC44", "dare", "C", "Mach einen Song an und beweg deine Hand genau im Takt, bis der Refrain vorbei ist. {partner} bekommt den Titel.", true, ["masturbation"]),
-  K("RDC45", "dare", "C", "Lehn dich 20 Sekunden nackt an eine kalte Wand. Beschreib {partner}, was {partner:er} jetzt sehen würde.", true, ["ausziehen"]),
+  K("RDC45", "dare", "C", "Lehn dich 20 Sekunden nackt an eine kalte Wand. Beschreib {partner}, was {partner:er} jetzt sehen würde.", true, ["nacktheit"]),
   K("RDC46", "dare", "C", "Press deine Hand 30 Sekunden fest zwischen die Beine, ohne sie zu bewegen. {partner} erfährt, wie knapp es war.", true, ["masturbation", "teasing"]),
   K("RDC47", "dare", "C", "Zieh dir eine weiche Socke über die Hand und fass dich damit an. {partner} will den Vergleich zu nackter Haut.", true, ["masturbation"]),
   K("RDC48", "dare", "C", "Schick {partner} ein Foto von der Hand, die gerade beschäftigt war. Kein Kommentar dazu.", true, ["teasing"]),
@@ -1094,7 +1096,7 @@ const KARTEN_REMOTE = [
   KX({timer: 60},
      "RDC63", "dare", "C", "Knete erst deine Brust, dann deinen Po, je 30 Sekunden. {partner} tippt, was dich mehr angemacht hat.", true, ["beruehren", "teasing"]),
   K("RDC64", "dare", "C", "{partner} nennt drei Stellen. Eine streichelst du, eine kratzt du, eine kneifst du. Wie du verteilst, bleibt dir überlassen.", true, ["beruehren", "teasing"]),
-  K("RDC65", "dare", "C", "Stell {partner} ein Ultimatum: Was muss {partner:er} schreiben, damit dein nächstes Kleidungsstück fällt?", true, ["kleidung", "dirty_talk"]),
+  K("RDC65", "dare", "C", "Stell {partner} ein Ultimatum: Was muss {partner:er} schreiben, damit dein nächstes Kleidungsstück fällt?", true, ["nacktheit", "dirty_talk"]),
   K("RDC66", "dare", "C", "Bau dir aus Decke und Kissen einen Ersatz für {partner} und zeig ihm 45 Sekunden lang, wer oben liegt.", true, ["reibung"]),
   K("RDC67", "dare", "C", "Erzähl {partner} per Sprachnachricht von deinem Tag, während du dir über die Innenschenkel streichst. Bleib so normal wie möglich.", true, ["beruehren", "stimme"]),
   KX({art: "wuerfel", items: ["Küche|Treppenhaus|Badewanne|Rückbank", "Öl|Krawatte|Eiswürfel|Spiegel", "zu laut|zu langsam|zu gierig|zu spät"]},
@@ -1246,7 +1248,7 @@ const KARTEN_REMOTE = [
      "RDE32", "dare", "E", "Schenk {partner} eine Wiederholung dieses Abends, nur diesmal im selben Zimmer.", true),
   KX({art: "story", saetze: 8},
      "RDE33", "dare", "E", "Erzählt abwechselnd die erste Stunde, wenn {spieler} und {partner} sich wiedersehen. Im letzten Satz kommt ihr.", true, ["dirty_talk"]),
-  K("RDE34", "dare", "E", "Leg deine Hand dorthin, wo {partner} jetzt einschlafen dürfte, und wünsch {partner:ihm} eine gute Nacht.", true, ["naehe"]),
+  K("RDE34", "dare", "E", "Leg deine Hand dorthin, wo {partner} jetzt einschlafen dürfte, und wünsch {partner:ihm} eine gute Nacht.", true),
 ];
 
 // ======================================================================

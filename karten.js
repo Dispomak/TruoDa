@@ -98,7 +98,7 @@ const KATEGORIEN = {
   bdsm:       {label: "BDSM", tags: ["bondage", "dominanz", "degradation", "overstim", "ruined"], premium: true},
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
   toys:       {label: "Toys", tags: ["toys", "dildo", "vibrator", "plug", "masturbator", "handschellen"]},
-  vibration:   {label: "Vibration (nur remote)", tags: [VIB_TAG]},
+  //vibration:   {label: "Vibration (nur remote)", tags: [VIB_TAG]},
   testkat:     {label: "test kat alle", tags:["test"]},
 };
 

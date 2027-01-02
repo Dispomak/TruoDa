@@ -128,6 +128,15 @@ const VORAUSWAHL = {
   alle: ["basics", "verbal", "anal", "kink", "testkat"],
 };
 
+// Presets: label, fuer (Profil-Schlüssel, leer = alle), tags
+const PRESETS={
+  "sanft":{"label":"Mann Dominant","tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger_a","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_a","stellungen","orgasmus","anal_a","edging","spanking_a","bondage_a","dominanz_a","ausziehen","public"],"fuer":["mann"]},
+  "vorspiel":{"label":"Mann Submissive","tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_a","stellungen","orgasmus","edging","anal_p","toys","spanking_p","bondage_p","dominanz_p","ausziehen","public"],"fuer":["mann"]},
+  "klassisch":{"label":"Frau Dominant","fuer":["frau"],"tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting","vaginal_p","stellungen","orgasmus","edging","anal_p","toys","spanking_a","bondage_a","dominanz_a","ausziehen","public"]},
+  "abenteuer":{"label":"Frau Submissive","fuer":["frau"],"tags":["kuessen","massage","kleidung","beruehren","intime_fragen","blickkontakt","stimme","naehe","petting","reibung","finger_p","masturbation","dirty_talk","gentle","praise","marking","teasing","oral","facesitting_p","deepthroat","rimming","vaginal_p","stellungen","orgasmus","edging","toys","anal_p","spanking_p","bondage_p","dominanz_p","ausziehen","public"]},
+  "alles":{"label":"NB x Penis","alle":true,"fuer":["nonbinaer"]}
+};
+
 // ======================================================================
 // KARTEN: Klassisch (319)
 // ======================================================================

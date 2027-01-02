@@ -84,14 +84,15 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  vorspiel:   {tags: ["finger", "petting", "teasing",  "reibung", ]},
+  vorspiel:   {tags: ["kuessen", "massage", "blickkontakt", "finger", "petting", "teasing",  "reibung"]},
+  verbal:     {tags: ["dirty_talk","intime_fragen"]},
   oral:       {tags: ["oral", "facesitting", "deepthroat"]},
   vaginal:    {tags: ["vaginal"]},
   anal:       {tags: ["anal", "rimming"]},
-  hoehepunkt: {tags: ["creampie", "overstim", "squirting"]},
-  kink:       {tags: ["rough", "hairpulling"]},
+  hoehepunkt: {tags: ["orgasmus","creampie", "squirting", "edging"]},
+  kink:       {tags: ["rough", "hairpulling", "choking", "spanking"]},
   zuschauer:  {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
-  bdsm:       {label: "BDSM", tags: ["degradation", "choking"], premium: true},
+  bdsm:       {label: "BDSM", tags: ["degradation", "overstim", "ruined"], premium: true},
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
   toys:       {label: "Toys", tags: ["dildo", "vibrator", "plug", "masturbator", "handschellen"]},
 };

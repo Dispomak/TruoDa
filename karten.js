@@ -84,17 +84,19 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  vorspiel:   {tags: ["kuessen", "massage", "blickkontakt", "finger", "petting", "teasing",  "reibung"]},
-  verbal:     {tags: ["dirty_talk","intime_fragen"]},
-  oral:       {tags: ["oral", "facesitting", "deepthroat"]},
-  vaginal:    {tags: ["vaginal"]},
-  anal:       {tags: ["anal", "rimming"]},
-  hoehepunkt: {tags: ["orgasmus","creampie", "squirting", "edging"]},
-  kink:       {tags: ["rough", "hairpulling", "choking", "spanking"]},
+  basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "kuessen", "massage",]},
+  vorspiel:   {label: "Vorspiel", tags: [ finger", "petting", "teasing", "reibung"]},
+  verbal:     {label: "Verbl", tags: ["dirty_talk","intime_fragen"]},
+  masturbation {label: "Masturbation", tags:["maturbation"]},
+  oral:       {label: "Oral", tags: ["oral", "facesitting", "deepthroat"]},
+  vaginal:    {label: "Vaginal", tags: ["vaginal"]},
+  anal:       {label: "Anal", tags: ["anal", "rimming"]},
+  hoehepunkt: {label: "Höhepunkt", tags: ["orgasmus","creampie", "squirting", "edging"]},
+  kink:       {label: "Kink", tags: ["rough", "hairpulling", "choking", "spanking"]},
   zuschauer:  {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
-  bdsm:       {label: "BDSM", tags: ["degradation", "overstim", "ruined"], premium: true},
+  bdsm:       {label: "BDSM", tags: ["bondage", "dominanz", "degradation", "overstim", "ruined"], premium: true},
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
-  toys:       {label: "Toys", tags: ["dildo", "vibrator", "plug", "masturbator", "handschellen"]},
+  toys:       {label: "Toys", tags: ["toys", "dildo", "vibrator", "plug", "masturbator", "handschellen"]},
 };
 
 // ======================================================================

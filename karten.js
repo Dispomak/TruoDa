@@ -53,7 +53,6 @@ const TAGS = {
   plug:          "Buttplug",  // 1 Karten
   masturbator:   "Masturbator",  // 0 Karten
   handschellen:  "Handschellen",  // 0 Karten
-  test:           "test",
 };
 
 // ======================================================================
@@ -85,7 +84,7 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "beruehrungen", "kuessen", "massage",]},
+  basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "beruehren", "kuessen", "massage",]},
   vorspiel:   {label: "Vorspiel", tags: ["finger", "petting", "teasing", "reibung"]},
   verbal:     {label: "Verbal", tags: ["dirty_talk","intime_fragen"]},
   masturbation: {label: "Masturbation", tags: ["masturbation"]},
@@ -99,7 +98,6 @@ const KATEGORIEN = {
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
   toys:       {label: "Toys", tags: ["toys", "dildo", "vibrator", "plug", "masturbator", "handschellen"]},
   //vibration:   {label: "Vibration (nur remote)", tags: [VIB_TAG]},
-  testkat:     {label: "test kat alle", tags:["test"]},
 };
 
 // ======================================================================

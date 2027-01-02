@@ -29,8 +29,6 @@ const TAGS = {
   masturbation:  "Masturbation",  // 139 Karten
   stellungen:    "Stellungen",  // 48 Karten
   dirty_talk:    "Dirty Talk",  // 61 Karten
-  praise:        "Lob",  // 0 Karten
-  marking:       "Markieren",  // 0 Karten
   teasing:       "Teasing",  // 87 Karten
   orgasmus:      "Orgasmus",  // 92 Karten
   edging:        "Edging",  // 40 Karten
@@ -40,7 +38,6 @@ const TAGS = {
   facesitting:   "Facesitting",  // 2 Karten
   deepthroat:    "Deepthroat",  // 0 Karten
   rough:         "Hart",  // 2 Karten
-  gentle:        "Sanft",  // 0 Karten
   public:        "Vor anderen",  // 11 Karten
   degradation:   "Erniedrigung",  // 1 Karten
   hairpulling:   "Haare ziehen",  // 5 Karten
@@ -87,14 +84,16 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  vorspiel:   {tags: ["gentle", "praise", "marking", "teasing"]},
-  oral:       {tags: ["facesitting", "deepthroat", "rimming"]},
+  vorspiel:   {tags: ["teasing", "petting", "reibung", "finger"]},
+  oral:       {tags: ["facesitting","oral, "deepthroat"]},
+  vaginal:    {tags: ["vaginal"]},
+  anal:       {tags: ["anal", "rimming"]},
   hoehepunkt: {tags: ["overstim", "squirting"]},
   kink:       {tags: ["rough", "hairpulling"]},
   zuschauer:  {label: "Vor anderen", tags: ["public", "nudes", "porno"]},
   bdsm:       {label: "BDSM", tags: ["degradation", "choking"], premium: true},
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
-  toys:       {label: "Toys"},
+  toys:       {label: "Toys", tags: ["dildo", "vibrator", "plug", "masturbator", "handschellen"]},
 };
 
 // ======================================================================

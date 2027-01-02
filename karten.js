@@ -104,24 +104,25 @@ const KATEGORIEN = {
 // Ein gleicher Schlüssel ersetzt den Standard der HTML, [] leert ihn.
 // ======================================================================
 const VORAUSWAHL = {
-  alle:              ["kuessen", "massage", "nacktheit", "beruehren", "intime_fragen", "blickkontakt", "stimme", "teasing", "praise", "dirty_talk"],  // Alle
-  remote:            ["nacktheit", "stimme", "blickkontakt", "beruehren", "intime_fragen", "massage"],  // Modus Remote
-  solo:              ["nacktheit", "stimme", "massage", "beruehren", "intime_fragen", "masturbation"],  // Modus Solo
-  offen:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk"],  // Körper k. A.
-  penis:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Penis
-  vulva:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Vulva
-  "*>nonbinaer":     ["petting", "oral", "finger", "spanking", "dirty_talk"],  // Jede Person → Nicht-binäre
-  "offen>*":         ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"],  // Körper k. A. → irgendwen
-  "offen>frau":      ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus"],  // Körper k. A. → Frauen
-  "offen>mann":      ["petting", "reibung", "finger", "oral", "stellungen", "anal_p", "spanking", "dirty_talk", "edging", "orgasmus"],  // Körper k. A. → Männer
-  "offen>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"],  // Körper k. A. → Nicht-binäre
-  "penis>frau":      ["petting", "reibung", "finger", "oral", "vaginal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a", "hairpulling", "marking", "creampie"],  // Penis → Frauen
-  "penis>mann":      ["petting", "reibung", "finger", "oral", "anal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling"],  // Penis → Männer
-  "penis>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a"],  // Penis → Nicht-binäre
-  "strapon>frau":    ["vaginal_a"],  // Strap-on → Frauen
-  "vulva>frau":      ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling", "rimming"],  // Vulva → Frauen
-  "vulva>mann":      ["petting", "reibung", "finger", "oral", "vaginal_p", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p", "hairpulling", "marking", "rimming"],  // Vulva → Männer
-  "vulva>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p"],  // Vulva → Nicht-binäre
+  //alle:              ["kuessen", "massage", "nacktheit", "beruehren", "intime_fragen", "blickkontakt", "stimme", "teasing", "praise", "dirty_talk"],  // Alle
+  //remote:            ["nacktheit", "stimme", "blickkontakt", "beruehren", "intime_fragen", "massage"],  // Modus Remote
+  //solo:              ["nacktheit", "stimme", "massage", "beruehren", "intime_fragen", "masturbation"],  // Modus Solo
+  //offen:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk"],  // Körper k. A.
+  //penis:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Penis
+  //vulva:             ["petting", "reibung", "finger", "oral", "masturbation", "spanking", "dirty_talk", "edging", "orgasmus"],  // Vulva
+  //"*>nonbinaer":     ["petting", "oral", "finger", "spanking", "dirty_talk"],  // Jede Person → Nicht-binäre
+  //"offen>*":         ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"],  // Körper k. A. → irgendwen
+  //"offen>frau":      ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus"],  // Körper k. A. → Frauen
+  //"offen>mann":      ["petting", "reibung", "finger", "oral", "stellungen", "anal_p", "spanking", "dirty_talk", "edging", "orgasmus"],  // Körper k. A. → Männer
+  //"offen>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk"],  // Körper k. A. → Nicht-binäre
+  //"penis>frau":      ["petting", "reibung", "finger", "oral", "vaginal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a", "hairpulling", "marking", "creampie"],  // Penis → Frauen
+  //"penis>mann":      ["petting", "reibung", "finger", "oral", "anal_a", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling"],  // Penis → Männer
+  //"penis>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "bondage_a"],  // Penis → Nicht-binäre
+  //"strapon>frau":    ["vaginal_a"],  // Strap-on → Frauen
+  //"vulva>frau":      ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling", "rimming"],  // Vulva → Frauen
+  //"vulva>mann":      ["petting", "reibung", "finger", "oral", "vaginal_p", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p", "hairpulling", "marking", "rimming"],  // Vulva → Männer
+  //"vulva>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p"],  // Vulva → Nicht-binäre
+  alle: ["basics", "verbal", "anal", "kink"],
 };
 
 // ======================================================================

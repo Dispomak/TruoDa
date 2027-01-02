@@ -53,6 +53,7 @@ const TAGS = {
   plug:          "Buttplug",  // 1 Karten
   masturbator:   "Masturbator",  // 0 Karten
   handschellen:  "Handschellen",  // 0 Karten
+  test:           "test",
 };
 
 // ======================================================================
@@ -84,12 +85,12 @@ const ALIAS = {
 // premium: true = gesperrt bis zur Freischaltung. Nicht zugeordnete Tags landen in „Sonstiges“.
 // ======================================================================
 const KATEGORIEN = {
-  basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "kuessen", "massage",]},
+  basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "beruehrungen", "kuessen", "massage",]},
   vorspiel:   {label: "Vorspiel", tags: ["finger", "petting", "teasing", "reibung"]},
-  verbal:     {label: "Verbl", tags: ["dirty_talk","intime_fragen"]},
-  masturbation: {label: "Masturbation", tags: ["maturbation"]},
+  verbal:     {label: "Verbal", tags: ["dirty_talk","intime_fragen"]},
+  masturbation: {label: "Masturbation", tags: ["masturbation"]},
   oral:       {label: "Oral", tags: ["oral", "facesitting", "deepthroat"]},
-  vaginal:    {label: "Vaginal", tags: ["vaginal"]},
+  vaginal:    {label: "Vaginal", tags: ["vaginal", "stellungen"]},
   anal:       {label: "Anal", tags: ["anal", "rimming"]},
   hoehepunkt: {label: "Höhepunkt", tags: ["orgasmus","creampie", "squirting", "edging"]},
   kink:       {label: "Kink", tags: ["rough", "hairpulling", "choking", "spanking"]},
@@ -97,6 +98,8 @@ const KATEGORIEN = {
   bdsm:       {label: "BDSM", tags: ["bondage", "dominanz", "degradation", "overstim", "ruined"], premium: true},
   ausziehen:  {label: "Ausziehen", tags: ["nacktheit"]},
   toys:       {label: "Toys", tags: ["toys", "dildo", "vibrator", "plug", "masturbator", "handschellen"]},
+  vibration:   {label: "Vibration (nur remote)", tags: [VIB_TAG]},
+  testkat:     {label: "test kat alle", tags:["test"]},
 };
 
 // ======================================================================
@@ -122,7 +125,7 @@ const VORAUSWAHL = {
   //"vulva>frau":      ["petting", "reibung", "finger", "oral", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_a", "dominanz_p", "bondage_a", "bondage_p", "hairpulling", "rimming"],  // Vulva → Frauen
   //"vulva>mann":      ["petting", "reibung", "finger", "oral", "vaginal_p", "stellungen", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p", "hairpulling", "marking", "rimming"],  // Vulva → Männer
   //"vulva>nonbinaer": ["petting", "reibung", "finger", "oral", "spanking", "dirty_talk", "edging", "orgasmus", "dominanz_p", "bondage_p"],  // Vulva → Nicht-binäre
-  alle: ["basics", "verbal", "anal", "kink"],
+  alle: ["basics", "verbal", "anal", "kink", "testkat"],
 };
 
 // ======================================================================

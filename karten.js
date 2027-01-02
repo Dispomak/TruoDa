@@ -85,7 +85,7 @@ const ALIAS = {
 // ======================================================================
 const KATEGORIEN = {
   vorspiel:   {tags: ["teasing", "petting", "reibung", "finger"]},
-  oral:       {tags: ["facesitting","oral, "deepthroat"]},
+  oral:       {tags: ["facesitting","oral", "deepthroat"]},
   vaginal:    {tags: ["vaginal"]},
   anal:       {tags: ["anal", "rimming"]},
   hoehepunkt: {tags: ["overstim", "squirting"]},

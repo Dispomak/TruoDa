@@ -87,7 +87,7 @@ const KATEGORIEN = {
   basics:     {label: "Basics", tags: ["blickkontakt", "stimme", "naehe", "kuessen", "massage",]},
   vorspiel:   {label: "Vorspiel", tags: ["finger", "petting", "teasing", "reibung"]},
   verbal:     {label: "Verbl", tags: ["dirty_talk","intime_fragen"]},
-  masturbation {label: "Masturbation", tags:["maturbation"]},
+  masturbation: {label: "Masturbation", tags: ["maturbation"]},
   oral:       {label: "Oral", tags: ["oral", "facesitting", "deepthroat"]},
   vaginal:    {label: "Vaginal", tags: ["vaginal"]},
   anal:       {label: "Anal", tags: ["anal", "rimming"]},
